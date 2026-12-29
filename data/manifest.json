@@ -5,28 +5,28 @@
       "version": "v1.38",
       "latest": "v1.38",
       "commit_sha": "81debb72f289c738b6324427c7337265b8f4686d",
-      "last_indexed_sha": null,
+      "last_indexed_sha": "81debb72f289c738b6324427c7337265b8f4686d",
       "collection": "k8s_v1_38"
     },
     "release-1.37": {
       "version": "v1.37",
       "latest": "v1.38",
       "commit_sha": "d443828423edf828d2ce50f05c2d394357c99bf9",
-      "last_indexed_sha": null,
+      "last_indexed_sha": "d443828423edf828d2ce50f05c2d394357c99bf9",
       "collection": "k8s_v1_37"
     },
     "release-1.36": {
       "version": "v1.36",
       "latest": "v1.38",
       "commit_sha": "48085192be509fff40d1372c2e228e221af55448",
-      "last_indexed_sha": null,
+      "last_indexed_sha": "48085192be509fff40d1372c2e228e221af55448",
       "collection": "k8s_v1_36"
     },
     "release-1.35": {
       "version": "v1.35",
       "latest": "v1.38",
       "commit_sha": "6c86b2a747d46c2d036fae011b0c7402a2133196",
-      "last_indexed_sha": null,
+      "last_indexed_sha": "6c86b2a747d46c2d036fae011b0c7402a2133196",
       "collection": "k8s_v1_35"
     }
   }

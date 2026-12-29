@@ -3,6 +3,7 @@ qdrant_storage/
 
 # Downloaded docs & local caches (keep data/manifest.json committed)
 data/raw/
+data/cache/
 data/embed_cache.sqlite*
 
 # Python
