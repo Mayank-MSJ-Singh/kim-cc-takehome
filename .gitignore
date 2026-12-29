@@ -1,0 +1,13 @@
+# Local Qdrant storage
+qdrant_storage/
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+skills-lock.json
+
+skills
+
+
