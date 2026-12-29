@@ -10,6 +10,7 @@ Reading order:
 7. [x] `arxiv-research/PolarQuant: Quantizing KV Caches with Polar Transformation.pdf` (22 pp)
 8. [x] `arxiv-research/QJL: 1-Bit Quantized JL Transform for KV Cache Quantization\nwith Zero Overhead.pdf` (13 pp)
 9. [x] `arxiv-research/TurboQuant: Online Vector Quantization with Near-optimal\nDistortion Rate.pdf` (25 pp)
+10. [x] `deep-research/Qdrant v1.21.0 Storage and Retrieval.pdf` (31 pp)
 
 Note on filenames: two PDFs in `extra/arxiv-research/` have literal `\n` characters inside their filenames (`QJL:...` and `TurboQuant:...`), which makes plain `find` split them visually onto two lines. Total corpus: 287 pages across 9 PDFs.
 
@@ -410,6 +411,71 @@ Questions to watch for in the next PDFs:
    - External-content FTS5 (`content='chunks'`) MUST have sync triggers (or rebuild) + strict query term quoting (avoiding the 1,911/1,911 crash!) + `OR`-joined terms + dual `code_exact` / `prose_en` columns.
    - SHA-256 of raw UTF-8 bytes ≠ Git SHA-1 blob object ID (`"blob <len>\0" + bytes`).
    - Exact substring quote verification needs to handle both full-line ranges AND intra-line spans without fuzzy matching.
+
+---
+
+## Doc 10 — Qdrant v1.21.0 Storage and Retrieval (31 pp) — raw read
+
+- Written specifically for **Qdrant v1.21.0** (released Dec 21, 2026 — exact version running in our local Docker container!).
+- **Recommended architecture**:
+  - **4 isolated single-shard collections** (`k8s_v1_35..k8s_v1_38`) — or 1 collection with 4 custom shard keys (`shard_key_selector` per version) if single-RPC cross-branch diffs are required.
+  - **Why NOT 1 shared collection + `is_tenant: true` filter**:
+    - BM25 IDF skew (modeled 18k/branch, 72k total on 1 shard): stable common `Pod` +0.00%, stable rare `--audit-policy-file` +0.59%, 2-branch API (`PodCertificateRequest` v1beta1/v1) **+9.81%**, 1-branch v1.38-only flag **+17.49%**! (`params.idf` scopes scoring per query, but silently falls back if omitted and doesn't filter!)
+    - **`require_tenant_filter: true` (v1.21.0 PR #11389) gaps** (14-request probe): blocks unscoped `query/scroll/count/facet` (400) and prefetch-only tenant filter (400), **BUT returns 200 (unchecked!) on** `match.any: ["v1.35","v1.38"]`, `retrieve` by point ID, `delete` by filter, `set_payload`, and `upsert`!
+    - EOL delete triggers collection-wide vacuuming vs instant `DELETE /collections/k8s_v1_35`!
+    - `full_scan_threshold_kb` (default 10,000 KB): at 1,024 dims covers **2,500 float32 / 5,000 turbo16 / 10,000 turbo8 / 20,000 turbo4** vectors → exact SIMD scan automatically!
+- **Named vectors (never unnamed!)**: up to 1,000 named vectors/collection; add/remove in place since v1.18 (`create_vector_name`).
+  - Primary: `dense` (e.g. 1,024d `Cosine`, `datatype: "turbo8"` or `"turbo16"`, `memory: "cached"`). Note `Cosine` pre-normalizes on upload; use `Dot` if unnormalized vectors must be read back verbatim!
+  - Optional stage-2: `colbert` (96–128d `Cosine`, `multivector_config: {comparator: "max_sim"}`, `datatype: "turbo4"`, `m: 0`, cold) — 8×–9× smaller than FP32 (1,619 MB vs 8,264 MB disk at 72k!).
+  - Optional learned sparse: `splade` (omit `Modifier.IDF`; only add if eval proves conceptual vocabulary mismatch dense+BM25 misses).
+- **Deterministic point IDs**: `uuid5(NS, f"{branch}|{rel_path}|{section_anchor}|{chunk_ordinal}")`. Edge case: if edited doc shrinks 10→7 chunks, delete old points matching `doc_path` (or `commit_sha != target_sha`) so ordinals 7..9 aren't orphaned!
+- **Dual payload schema**:
+  - `raw_text`: **unindexed, `memory: cold`** (verification surface — never index!).
+  - `indexed_text`: `text` (**`tokenizer: "code"`**, `scoring: {type: "bm25"}`, `phrase_matching: true`, **`enable_hnsw: false`**, no stemmer/stopwords), pinned.
+  - `extracted_identifiers`: `keyword` array (`enable_hnsw: false` if filter-only) for exact `--flags`, `certificates.k8s.io/v1beta1`, Kinds!
+  - `doc_path`, `canonical_url`: `keyword` with `prefix: true` (fast prefix filtering).
+  - `aliases`: `keyword` array (`enable_hnsw: false`) for moved URLs (`disableAliases = true` in `hugo.toml` compiles front-matter `aliases:` into Netlify `_redirects`!).
+  - `version, content_type, api_group, api_version, feature_stage`: `keyword` (**create ALL payload indexes before ingesting**!).
+  - `feature_stages`: array of objects → Qdrant v1.20 **per-element nested payload index** (`nested: "feature_stages"`, 7×–38× faster!).
+  - `commit_sha, content_sha256, prev_chunk_id, next_chunk_id, source_line_start, source_line_end`: cold metadata (prev/next supports adjacent-chunk quote stitching!).
+  - `strict_mode_config: { enabled: true, unindexed_filtering_retrieve: false }` (fail fast with HTTP 400 on unindexed filter).
+- **Memory tiers (`pinned`, `cached`, `cold`, v1.19+)** supersede deprecated `on_disk`, `always_ram`, `on_disk_payload`:
+  - Dense vectors & payload storage reject `pinned` (only `cached` or `cold`).
+  - Illustrative 72k-chunk / 1,024d / m=16 / 3.5 KB payload (w/ 1.2× headroom):
+    - `float32 (cached) + Native BM25`: **634.6 MB RAM / 923.0 MB disk**
+    - `turbo16 (cached) + Native BM25`: **465.8 MB RAM / 754.2 MB disk**
+    - **`turbo8 (cached) + Native BM25` (recommended)**: **381.5 MB RAM / 669.9 MB disk**
+    - Avoid cold-original + pinned secondary quant (`bits4`: 339.3 MB RAM / 965.2 MB disk — saves only 42 MB RAM, adds 295 MB disk, risks **130× latency spike**: 0.3 ms → 39.1 ms on disk eviction!).
+  - `storage.performance.io_uring: auto` on Linux; **avoid `hnsw_config.inline_storage: true`** when HNSW is in RAM (overrides `vectors.memory: cold`!).
+- **Storage datatypes (`turbo16` / `turbo8` / `turbo4`) vs secondary quantization**:
+  - `turbo16` (2 B/dim): 7.5× lower recon error than FP16, matches FP32 Recall@10 within 0.001, 0.81×–0.83× FP16 latency.
+  - `turbo8` (1 B/dim): 4× smaller, 1.1×–2.4× faster than FP16, matched/beat FP32+SQ8+rescore on 10/11 datasets!
+  - `rescoring_strategy: "auto"` (v1.21.0 default on new collections; patch older ones without rebuild).
+- **v1.21.0 runtime mechanics & traps**:
+  1. **PiPNN (`indexing_algorithm: "auto"`)**: only activates on segments ≥**30,000 points** built from scratch → sub-30k per-branch collections fall back to classic HNSW controlled by `indexing_effort` (`low/medium/high/xhigh` → `ef_construct` `64/100/200/400`; set `"high"` for small K8s branches!).
+  2. **`enable_hnsw: false` edge case (CRITICAL in v1.21.0!)**: even with `m: 0`, Qdrant may still build a main HNSW graph if a full-text or multi-valued payload index exists → set `enable_hnsw: false` explicitly on `indexed_text` and auxiliary keyword indexes!
+  3. **Balanced Segment Merges** + **Capped Payload Links** (use `acorn: {enable: true}` for multi-field AND filters or common full-text terms above `full_scan_threshold_kb`).
+  4. **Write guards**: rejects `NaN`/`±Inf` in vectors & RRF weights (HTTP 400); nesting cap 100 (payload) / 64 (prefetch); `m, payload_m ≤ 2048`, `ef_construct ≤ 10000`.
+  5. **Rollback floor**: v1.21.0 collections only roll back to **≥ v1.20.2**!
+  6. **Client**: `qdrant-client v1.21` drops Python 3.10 & removes `orjson` extra (`CVE-2026-111182`). Use `prefer_grpc=True` (+ `protobuf >= 6.30` for ~3× faster Python gRPC writes).
+  7. **Bulk ingest**: set `optimizers_config: {indexing_threshold: 0}` during initial load into staging collection, then restore `10000` (KB, not points!) and verify `status == "green"` before alias swap!
+  8. **NEVER mutate `indexed_text` via `set_payload`** without re-upserting its dense vector (silent BM25/dense divergence!).
+  9. **Snapshot v1.21.0**: `wait=false` async snapshot create/delete (202 Accepted), `service.enable_snapshot_url_recovery: false` (SSRF guard).
+- **Native BM25 & tokenizer gotchas**:
+  - Over gRPC, ALWAYS specify `tokenizer` explicitly on BM25 text indexes.
+  - Per-query `k` (default 1.2) and `b` (default 0.75 — lower to `0.4–0.5` on long CLI/API flag tables!).
+  - **`code` vs `word` tokenizer**: `code` splits `PodCertificateRequest` into `["pod","certificate","request","podcertificaterequest"]` (keeps intact token too!). **BOTH** split on `-` (`--feature-gates` → `["feature","gates"]`) → add `phrase_matching: true` + `extracted_identifiers` keyword array! Verify `v1beta1` tokenization live on v1.21.0!
+  - **Filter bug trap (#11259)**: `match.any` / `match.except` on a `text` index DO NOT tokenize (exact whole-string equality!). Use `match.text` / `match.text_any` / `match.phrase` on text indexes; `match.value` / `match.any` on keyword indexes.
+  - **`max_sparse_dims` (v1.21.0, SEISMIC)**: only for wide learned sparse vectors (e.g. `max_sparse_dims: 128` on SPLADE/Granite-30M retains ≥95% top-10 recall, 1.4×–2.6× faster p99).
+- **Universal Query API (legacy `/search`, `/recommend`, `/discover` removed in v1.19.0!)**:
+  - `query_batch_points` adds `"on_error": "fail_query"` (v1.21.0).
+  - Avoid 3 silent hazards: (1) root vs nested fusion placement (1 shard/branch makes them identical), (2) NEVER put dense `score_threshold` on root RRF/DBSF, (3) prefetch `limit >= root.limit + root.offset`.
+  - **RRF** (Qdrant default `k=2`, note Cormack 1-based `k=60` = Qdrant `k=61`; `1/w_r` inside denominator so scaling weights changes rankings!) vs **Weighted DBSF (v1.21.0, PR #11760)** (`DbsfQuery(dbsf=Dbsf(weights=[...]))`, unclipped `μ ± 3σ` preserves rare-identifier BM25 spikes — benchmark both!).
+  - **`with_prefetch_scores: true` (v1.21.0, PR #11876)**: returns per-leg pre-fusion scores (`point.prefetch`). **Killer abstention trigger**: high dense (0.84) + `None` on BM25 & `extracted_identifiers` for a query naming a CLI flag/API version → fallback phrase lookup or abstain!
+  - **Stage-2 reranking ladder**: (1) FormulaQuery boost (no extra model), (2) ColBERT `MAX_SIM` `turbo4` `m=0`, (3) cross-encoder (`jina-reranker-v2-base-multilingual`, 1,024-tok code-trained, +0.047 to +0.135 nDCG@10 — beware 512-tok truncation on long YAML!).
+- **Subtle tension caught vs Brief**: Doc 10 says put Hugo-expanded prose into `raw_text` (to match rendered `"Stable since Kubernetes v1.37"`), **whereas** Candidate Brief says *"We check quotes against the release branches of the kubernetes/website repository"*! Keep **unmodified raw Git bytes** in `raw_text` if graders verify against raw `.md` files in Git (and cite `feature-gates/*.md` / `examples/*.yaml` directly!).
+- **Note about `data/raw/` user edits**: user already flattened `data/raw/{main,release-1.37,release-1.36,release-1.35}/{docs,examples}` (no `hugo.toml` inside them now), so keep that in mind when writing ingestion!
+
 
 
 

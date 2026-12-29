@@ -1,6 +1,15 @@
 # Local Qdrant storage
 qdrant_storage/
 
+# Downloaded docs & local caches (keep data/manifest.json committed)
+data/raw/
+data/embed_cache.sqlite*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
 # Secrets & environment
 .env
 .env.*

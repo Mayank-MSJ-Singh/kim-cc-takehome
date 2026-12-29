@@ -2,7 +2,7 @@
 
 > **Scope note:** The candidate brief estimates "about 6 to 8 hours of work, returned within one week." Our study and subsequent execution span the full week, so these notes capture full depth, subtle tradeoffs, ambiguities, and defense points without rushing — and without drafting an implementation plan yet.
 
-**Reading progress:** 9 / 9 PDFs studied (ALL 287 pages complete — study only, no plan created yet).
+**Reading progress:** 10 / 10 PDFs studied (ALL 318 pages complete — including Qdrant v1.21.0 Storage and Retrieval).
 
 ---
 
@@ -313,7 +313,44 @@ All 3 fit on 1× H100 80GB (or L40S 48GB) in FP8, cut per-token KV **4.8×–12.
 
 ---
 
-## 10. Cross-Document Synthesis & Key Tensions (Study Summary — No Plan Yet)
+## 10. Qdrant v1.21.0 Storage & Retrieval — `deep-research/Qdrant v1.21.0 Storage and Retrieval.pdf` (31 pp)
+
+> Matches the exact **Qdrant `1.21.0`** version running locally in Docker (released Dec 21, 2026).
+
+### Recommended Architecture
+- **4 isolated single-shard collections**: `k8s_v1_35` .. `k8s_v1_38` (or **1 collection + 4 custom shard keys** via `shard_key_selector` if single-RPC cross-branch diffs are needed).
+  - Avoid 1 shared collection + `is_tenant: true` filter for 4 branches: causes **+9.81% to +17.49% BM25 IDF skew** on version-specific APIs/flags unless every query passes `params.idf`, triggers collection-wide vacuum on EOL deletes, and v1.21.0's **`require_tenant_filter: true`** only blocks unscoped filter reads — it leaves `match.any`, `retrieve` by ID, `delete`, `set_payload`, and `upsert` **unchecked**!
+- **Named vectors** (never unnamed; `create_vector_name` allows in-place migrations):
+  - `dense`: `Cosine`, **`datatype: "turbo8"`** (or `"turbo16"`), **`memory: "cached"`** — no secondary quantization needed! (At 72k chunks / 1,024d / m=16 / 3.5 KB payload w/ 1.2× headroom: `turbo8` = **381.5 MB RAM / 669.9 MB disk**, `turbo16` = 465.8 MB / 754.2 MB, `float32` = 634.6 MB / 923.0 MB. Secondary quant + cold originals saves only ~42 MB RAM while adding ~295 MB disk and risking **130× rescoring spikes**: 0.3 ms → 39.1 ms on disk eviction.)
+  - Optional later upgrades: `colbert` (`turbo4`, `m: 0`, cold, `MAX_SIM`) or `splade` (`max_sparse_dims: 128`, omit `Modifier.IDF`).
+- **Dual payload schema & indexes (create ALL indexes BEFORE ingesting)**:
+  - `raw_text`: **unindexed**, `memory: cold` (untouched quote surface — never mutate or index!). *Tension to remember:* Doc 10 suggests Hugo-expanded body here, while Candidate Brief checks quotes against `kubernetes/website` release branches → keep raw Git bytes for exact `.md` substring checks!
+  - `indexed_text`: `text`, **`tokenizer: "code"`**, **`scoring: {type: "bm25"}`**, **`phrase_matching: true`**, **`enable_hnsw: false`**, no stemmer/stopwords, pinned.
+  - `extracted_identifiers`: `keyword` array (`enable_hnsw: false` if filter-only) — catches `--flags` and `certificates.k8s.io/v1beta1` because both `code` and `word` split on `-`!
+  - `doc_path`, `canonical_url`: `keyword` with `prefix: true`.
+  - `aliases`: `keyword` array (`enable_hnsw: false`) for moved URLs.
+  - `feature_stages`: array of objects + v1.20 **per-element nested payload index** (`nested: "feature_stages"`, 7×–38× faster).
+  - `commit_sha`, `content_sha256`, `prev_chunk_id`, `next_chunk_id`, `source_line_start`, `source_line_end`: cold metadata (`prev`/`next` lets verifier stitch cross-chunk quotes).
+  - `strict_mode_config: { enabled: true, unindexed_filtering_retrieve: false }`.
+- **Deterministic point IDs**: `uuid5(NS, f"{branch}|{rel_path}|{section_anchor}|{chunk_ordinal}")`. When re-ingesting an edited doc that shrank, delete stale points matching `doc_path` (or `commit_sha != target_sha`) so tail chunks don't orphan.
+
+### Key Qdrant v1.21.0 Gotchas & Features
+1. **`enable_hnsw: false` is mandatory in v1.21.0** on `indexed_text` and auxiliary keyword indexes — even with `m: 0`, Qdrant may still build a main HNSW graph if a full-text or multi-valued payload index exists!
+2. **PiPNN (`indexing_algorithm: "auto"`)** only triggers at **≥30,000 points/segment** from scratch → sub-30k per-branch collections fall back to classic HNSW controlled by `indexing_effort` (use `"high"` = `ef_construct: 200`).
+3. **Memory tiers (`pinned`, `cached`, `cold`)** replace deprecated `on_disk`/`always_ram`/`on_disk_payload`. Dense vectors & payloads reject `pinned`. Avoid `hnsw_config.inline_storage: true` when HNSW is in RAM. Enable `storage.performance.io_uring: auto` on Linux.
+4. **Filter trap (issue #11259)**: `match.any`/`match.except` on a `text` index do **not** tokenize (exact whole-string equality). Use `match.text`/`match.text_any`/`match.phrase` on text fields and `match.value`/`match.any` on keyword fields.
+5. **Never mutate `indexed_text` via `set_payload`** without re-upserting its dense vector (silent BM25/dense divergence!).
+6. **BM25 tuning per query**: `k` (default 1.2), `b` (default 0.75 — lower to `0.4–0.5` on long CLI/API flag tables). Always pass `tokenizer` explicitly over gRPC.
+7. **Universal Query API** (legacy `/search`, `/recommend`, `/discover` removed in v1.19.0):
+   - Use **`with_prefetch_scores: true`** (PR #11876) as a direct **abstention/fallback trigger** (e.g., high dense score + `None` on BM25 & `extracted_identifiers` for a query naming a CLI flag!).
+   - Benchmark tuned **RRF (`k=2–5`)** vs **weighted DBSF** (PR #11760, unclipped `μ ± 3σ` preserves rare-identifier BM25 spikes).
+   - Never put dense `score_threshold` on root RRF/DBSF; prefetch `limit >= root.limit + root.offset`; prefetch `limit=100–200` per leg captures most recall ceiling.
+   - `full_scan_threshold_kb` (10,000 KB) gives exact SIMD scan automatically under 2,500 FP32 / 5,000 `turbo16` / 10,000 `turbo8` vectors!
+8. **Write/upgrade guards**: rejects `NaN`/`±Inf`; nesting caps 100 (payload) / 64 (prefetch); v1.21.0 collections only roll back to **≥ v1.20.2**; `qdrant-client v1.21` drops Python 3.10 & `orjson` extra (`CVE-2026-111182`). Use `prefer_grpc=True` for fast ingestion; disable HNSW (`indexing_threshold: 0`) during bulk load into staging, then restore `10000` (KB) before alias swap.
+
+---
+
+## 11. Cross-Document Synthesis & Key Tensions (Study Summary — No Plan Yet)
 
 ### How All 9 Documents Fit Together
 1. **Contract & Rubric (Doc 1 — Candidate Brief):** Exact quotes verified against `kubernetes/website` release branches; `./ask "question"` JSON; at 1M q/mo hit **≤20% cost**, **≤50% p95 latency**, **not worse quality**, try **≥1 open-weights model**, spend **<$30 total**, deliver un-squashed Git history, experiment log (with failures), 20 hand-graded answers, ≤2-page write-up.
