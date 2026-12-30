@@ -31,9 +31,10 @@ Answer the user's question in 1-3 short, factual plain-text sentences using ONLY
 RULES:
 - Do NOT output JSON, markdown code blocks, or file paths — just the plain answer.
 - For feature gates, state the exact stage (alpha/beta/stable/deprecated/removed), defaultValue (true/false), and version from the excerpt's YAML frontmatter for each requested version.
+- If a feature gate excerpt contains `removed: true`, its current status for that version is REMOVED — say clearly that it was removed and do NOT report older `alpha`/`beta`/`stable` entries as its current state.
 - Never mix facts across Kubernetes versions.
 - If the question asks about a feature/flag NOT present in the excerpts for that version, reply: "Not documented in the requested version(s)."
-- If the question contains a false premise (e.g. claims a stable feature was removed), correct it directly using the excerpt."""
+- If the question contains a false premise (e.g. asks "Why was X removed?" when X is `stable` and does NOT have `removed: true`, or calls a removed gate `alpha`), firmly say the premise is false and state the actual status from the excerpt."""
 
 STOP_WORDS = {
     "the", "and", "for", "with", "that", "this", "from", "are", "was", "were",
