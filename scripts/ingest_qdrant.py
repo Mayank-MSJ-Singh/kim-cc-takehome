@@ -67,6 +67,7 @@ HEADING_RE = re.compile(r"^(#{2,3})\s+(.+?)\s*$")
 HTML_BOUNDARY_RE = re.compile(r"^\s*<!--\s*(overview|body|steps|discussion|objectives|lessoncontent)\s*-->\s*$", re.I)
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
 CODE_SAMPLE_RE = re.compile(r'\{\{[%<]\s*(?:code_sample|codenew)\s+file="([^"]+)"\s*[%<]?\}\}')
+FEATURE_STATE_RE = re.compile(r'feature_gate_name\s*=\s*"([^"]+)"')
 FLAG_RE = re.compile(r"(?<![\w-])--[a-zA-Z][a-zA-Z0-9_-]*")
 API_GV_RE = re.compile(r"\b[a-z0-9.-]+\.k8s\.io/v[0-9]+(?:alpha[0-9]+|beta[0-9]+)?\b")
 VERSION_TOKEN_RE = re.compile(r"\bv[0-9]+(?:alpha[0-9]+|beta[0-9]+)\b")
@@ -86,8 +87,10 @@ class ChunkRecord:
     doc_kind: str
     is_generated: bool
     raw_text: str  # untouched UTF-8 slice from Git file
-    indexed_text: str  # enriched text for dense + native BM25 search
+    indexed_text: str  # breadcrumb + expanded body for dense embedding (matches Parquet cache key)
+    bm25_text: str  # body-only (no breadcrumb) for native BM25 to avoid xberg#1393 sibling dilution
     extracted_identifiers: list[str]
+    linked_gates: list[str]  # unindexed: read-only refs from {{< feature-state feature_gate_name="..." >}}
     raw_sha256: str
     prev_chunk_id: str | None = None
     next_chunk_id: str | None = None
@@ -333,7 +336,9 @@ def chunk_file(
                 is_generated=is_generated,
                 raw_text=raw_slice,
                 indexed_text=indexed[:6000],
+                bm25_text=indexed[:6000],
                 extracted_identifiers=extract_identifiers(indexed + "\n" + raw_slice),
+                linked_gates=[],
                 raw_sha256=raw_sha,
             )
         )
@@ -349,6 +354,7 @@ def chunk_file(
             breadcrumb = " > ".join(p for p in [title, *hpath] if p)
             expanded_body = expand_code_samples(raw_slice, branch_dir)
             indexed = f"{breadcrumb}\n{expanded_body}".strip() if breadcrumb else expanded_body.strip()
+            linked_gates = sorted(set(FEATURE_STATE_RE.findall(raw_slice)))
             chunks.append(
                 ChunkRecord(
                     point_id=make_point_id(branch, rel_path, ordinal),
@@ -363,7 +369,9 @@ def chunk_file(
                     is_generated=is_generated,
                     raw_text=raw_slice,
                     indexed_text=indexed[:6000],
+                    bm25_text=expanded_body.strip()[:6000],
                     extracted_identifiers=extract_identifiers(indexed + "\n" + raw_slice),
+                    linked_gates=linked_gates,
                     raw_sha256=raw_sha,
                 )
             )
@@ -452,9 +460,10 @@ def ensure_collection(client: QdrantClient, col: str, dim: int, recreate: bool) 
         )
         # Create ALL payload indexes BEFORE uploading points.
         # In Qdrant v1.21.0, enable_hnsw=False is mandatory on text & auxiliary indexes.
+        # Native BM25 indexes bm25_text (body-only, avoiding xberg#1393 sibling dilution).
         client.create_payload_index(
             col,
-            field_name="indexed_text",
+            field_name="bm25_text",
             field_schema=models.TextIndexParams(
                 type=models.TextIndexType.TEXT,
                 tokenizer=models.TokenizerType.CODE,
@@ -589,7 +598,9 @@ def upsert_chunks(
                     "is_generated": c.is_generated,
                     "raw_text": c.raw_text,
                     "indexed_text": c.indexed_text,
+                    "bm25_text": c.bm25_text,
                     "extracted_identifiers": c.extracted_identifiers,
+                    "linked_gates": c.linked_gates,
                     "raw_sha256": c.raw_sha256,
                     "prev_chunk_id": c.prev_chunk_id,
                     "next_chunk_id": c.next_chunk_id,
@@ -672,11 +683,23 @@ def main() -> int:
     if missing_keys:
         import onnxruntime as ort
 
-        if hasattr(ort, "preload_dlls"):
+        device = os.environ.get("EMBED_DEVICE", "auto").strip().lower()
+        if device in ("auto", "cuda") and hasattr(ort, "preload_dlls"):
             ort.preload_dlls()
         avail = ort.get_available_providers()
-        providers = ["CUDAExecutionProvider", "CPUExecutionProvider"] if "CUDAExecutionProvider" in avail else ["CPUExecutionProvider"]
-        print(f"Loading fastembed model: {args.model} (providers={providers})...")
+        if device == "cpu":
+            providers = ["CPUExecutionProvider"]
+        elif device == "cuda":
+            if "CUDAExecutionProvider" not in avail:
+                raise RuntimeError(f"EMBED_DEVICE=cuda requested, but available providers are {avail}")
+            providers = ["CUDAExecutionProvider", "CPUExecutionProvider"]
+        else:
+            providers = (
+                ["CUDAExecutionProvider", "CPUExecutionProvider"]
+                if "CUDAExecutionProvider" in avail
+                else ["CPUExecutionProvider"]
+            )
+        print(f"Loading fastembed model: {args.model} (EMBED_DEVICE={device}, providers={providers})...")
         embedder = TextEmbedding(model_name=args.model, providers=providers)
         missing_texts = [unique_texts[k] for k in missing_keys]
         t_emb = time.time()
@@ -727,10 +750,12 @@ def main() -> int:
                 optimizers_config=models.OptimizersConfigDiff(indexing_threshold=10000),
             )
 
-        # Wait briefly for green status
-        for _ in range(60):
+        # Wait briefly for async upserts to flush and green status
+        expected = len(chunks) if not is_inc else None
+        for _ in range(120):
             info = client.get_collection(col)
-            if str(info.status).lower().endswith("green"):
+            ready = str(info.status).lower().endswith("green")
+            if ready and (expected is None or (info.points_count or 0) >= expected):
                 break
             time.sleep(0.5)
         info = client.get_collection(col)
