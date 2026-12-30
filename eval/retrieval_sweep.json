@@ -1,0 +1,2493 @@
+{
+  "timestamp_utc": "2026-12-30T13:08:54Z",
+  "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+  "n_queries": 140,
+  "embed_device": "cpu",
+  "results": [
+    {
+      "fusion": "dense_only",
+      "exclude_generated": false,
+      "overall": {
+        "n_scored": 116,
+        "recall_at_5": 0.9009,
+        "recall_at_10": 0.9375,
+        "full_ctx_recall": 0.9461,
+        "mrr": 0.7899,
+        "ndcg_at_10": 0.8226,
+        "version_purity": 0.9793,
+        "ans_false_weak": 0.0,
+        "unans_weak_recall": 0.0,
+        "unans_no_ident_hit": 1.0,
+        "p50_ms": 17.47,
+        "p95_ms": 25.29,
+        "flip_rate_vs_rrf_k61": 0.3286
+      },
+      "per_slice": {
+        "A_single_version": {
+          "latency_ms": 18.3718,
+          "recall_at_5": 0.9688,
+          "recall_at_10": 0.9688,
+          "full_ctx_recall": 0.9688,
+          "mrr": 0.8516,
+          "ndcg_at_10": 0.881,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 32
+        },
+        "B_cross_version_diff": {
+          "latency_ms": 22.1742,
+          "recall_at_5": 0.7708,
+          "recall_at_10": 0.9062,
+          "full_ctx_recall": 0.9479,
+          "mrr": 0.7963,
+          "ndcg_at_10": 0.82,
+          "version_purity": 0.9583,
+          "false_weak": 0.0,
+          "n": 24
+        },
+        "C_exact_cli_api_sc": {
+          "latency_ms": 17.9683,
+          "recall_at_5": 0.9643,
+          "recall_at_10": 0.9643,
+          "full_ctx_recall": 0.9643,
+          "mrr": 0.7821,
+          "ndcg_at_10": 0.8135,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 28
+        },
+        "D_abstention_traps": {
+          "latency_ms": 16.5014,
+          "unans_weak": 0.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 24
+        },
+        "E2_cache_traps": {
+          "latency_ms": 17.9094,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.8333,
+          "ndcg_at_10": 0.875,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 8
+        },
+        "E_external_holdout": {
+          "latency_ms": 15.4383,
+          "recall_at_5": 0.8333,
+          "recall_at_10": 0.875,
+          "full_ctx_recall": 0.875,
+          "mrr": 0.6958,
+          "ndcg_at_10": 0.7403,
+          "version_purity": 0.9417,
+          "false_weak": 0.0,
+          "n": 24
+        }
+      },
+      "missed_examples": [
+        {
+          "id": "A-032",
+          "slice": "A_single_version",
+          "subkind": "",
+          "query": "In Kubernetes v1.38, what is the documented status of DRAListTypeAttributes?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAListTypeAttributes.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/node/dra-standard-device-attributes.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/manage-kubernetes-objects/declarative-config.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/kubernetes-api/apiextensions/custom-resource-definition-v1.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "B-020",
+          "slice": "B_cross_version_diff",
+          "subkind": "",
+          "query": "Across Kubernetes versions, when did the CompositePodGroup feature gate change stage or default?",
+          "gold": [
+            [
+              "v1.37",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/CompositePodGroup.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/CompositePodGroup.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/concepts/workloads/workload-api/workloadbuilder.md"
+            ],
+            [
+              "v1.37",
+              "content/en/docs/concepts/workloads/workload-api/_index.md"
+            ],
+            [
+              "v1.36",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DefaultHostNetworkHostPortsInPodTemplates.md"
+            ],
+            [
+              "v1.35",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DefaultHostNetworkHostPortsInPodTemplates.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/workloads/workload-api/_index.md"
+            ]
+          ],
+          "exact_ident_triggered": true,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "B-022",
+          "slice": "B_cross_version_diff",
+          "subkind": "",
+          "query": "Across Kubernetes versions, when did the DRADeviceBindingConditions feature gate change stage or default?",
+          "gold": [
+            [
+              "v1.35",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceBindingConditions.md"
+            ],
+            [
+              "v1.36",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceBindingConditions.md"
+            ],
+            [
+              "v1.37",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceBindingConditions.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceBindingConditions.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/PodReadyToStartContainersCondition.md"
+            ],
+            [
+              "v1.37",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/PodReadyToStartContainersCondition.md"
+            ],
+            [
+              "v1.36",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/PodReadyToStartContainersCondition.md"
+            ],
+            [
+              "v1.35",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/PodReadyToStartContainersCondition.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/config-api/kube-scheduler-config.v1.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "B-023",
+          "slice": "B_cross_version_diff",
+          "subkind": "",
+          "query": "Across Kubernetes versions, when did the DRADeviceTaints feature gate change stage or default?",
+          "gold": [
+            [
+              "v1.35",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ],
+            [
+              "v1.36",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ],
+            [
+              "v1.37",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+            ],
+            [
+              "v1.37",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+            ],
+            [
+              "v1.36",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+            ],
+            [
+              "v1.35",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "C-004",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "cli_flag",
+          "query": "In Kubernetes v1.38, what does the --config-dir flag do on kubelet?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/kubelet.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/node/kubelet-config-directory-merging.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/administer-cluster/kubelet-config-file.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/administer-cluster/kubelet-credential-provider.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/setup/production-environment/tools/kubeadm/kubelet-integration.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-reconfigure.md"
+            ]
+          ],
+          "exact_ident_triggered": true,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "E-005",
+          "slice": "E_external_holdout",
+          "subkind": "task",
+          "query": "What kind of resources does DRA often let you request and share among Pods?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/tasks/configure-pod-container/assign-resources/set-up-dra-cluster.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/concepts/workloads/podgroup-api/_index.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/glossary/dra.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/dynamic-resource-allocation/_index.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/cluster-administration/dra.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": [
+            "v1.38:DRAWorkloadResourceClaims",
+            "v1.38:DynamicResourceAllocation"
+          ]
+        },
+        {
+          "id": "E-009",
+          "slice": "E_external_holdout",
+          "subkind": "reference",
+          "query": "What is the fundamental fabric of Kubernetes?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/using-api/_index.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/setup-tools/kubeadm/implementation-details.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tutorials/kubernetes-basics/create-cluster/cluster-intro.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/overview/_index.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/configuration/manage-resources-containers.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/manage-kubernetes-objects/kustomization.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "E-013",
+          "slice": "E_external_holdout",
+          "subkind": "reference",
+          "query": "Which section does the node reference say contains local files and paths used by the kubelet?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/node/_index.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/node/kubelet-files.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/GracefulNodeShutdown.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": [
+            "v1.38:GracefulNodeShutdown"
+          ]
+        }
+      ],
+      "label": "dense_only"
+    },
+    {
+      "fusion": "bm25_only",
+      "exclude_generated": false,
+      "overall": {
+        "n_scored": 116,
+        "recall_at_5": 0.9382,
+        "recall_at_10": 0.9784,
+        "full_ctx_recall": 0.9828,
+        "mrr": 0.8119,
+        "ndcg_at_10": 0.8529,
+        "version_purity": 0.9793,
+        "ans_false_weak": 0.0,
+        "unans_weak_recall": 0.0,
+        "unans_no_ident_hit": 1.0,
+        "p50_ms": 16.96,
+        "p95_ms": 24.67,
+        "flip_rate_vs_rrf_k61": 0.2357
+      },
+      "per_slice": {
+        "A_single_version": {
+          "latency_ms": 19.1284,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.8682,
+          "ndcg_at_10": 0.9013,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 32
+        },
+        "B_cross_version_diff": {
+          "latency_ms": 20.8368,
+          "recall_at_5": 0.7847,
+          "recall_at_10": 0.9792,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.7306,
+          "ndcg_at_10": 0.7948,
+          "version_purity": 0.9583,
+          "false_weak": 0.0,
+          "n": 24
+        },
+        "C_exact_cli_api_sc": {
+          "latency_ms": 17.84,
+          "recall_at_5": 0.9643,
+          "recall_at_10": 0.9643,
+          "full_ctx_recall": 0.9643,
+          "mrr": 0.8167,
+          "ndcg_at_10": 0.8476,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 28
+        },
+        "D_abstention_traps": {
+          "latency_ms": 16.7744,
+          "unans_weak": 0.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.8083,
+          "ndcg_at_10": 0.8566,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 24
+        },
+        "E2_cache_traps": {
+          "latency_ms": 16.3979,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.9375,
+          "ndcg_at_10": 0.9539,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 8
+        },
+        "E_external_holdout": {
+          "latency_ms": 13.9326,
+          "recall_at_5": 0.9583,
+          "recall_at_10": 0.9583,
+          "full_ctx_recall": 0.9583,
+          "mrr": 0.7708,
+          "ndcg_at_10": 0.8189,
+          "version_purity": 0.9417,
+          "false_weak": 0.0,
+          "n": 24
+        }
+      },
+      "missed_examples": [
+        {
+          "id": "B-020",
+          "slice": "B_cross_version_diff",
+          "subkind": "",
+          "query": "Across Kubernetes versions, when did the CompositePodGroup feature gate change stage or default?",
+          "gold": [
+            [
+              "v1.37",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/CompositePodGroup.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/CompositePodGroup.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/concepts/workloads/workload-api/_index.md"
+            ],
+            [
+              "v1.37",
+              "content/en/docs/concepts/workloads/workload-api/_index.md"
+            ],
+            [
+              "v1.36",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/NewVolumeManagerReconstruction.md"
+            ],
+            [
+              "v1.35",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/NewVolumeManagerReconstruction.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/workloads/pods/scheduling-group.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "C-014",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "api_ref",
+          "query": "In the Kubernetes v1.38 API reference, describe the Endpoints resource specification.",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/kubernetes-api/core/endpoints-v1.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/config-api/apiserver-audit.v1.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/config-api/kubelet-config.v1beta1.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/labels-annotations-taints/_index.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/external-api/metrics.v1.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": [
+            "v1.38:H2CContainerProbe",
+            "v1.38:GRPCContainerProbeTLS"
+          ]
+        },
+        {
+          "id": "E-005",
+          "slice": "E_external_holdout",
+          "subkind": "task",
+          "query": "What kind of resources does DRA often let you request and share among Pods?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/tasks/configure-pod-container/assign-resources/set-up-dra-cluster.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/glossary/dra.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/policy/resource-quotas.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/configure-pod-container/assign-resources/allocate-devices-dra.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tutorials/cluster-management/install-use-dra.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": [
+            "v1.38:DRAExtendedResourceCapacity",
+            "v1.38:PodLevelResources"
+          ]
+        }
+      ],
+      "label": "bm25_only"
+    },
+    {
+      "fusion": "rrf_k2",
+      "exclude_generated": false,
+      "overall": {
+        "n_scored": 116,
+        "recall_at_5": 0.9612,
+        "recall_at_10": 0.9763,
+        "full_ctx_recall": 0.9828,
+        "mrr": 0.8703,
+        "ndcg_at_10": 0.8962,
+        "version_purity": 0.9793,
+        "ans_false_weak": 0.0,
+        "unans_weak_recall": 1.0,
+        "unans_no_ident_hit": 1.0,
+        "p50_ms": 21.93,
+        "p95_ms": 37.94,
+        "flip_rate_vs_rrf_k61": 0.1143
+      },
+      "per_slice": {
+        "A_single_version": {
+          "latency_ms": 23.0612,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.9245,
+          "ndcg_at_10": 0.9435,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 32
+        },
+        "B_cross_version_diff": {
+          "latency_ms": 30.9472,
+          "recall_at_5": 0.9375,
+          "recall_at_10": 0.9688,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.8802,
+          "ndcg_at_10": 0.9104,
+          "version_purity": 0.9583,
+          "false_weak": 0.0,
+          "n": 24
+        },
+        "C_exact_cli_api_sc": {
+          "latency_ms": 23.1756,
+          "recall_at_5": 0.9286,
+          "recall_at_10": 0.9643,
+          "full_ctx_recall": 0.9643,
+          "mrr": 0.869,
+          "ndcg_at_10": 0.8823,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 28
+        },
+        "D_abstention_traps": {
+          "latency_ms": 22.1442,
+          "unans_weak": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.8542,
+          "ndcg_at_10": 0.891,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 24
+        },
+        "E2_cache_traps": {
+          "latency_ms": 20.2368,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.9375,
+          "ndcg_at_10": 0.9539,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 8
+        },
+        "E_external_holdout": {
+          "latency_ms": 19.5472,
+          "recall_at_5": 0.9583,
+          "recall_at_10": 0.9583,
+          "full_ctx_recall": 0.9583,
+          "mrr": 0.7674,
+          "ndcg_at_10": 0.8161,
+          "version_purity": 0.9417,
+          "false_weak": 0.0,
+          "n": 24
+        }
+      },
+      "missed_examples": [
+        {
+          "id": "B-019",
+          "slice": "B_cross_version_diff",
+          "subkind": "",
+          "query": "How has the ClusterTrustBundleProjection feature gate changed since Kubernetes 1.35?",
+          "gold": [
+            [
+              "v1.35",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/ClusterTrustBundleProjection.md"
+            ],
+            [
+              "v1.36",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/ClusterTrustBundleProjection.md"
+            ],
+            [
+              "v1.37",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/ClusterTrustBundleProjection.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/ClusterTrustBundleProjection.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/ClusterTrustBundleProjection.md"
+            ],
+            [
+              "v1.37",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/ClusterTrustBundleProjection.md"
+            ],
+            [
+              "v1.36",
+              "content/en/docs/reference/access-authn-authz/certificate-signing-requests.md"
+            ],
+            [
+              "v1.35",
+              "content/en/docs/reference/access-authn-authz/certificate-signing-requests.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/access-authn-authz/certificate-signing-requests.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "B-023",
+          "slice": "B_cross_version_diff",
+          "subkind": "",
+          "query": "Across Kubernetes versions, when did the DRADeviceTaints feature gate change stage or default?",
+          "gold": [
+            [
+              "v1.35",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ],
+            [
+              "v1.36",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ],
+            [
+              "v1.37",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+            ],
+            [
+              "v1.37",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+            ],
+            [
+              "v1.36",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+            ],
+            [
+              "v1.35",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "C-014",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "api_ref",
+          "query": "In the Kubernetes v1.38 API reference, describe the Endpoints resource specification.",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/kubernetes-api/core/endpoints-v1.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/config-api/apiserver-audit.v1.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/kubernetes-api/_index.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/labels-annotations-taints/_index.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/glossary/api-resource.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": [
+            "v1.38:H2CContainerProbe"
+          ]
+        },
+        {
+          "id": "E-005",
+          "slice": "E_external_holdout",
+          "subkind": "task",
+          "query": "What kind of resources does DRA often let you request and share among Pods?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/tasks/configure-pod-container/assign-resources/set-up-dra-cluster.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/glossary/dra.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/workloads/podgroup-api/_index.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/policy/resource-quotas.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": [
+            "v1.38:DRAWorkloadResourceClaims",
+            "v1.38:DRAExtendedResourceCapacity",
+            "v1.38:DynamicResourceAllocation"
+          ]
+        }
+      ],
+      "label": "rrf_k2"
+    },
+    {
+      "fusion": "rrf_k10",
+      "exclude_generated": false,
+      "overall": {
+        "n_scored": 116,
+        "recall_at_5": 0.9741,
+        "recall_at_10": 0.9892,
+        "full_ctx_recall": 0.9914,
+        "mrr": 0.887,
+        "ndcg_at_10": 0.9141,
+        "version_purity": 0.9793,
+        "ans_false_weak": 0.0,
+        "unans_weak_recall": 1.0,
+        "unans_no_ident_hit": 1.0,
+        "p50_ms": 20.9,
+        "p95_ms": 37.74,
+        "flip_rate_vs_rrf_k61": 0.0571
+      },
+      "per_slice": {
+        "A_single_version": {
+          "latency_ms": 20.5051,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.9167,
+          "ndcg_at_10": 0.9382,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 32
+        },
+        "B_cross_version_diff": {
+          "latency_ms": 31.0854,
+          "recall_at_5": 0.9583,
+          "recall_at_10": 0.9896,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.881,
+          "ndcg_at_10": 0.9207,
+          "version_purity": 0.9583,
+          "false_weak": 0.0,
+          "n": 24
+        },
+        "C_exact_cli_api_sc": {
+          "latency_ms": 23.1662,
+          "recall_at_5": 0.9643,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.9077,
+          "ndcg_at_10": 0.9238,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 28
+        },
+        "D_abstention_traps": {
+          "latency_ms": 20.9093,
+          "unans_weak": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.8611,
+          "ndcg_at_10": 0.8968,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 24
+        },
+        "E2_cache_traps": {
+          "latency_ms": 20.5163,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.9375,
+          "ndcg_at_10": 0.9539,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 8
+        },
+        "E_external_holdout": {
+          "latency_ms": 19.0219,
+          "recall_at_5": 0.9583,
+          "recall_at_10": 0.9583,
+          "full_ctx_recall": 0.9583,
+          "mrr": 0.8125,
+          "ndcg_at_10": 0.8507,
+          "version_purity": 0.9417,
+          "false_weak": 0.0,
+          "n": 24
+        }
+      },
+      "missed_examples": [
+        {
+          "id": "B-023",
+          "slice": "B_cross_version_diff",
+          "subkind": "",
+          "query": "Across Kubernetes versions, when did the DRADeviceTaints feature gate change stage or default?",
+          "gold": [
+            [
+              "v1.35",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ],
+            [
+              "v1.36",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ],
+            [
+              "v1.37",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+            ],
+            [
+              "v1.37",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+            ],
+            [
+              "v1.36",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+            ],
+            [
+              "v1.35",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "E-005",
+          "slice": "E_external_holdout",
+          "subkind": "task",
+          "query": "What kind of resources does DRA often let you request and share among Pods?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/tasks/configure-pod-container/assign-resources/set-up-dra-cluster.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/glossary/dra.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/workloads/podgroup-api/_index.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tutorials/cluster-management/install-use-dra.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/configure-pod-container/assign-resources/allocate-devices-dra.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": [
+            "v1.38:DRAExtendedResourceCapacity",
+            "v1.38:DRAWorkloadResourceClaims",
+            "v1.38:DynamicResourceAllocation"
+          ]
+        }
+      ],
+      "label": "rrf_k10"
+    },
+    {
+      "fusion": "rrf_k61",
+      "exclude_generated": false,
+      "overall": {
+        "n_scored": 116,
+        "recall_at_5": 0.9626,
+        "recall_at_10": 0.9806,
+        "full_ctx_recall": 0.9828,
+        "mrr": 0.8907,
+        "ndcg_at_10": 0.9138,
+        "version_purity": 0.9793,
+        "ans_false_weak": 0.0,
+        "unans_weak_recall": 1.0,
+        "unans_no_ident_hit": 1.0,
+        "p50_ms": 21.06,
+        "p95_ms": 37.55,
+        "flip_rate_vs_rrf_k61": 0.0
+      },
+      "per_slice": {
+        "A_single_version": {
+          "latency_ms": 20.4936,
+          "recall_at_5": 0.9688,
+          "recall_at_10": 0.9688,
+          "full_ctx_recall": 0.9688,
+          "mrr": 0.9323,
+          "ndcg_at_10": 0.9416,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 32
+        },
+        "B_cross_version_diff": {
+          "latency_ms": 30.2207,
+          "recall_at_5": 0.9444,
+          "recall_at_10": 0.9896,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.8764,
+          "ndcg_at_10": 0.9134,
+          "version_purity": 0.9583,
+          "false_weak": 0.0,
+          "n": 24
+        },
+        "C_exact_cli_api_sc": {
+          "latency_ms": 22.9256,
+          "recall_at_5": 0.9643,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.9092,
+          "ndcg_at_10": 0.9248,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 28
+        },
+        "D_abstention_traps": {
+          "latency_ms": 20.9995,
+          "unans_weak": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.9028,
+          "ndcg_at_10": 0.9276,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 24
+        },
+        "E2_cache_traps": {
+          "latency_ms": 20.6208,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.9375,
+          "ndcg_at_10": 0.9539,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 8
+        },
+        "E_external_holdout": {
+          "latency_ms": 19.303,
+          "recall_at_5": 0.9583,
+          "recall_at_10": 0.9583,
+          "full_ctx_recall": 0.9583,
+          "mrr": 0.8125,
+          "ndcg_at_10": 0.8507,
+          "version_purity": 0.9417,
+          "false_weak": 0.0,
+          "n": 24
+        }
+      },
+      "missed_examples": [
+        {
+          "id": "A-032",
+          "slice": "A_single_version",
+          "subkind": "",
+          "query": "In Kubernetes v1.38, what is the documented status of DRAListTypeAttributes?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAListTypeAttributes.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/node/dra-standard-device-attributes.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-observability.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRANodeAllocatableResources.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/storage/volume-attributes-classes.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": [
+            "v1.38:DRAWorkloadResourceClaims"
+          ]
+        },
+        {
+          "id": "B-023",
+          "slice": "B_cross_version_diff",
+          "subkind": "",
+          "query": "Across Kubernetes versions, when did the DRADeviceTaints feature gate change stage or default?",
+          "gold": [
+            [
+              "v1.35",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ],
+            [
+              "v1.36",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ],
+            [
+              "v1.37",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+            ],
+            [
+              "v1.37",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+            ],
+            [
+              "v1.36",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+            ],
+            [
+              "v1.35",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "E-005",
+          "slice": "E_external_holdout",
+          "subkind": "task",
+          "query": "What kind of resources does DRA often let you request and share among Pods?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/tasks/configure-pod-container/assign-resources/set-up-dra-cluster.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/glossary/dra.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tutorials/cluster-management/install-use-dra.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/configure-pod-container/assign-resources/allocate-devices-dra.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/workloads/podgroup-api/_index.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": [
+            "v1.38:DRAExtendedResourceCapacity",
+            "v1.38:DRAWorkloadResourceClaims",
+            "v1.38:DynamicResourceAllocation"
+          ]
+        }
+      ],
+      "label": "rrf_k61"
+    },
+    {
+      "fusion": "dbsf",
+      "exclude_generated": false,
+      "overall": {
+        "n_scored": 116,
+        "recall_at_5": 0.9698,
+        "recall_at_10": 0.9828,
+        "full_ctx_recall": 0.9828,
+        "mrr": 0.9084,
+        "ndcg_at_10": 0.9285,
+        "version_purity": 0.9793,
+        "ans_false_weak": 0.0,
+        "unans_weak_recall": 1.0,
+        "unans_no_ident_hit": 1.0,
+        "p50_ms": 21.81,
+        "p95_ms": 37.56,
+        "flip_rate_vs_rrf_k61": 0.0571
+      },
+      "per_slice": {
+        "A_single_version": {
+          "latency_ms": 20.7025,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.9427,
+          "ndcg_at_10": 0.9572,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 32
+        },
+        "B_cross_version_diff": {
+          "latency_ms": 30.9455,
+          "recall_at_5": 0.9792,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.9201,
+          "ndcg_at_10": 0.955,
+          "version_purity": 0.9583,
+          "false_weak": 0.0,
+          "n": 24
+        },
+        "C_exact_cli_api_sc": {
+          "latency_ms": 24.3268,
+          "recall_at_5": 0.9286,
+          "recall_at_10": 0.9643,
+          "full_ctx_recall": 0.9643,
+          "mrr": 0.8973,
+          "ndcg_at_10": 0.9062,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 28
+        },
+        "D_abstention_traps": {
+          "latency_ms": 21.8191,
+          "unans_weak": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.9167,
+          "ndcg_at_10": 0.9385,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 24
+        },
+        "E2_cache_traps": {
+          "latency_ms": 21.8077,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 8
+        },
+        "E_external_holdout": {
+          "latency_ms": 21.0328,
+          "recall_at_5": 0.9583,
+          "recall_at_10": 0.9583,
+          "full_ctx_recall": 0.9583,
+          "mrr": 0.8333,
+          "ndcg_at_10": 0.8661,
+          "version_purity": 0.9417,
+          "false_weak": 0.0,
+          "n": 24
+        }
+      },
+      "missed_examples": [
+        {
+          "id": "C-014",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "api_ref",
+          "query": "In the Kubernetes v1.38 API reference, describe the Endpoints resource specification.",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/kubernetes-api/core/endpoints-v1.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/kubernetes-api/networking/ingress-v1.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/config-api/apiserver-audit.v1.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/overview/kubernetes-api.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/services-networking/service.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/glossary/endpoint.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "E-005",
+          "slice": "E_external_holdout",
+          "subkind": "task",
+          "query": "What kind of resources does DRA often let you request and share among Pods?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/tasks/configure-pod-container/assign-resources/set-up-dra-cluster.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/glossary/dra.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/workloads/podgroup-api/_index.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tutorials/cluster-management/install-use-dra.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": [
+            "v1.38:DRAWorkloadResourceClaims",
+            "v1.38:DRAExtendedResourceCapacity",
+            "v1.38:DynamicResourceAllocation"
+          ]
+        }
+      ],
+      "label": "dbsf"
+    },
+    {
+      "fusion": "rrf_k61",
+      "exclude_generated": true,
+      "overall": {
+        "n_scored": 116,
+        "recall_at_5": 0.8089,
+        "recall_at_10": 0.8254,
+        "full_ctx_recall": 0.8276,
+        "mrr": 0.7757,
+        "ndcg_at_10": 0.7847,
+        "version_purity": 0.9793,
+        "ans_false_weak": 0.0,
+        "unans_weak_recall": 1.0,
+        "unans_no_ident_hit": 1.0,
+        "p50_ms": 21.01,
+        "p95_ms": 36.57,
+        "flip_rate_vs_rrf_k61": 0.1714
+      },
+      "per_slice": {
+        "A_single_version": {
+          "latency_ms": 20.6135,
+          "recall_at_5": 0.9688,
+          "recall_at_10": 0.9688,
+          "full_ctx_recall": 0.9688,
+          "mrr": 0.9375,
+          "ndcg_at_10": 0.9457,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 32
+        },
+        "B_cross_version_diff": {
+          "latency_ms": 30.011,
+          "recall_at_5": 0.9097,
+          "recall_at_10": 0.9896,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.9018,
+          "ndcg_at_10": 0.9195,
+          "version_purity": 0.9583,
+          "false_weak": 0.0,
+          "n": 24
+        },
+        "C_exact_cli_api_sc": {
+          "latency_ms": 23.1647,
+          "recall_at_5": 0.6786,
+          "recall_at_10": 0.6786,
+          "full_ctx_recall": 0.6786,
+          "mrr": 0.6548,
+          "ndcg_at_10": 0.6491,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 28
+        },
+        "D_abstention_traps": {
+          "latency_ms": 21.2025,
+          "unans_weak": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.8611,
+          "ndcg_at_10": 0.8968,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 24
+        },
+        "E2_cache_traps": {
+          "latency_ms": 23.3887,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 8
+        },
+        "E_external_holdout": {
+          "latency_ms": 19.2497,
+          "recall_at_5": 0.5833,
+          "recall_at_10": 0.5833,
+          "full_ctx_recall": 0.5833,
+          "mrr": 0.5,
+          "ndcg_at_10": 0.5218,
+          "version_purity": 0.9417,
+          "false_weak": 0.0,
+          "n": 24
+        }
+      },
+      "missed_examples": [
+        {
+          "id": "A-032",
+          "slice": "A_single_version",
+          "subkind": "",
+          "query": "In Kubernetes v1.38, what is the documented status of DRAListTypeAttributes?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAListTypeAttributes.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/node/dra-standard-device-attributes.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-observability.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/storage/volume-attributes-classes.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRANodeAllocatableResources.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": [
+            "v1.38:DRAWorkloadResourceClaims"
+          ]
+        },
+        {
+          "id": "B-023",
+          "slice": "B_cross_version_diff",
+          "subkind": "",
+          "query": "Across Kubernetes versions, when did the DRADeviceTaints feature gate change stage or default?",
+          "gold": [
+            [
+              "v1.35",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ],
+            [
+              "v1.36",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ],
+            [
+              "v1.37",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+            ],
+            [
+              "v1.37",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+            ],
+            [
+              "v1.36",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+            ],
+            [
+              "v1.35",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "C-002",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "cli_flag",
+          "query": "In Kubernetes v1.38, what does the --disable-admission-plugins flag do on kube-apiserver?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/kube-apiserver.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/access-authn-authz/admission-controllers.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/access-authn-authz/node.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/access-authn-authz/manifest-admission-control.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/setup/production-environment/tools/kubeadm/control-plane-flags.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/configure-pod-container/migrate-from-psp.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "C-004",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "cli_flag",
+          "query": "In Kubernetes v1.38, what does the --config-dir flag do on kubelet?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/kubelet.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/tasks/administer-cluster/kubelet-config-file.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/node/kubelet-config-directory-merging.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/setup/production-environment/tools/kubeadm/kubelet-integration.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/access-authn-authz/kubelet-tls-bootstrapping.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/setup/best-practices/node-conformance.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "C-008",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "cli_flag",
+          "query": "In Kubernetes v1.38, what does the --authorization-webhook-cache-unauthorized-ttl flag do on kube-scheduler?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/kube-scheduler.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/access-authn-authz/authorization.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/instrumentation/zpages.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/access-authn-authz/authentication.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/setup/production-environment/_index.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/security/hardening-guide/scheduler.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": [
+            "v1.38:ComponentFlagz"
+          ]
+        },
+        {
+          "id": "C-009",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "cli_flag",
+          "query": "In Kubernetes v1.38, what does the --show-hidden-metrics-for-version flag do on kube-proxy?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/kube-proxy.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/concepts/cluster-administration/system-metrics.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/deprecation-policy.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/ComponentSLIs.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/architecture/mixed-version-proxy.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/instrumentation/metrics.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "C-010",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "cli_flag",
+          "query": "In Kubernetes v1.38, what does the --proxy-mode flag do on kube-proxy?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/kube-proxy.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/networking/virtual-ips.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tutorials/services/source-ip.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/NFTablesProxyMode.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/node/kernel-version-requirements.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/debug/debug-application/debug-service.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "C-011",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "api_ref",
+          "query": "In the Kubernetes v1.38 API reference, describe the LocalObjectReference resource specification.",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/kubernetes-api/definitions/local-object-reference-v1.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/kubernetes-api/core/pod-v1.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/pod-level-resource-managers.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/services-networking/service.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/labels-annotations-taints/_index.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/configuration/manage-resources-containers.md"
+            ]
+          ],
+          "exact_ident_triggered": true,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "C-013",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "api_ref",
+          "query": "In the Kubernetes v1.38 API reference, describe the ResourceClaimTemplate resource specification.",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/kubernetes-api/resource/resource-claim-template-v1.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/glossary/resourceclaimtemplate.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/configure-pod-container/assign-resources/access-dra-device-metadata.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/configure-pod-container/assign-resources/allocate-devices-dra.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/glossary/resourceclaim.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": [
+            "v1.38:DRAWorkloadResourceClaims"
+          ]
+        },
+        {
+          "id": "C-014",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "api_ref",
+          "query": "In the Kubernetes v1.38 API reference, describe the Endpoints resource specification.",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/kubernetes-api/core/endpoints-v1.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/concepts/overview/kubernetes-api.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/services-networking/service.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/glossary/endpoint.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/services-networking/endpoint-slices.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/using-api/api-concepts.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "C-015",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "api_ref",
+          "query": "In the Kubernetes v1.38 API reference, describe the ConditionsMap resource specification.",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/kubernetes-api/definitions/conditions-map-v1-authorization.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/access-authn-authz/webhook.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/node/node-status.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/access-authn-authz/authorization.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/workloads/pods/probes.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "E-001",
+          "slice": "E_external_holdout",
+          "subkind": "reference",
+          "query": "What does `kubeadm init phase etcd` generate?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_etcd.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/setup-tools/kubeadm/kubeadm-init-phase.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/setup-tools/kubeadm/implementation-details.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/setup/production-environment/tools/kubeadm/setup-ha-etcd-with-kubeadm.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/setup-tools/kubeadm/kubeadm-init.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/setup-tools/kubeadm/kubeadm-join-phase.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        }
+      ],
+      "label": "rrf_k61_nogen"
+    },
+    {
+      "fusion": "dbsf",
+      "exclude_generated": true,
+      "overall": {
+        "n_scored": 116,
+        "recall_at_5": 0.8319,
+        "recall_at_10": 0.8362,
+        "full_ctx_recall": 0.8362,
+        "mrr": 0.7881,
+        "ndcg_at_10": 0.8006,
+        "version_purity": 0.9793,
+        "ans_false_weak": 0.0,
+        "unans_weak_recall": 1.0,
+        "unans_no_ident_hit": 1.0,
+        "p50_ms": 20.96,
+        "p95_ms": 36.12,
+        "flip_rate_vs_rrf_k61": 0.1643
+      },
+      "per_slice": {
+        "A_single_version": {
+          "latency_ms": 21.4731,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.9479,
+          "ndcg_at_10": 0.9613,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 32
+        },
+        "B_cross_version_diff": {
+          "latency_ms": 29.3728,
+          "recall_at_5": 0.9792,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.941,
+          "ndcg_at_10": 0.965,
+          "version_purity": 0.9583,
+          "false_weak": 0.0,
+          "n": 24
+        },
+        "C_exact_cli_api_sc": {
+          "latency_ms": 21.481,
+          "recall_at_5": 0.6786,
+          "recall_at_10": 0.6786,
+          "full_ctx_recall": 0.6786,
+          "mrr": 0.6429,
+          "ndcg_at_10": 0.645,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 28
+        },
+        "D_abstention_traps": {
+          "latency_ms": 21.0301,
+          "unans_weak": 1.0,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 0.9167,
+          "ndcg_at_10": 0.9385,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 24
+        },
+        "E2_cache_traps": {
+          "latency_ms": 20.0846,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "full_ctx_recall": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "version_purity": 1.0,
+          "false_weak": 0.0,
+          "n": 8
+        },
+        "E_external_holdout": {
+          "latency_ms": 19.8445,
+          "recall_at_5": 0.5833,
+          "recall_at_10": 0.5833,
+          "full_ctx_recall": 0.5833,
+          "mrr": 0.5208,
+          "ndcg_at_10": 0.5372,
+          "version_purity": 0.9417,
+          "false_weak": 0.0,
+          "n": 24
+        }
+      },
+      "missed_examples": [
+        {
+          "id": "C-002",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "cli_flag",
+          "query": "In Kubernetes v1.38, what does the --disable-admission-plugins flag do on kube-apiserver?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/kube-apiserver.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/access-authn-authz/admission-controllers.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/access-authn-authz/node.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/access-authn-authz/manifest-admission-control.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/administer-cluster/compress-data.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "C-004",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "cli_flag",
+          "query": "In Kubernetes v1.38, what does the --config-dir flag do on kubelet?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/kubelet.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/tasks/administer-cluster/kubelet-config-file.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/node/kubelet-config-directory-merging.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/setup/production-environment/tools/kubeadm/kubelet-integration.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/administer-cluster/kubelet-credential-provider.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/access-authn-authz/kubelet-tls-bootstrapping.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "C-008",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "cli_flag",
+          "query": "In Kubernetes v1.38, what does the --authorization-webhook-cache-unauthorized-ttl flag do on kube-scheduler?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/kube-scheduler.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/access-authn-authz/authorization.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/instrumentation/zpages.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/security/hardening-guide/scheduler.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/access-authn-authz/authentication.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/setup/production-environment/_index.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": [
+            "v1.38:ComponentFlagz"
+          ]
+        },
+        {
+          "id": "C-009",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "cli_flag",
+          "query": "In Kubernetes v1.38, what does the --show-hidden-metrics-for-version flag do on kube-proxy?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/kube-proxy.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/concepts/cluster-administration/system-metrics.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/deprecation-policy.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/ComponentSLIs.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/architecture/mixed-version-proxy.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/instrumentation/metrics.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "C-010",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "cli_flag",
+          "query": "In Kubernetes v1.38, what does the --proxy-mode flag do on kube-proxy?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/kube-proxy.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/networking/virtual-ips.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tutorials/services/source-ip.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/command-line-tools-reference/feature-gates/NFTablesProxyMode.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/debug/debug-application/debug-service.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/node/kernel-version-requirements.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "C-011",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "api_ref",
+          "query": "In the Kubernetes v1.38 API reference, describe the LocalObjectReference resource specification.",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/kubernetes-api/definitions/local-object-reference-v1.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/kubernetes-api/core/pod-v1.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/labels-annotations-taints/_index.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/services-networking/service.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/pod-level-resource-managers.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/external-api/metrics.v1beta1.md"
+            ]
+          ],
+          "exact_ident_triggered": true,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "C-013",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "api_ref",
+          "query": "In the Kubernetes v1.38 API reference, describe the ResourceClaimTemplate resource specification.",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/kubernetes-api/resource/resource-claim-template-v1.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/glossary/resourceclaimtemplate.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/configure-pod-container/assign-resources/access-dra-device-metadata.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/configure-pod-container/assign-resources/allocate-devices-dra.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/glossary/resourceclaim.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": [
+            "v1.38:DRAWorkloadResourceClaims"
+          ]
+        },
+        {
+          "id": "C-014",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "api_ref",
+          "query": "In the Kubernetes v1.38 API reference, describe the Endpoints resource specification.",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/kubernetes-api/core/endpoints-v1.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/concepts/overview/kubernetes-api.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/services-networking/service.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/glossary/endpoint.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/services-networking/endpoint-slices.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/glossary/api-resource.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "C-015",
+          "slice": "C_exact_cli_api_sc",
+          "subkind": "api_ref",
+          "query": "In the Kubernetes v1.38 API reference, describe the ConditionsMap resource specification.",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/kubernetes-api/definitions/conditions-map-v1-authorization.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/access-authn-authz/webhook.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/glossary/condition.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/access-authn-authz/authorization.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/node/node-status.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "E-001",
+          "slice": "E_external_holdout",
+          "subkind": "reference",
+          "query": "What does `kubeadm init phase etcd` generate?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_etcd.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/setup-tools/kubeadm/kubeadm-init-phase.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/setup-tools/kubeadm/implementation-details.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/setup/production-environment/tools/kubeadm/setup-ha-etcd-with-kubeadm.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/setup-tools/kubeadm/kubeadm-init.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/setup-tools/kubeadm/kubeadm-join-phase.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "E-002",
+          "slice": "E_external_holdout",
+          "subkind": "reference",
+          "query": "What does `kubeadm join phase control-plane-join all` do?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_control-plane-join_all.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/reference/setup-tools/kubeadm/kubeadm-join-phase.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/setup/production-environment/tools/kubeadm/high-availability.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/setup-tools/kubeadm/kubeadm-init.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/reference/setup-tools/kubeadm/kubeadm-join.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        },
+        {
+          "id": "E-003",
+          "slice": "E_external_holdout",
+          "subkind": "reference",
+          "query": "What does kubectl rollout pause do to the provided resource?",
+          "gold": [
+            [
+              "v1.38",
+              "content/en/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_pause.md"
+            ]
+          ],
+          "top5": [
+            [
+              "v1.38",
+              "content/en/docs/tasks/run-application/update-deployment-rolling.md"
+            ],
+            [
+              "v1.38",
+              "content/en/docs/concepts/workloads/controllers/deployment.md"
+            ]
+          ],
+          "exact_ident_triggered": false,
+          "linked_gates_fetched": []
+        }
+      ],
+      "label": "dbsf_nogen"
+    }
+  ]
+}

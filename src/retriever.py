@@ -14,6 +14,7 @@ Key design choices (grounded in extra/plan.md):
 from __future__ import annotations
 
 import os
+import re
 import uuid
 from dataclasses import dataclass, field
 from typing import Any
@@ -27,6 +28,15 @@ QDRANT_URL = os.environ.get("QDRANT_URL", "http://localhost:6333")
 DEFAULT_EMBED_MODEL = os.environ.get("EMBED_MODEL", "BAAI/bge-base-en-v1.5")
 POINT_NAMESPACE = uuid.UUID("7f3d4f8a-6e2b-4d4a-9b3e-8d1e2f4a5b6c")
 FEATURE_GATE_PREFIX = "content/en/docs/reference/command-line-tools-reference/feature-gates/"
+CLI_REF_PREFIX = "content/en/docs/reference/command-line-tools-reference/"
+CLI_BINARIES = (
+    "kube-apiserver",
+    "kube-controller-manager",
+    "kube-scheduler",
+    "kube-proxy",
+    "kubelet",
+)
+API_REF_CUE_RE = re.compile(r"\bapi\s+(?:reference|spec(?:ification)?|object)\b", re.I)
 
 PAYLOAD_FIELDS = [
     "version",
@@ -314,6 +324,94 @@ class K8sRetriever:
             fetched_names.append(id_to_gate.get(ch.point_id, ch.file))
         return fetched_chunks, fetched_names
 
+    def _cli_binary_flag_lookup(
+        self, col: str, query: str, flags: list[str], limit: int = 2
+    ) -> list[RetrievedChunk]:
+        """When query names a K8s control-plane/node binary + --flag, look up that binary's CLI reference."""
+        if not flags:
+            return []
+        q_low = query.lower()
+        bins = [b for b in CLI_BINARIES if b in q_low]
+        if not bins:
+            return []
+        out: list[RetrievedChunk] = []
+        for b in bins:
+            cli_file = f"{CLI_REF_PREFIX}{b}.md"
+            res = self.client.query_points(
+                collection_name=col,
+                query=models.TextQuery(text=" ".join(flags)),
+                using="bm25_text",
+                query_filter=models.Filter(
+                    must=[
+                        models.FieldCondition(key="file", match=models.MatchValue(value=cli_file)),
+                    ]
+                ),
+                limit=limit,
+                with_payload=PAYLOAD_FIELDS,
+            )
+            flags_low = [f.lower() for f in flags]
+            for pt in res.points:
+                raw_low = ((pt.payload or {}).get("raw_text") or "").lower()
+                # Keep only chunks that genuinely contain the requested --flag (never boost random flags on fake queries!)
+                if not any(fl in raw_low for fl in flags_low):
+                    continue
+                ch = _point_to_chunk(pt, source="cli_ref_boost")
+                ch.bm25_score = ch.score
+                out.append(ch)
+        return out
+
+    def _api_ref_lookup(
+        self,
+        col: str,
+        query: str,
+        qvec: list[float],
+        fusion: str,
+        prefetch_limit: int,
+        limit: int = 2,
+    ) -> list[RetrievedChunk]:
+        """When query explicitly asks for the 'API reference', fetch top matching api_ref chunks."""
+        if not API_REF_CUE_RE.search(query):
+            return []
+        qfilter = models.Filter(
+            must=[models.FieldCondition(key="doc_kind", match=models.MatchValue(value="api_ref"))]
+        )
+        if fusion == "dense_only":
+            res = self.client.query_points(
+                collection_name=col,
+                query=qvec,
+                using="dense",
+                query_filter=qfilter,
+                limit=limit,
+                with_payload=PAYLOAD_FIELDS,
+            )
+        elif fusion == "bm25_only":
+            res = self.client.query_points(
+                collection_name=col,
+                query=models.TextQuery(text=query),
+                using="bm25_text",
+                query_filter=qfilter,
+                limit=limit,
+                with_payload=PAYLOAD_FIELDS,
+            )
+        else:
+            res = self.client.query_points(
+                collection_name=col,
+                prefetch=[
+                    models.Prefetch(query=qvec, using="dense", limit=max(prefetch_limit, limit)),
+                    models.Prefetch(
+                        query=models.TextQuery(text=query),
+                        using="bm25_text",
+                        limit=max(prefetch_limit, limit),
+                    ),
+                ],
+                query=self._build_fusion_query(fusion),
+                query_filter=qfilter,
+                limit=limit,
+                with_payload=PAYLOAD_FIELDS,
+                with_prefetch_scores=True,
+            )
+        return [_point_to_chunk(pt, source="api_ref_boost") for pt in res.points]
+
     def _is_weak_match(
         self, chunks: list[RetrievedChunk], identifiers: list[str], fusion: str
     ) -> bool:
@@ -322,13 +420,24 @@ class K8sRetriever:
         if fusion in ("dense_only", "bm25_only"):
             return False
         top = chunks[0]
-        # High dense score / missing BM25 on exact-identifier query -> strong weak-match signal
+        # Exact-identifier query: weak ONLY if no top chunk actually carries the identifier
+        # (do NOT penalize exact_ident prepends whose bm25_score is None!).
         if identifiers:
             id_set = set(identifiers)
-            any_ident_in_top = any(id_set.intersection(c.extracted_identifiers) for c in chunks[:5])
-            top_has_bm25 = any(c.bm25_score is not None for c in chunks[:3])
-            if not any_ident_in_top or not top_has_bm25:
+            id_low = {x.lower() for x in identifiers}
+            any_ident_in_top = any(
+                id_set.intersection(c.extracted_identifiers)
+                or any(tok in c.raw_text.lower() for tok in id_low)
+                or c.source == "exact_ident"
+                for c in chunks[:8]
+            )
+            if not any_ident_in_top:
                 return True
+            hybrid_top = [c for c in chunks[:5] if c.source in ("hybrid", "cli_ref_boost")]
+            has_exact_hit = any(c.source in ("exact_ident", "cli_ref_boost") for c in chunks[:5])
+            if not has_exact_hit and hybrid_top and all(c.bm25_score is None for c in hybrid_top[:3]):
+                return True
+            return False
         if top.dense_score is not None and top.dense_score < 0.55 and top.bm25_score is None:
             return True
         return False
@@ -357,6 +466,8 @@ class K8sRetriever:
         fallback_used = False
 
         k_each = per_branch_k if route.is_diff else top_k
+        per_branch_hits: list[list[RetrievedChunk]] = []
+        linked_chunks_all: list[RetrievedChunk] = []
 
         for ver in route.versions:
             bi = self.branches[ver]
@@ -373,7 +484,16 @@ class K8sRetriever:
             )
 
             # Conditional exact-identifier lookup (only when query actually contains identifiers)
+            prepend_hits: list[RetrievedChunk] = []
             if route.identifiers:
+                flags = [i for i in route.identifiers if i.startswith("--")]
+                # General rule: when naming a CLI binary + --flag, pull that binary's CLI reference doc
+                if flags and not exclude_generated:
+                    cli_hits = self._cli_binary_flag_lookup(bi.collection, query, flags, limit=2)
+                    if cli_hits:
+                        exact_triggered = True
+                        prepend_hits.extend(cli_hits)
+
                 id_set = set(route.identifiers)
                 already_hit = any(id_set.intersection(c.extracted_identifiers) for c in hits[:3])
                 missing_bm25 = all(c.bm25_score is None for c in hits[:3])
@@ -381,59 +501,97 @@ class K8sRetriever:
                     exact_hits = self._exact_identifier_lookup(bi.collection, route.identifiers, limit=3)
                     if exact_hits:
                         exact_triggered = True
-                        seen_here = {c.point_id for c in hits}
-                        # Prepend exact hits that aren't already near the top
-                        prepend = [e for e in exact_hits if e.point_id not in seen_here]
-                        hits = (prepend + hits)[:k_each]
+                        prepend_hits.extend(exact_hits)
 
-            for h in hits:
-                if h.point_id not in existing_ids:
-                    all_chunks.append(h)
-                    existing_ids.add(h.point_id)
+            # General rule: when explicitly asking for "API reference", prepend top api_ref hits
+            if not exclude_generated and API_REF_CUE_RE.search(query):
+                api_hits = self._api_ref_lookup(
+                    bi.collection, query, qvec, fusion, prefetch_limit, limit=2
+                )
+                if api_hits:
+                    prepend_hits.extend(api_hits)
+
+            if prepend_hits:
+                seen_prepend: set[str] = set()
+                dedup_prepend: list[RetrievedChunk] = []
+                for p in prepend_hits:
+                    if p.point_id not in seen_prepend:
+                        seen_prepend.add(p.point_id)
+                        dedup_prepend.append(p)
+                # Keep prepends first, then non-duplicate hybrid hits up to k_each
+                hits = (dedup_prepend + [h for h in hits if h.point_id not in seen_prepend])[:k_each]
+
+            per_branch_hits.append(hits)
 
             if fetch_linked_gates:
-                gate_chunks, gate_names = self._fetch_linked_gates(bi, hits, existing_ids)
-                all_chunks.extend(gate_chunks)
+                branch_ids = {h.point_id for h in hits}
+                gate_chunks, gate_names = self._fetch_linked_gates(bi, hits, branch_ids)
+                linked_chunks_all.extend(gate_chunks)
                 linked_fetched.extend(f"{ver}:{n}" for n in gate_names)
 
-        # Weak-retrieval check + fallback ONLY for unversioned default_latest queries
-        if route.mode == "default_latest":
-            weak_match = self._is_weak_match(all_chunks, route.identifiers, fusion)
-            if weak_match and enable_fallback and route.fallback_versions:
-                fb_hits: list[RetrievedChunk] = []
-                for ver in route.fallback_versions:
-                    bi = self.branches[ver]
-                    hits = self._search_collection(
-                        col=bi.collection,
-                        query=query,
-                        qvec=qvec,
-                        limit=3,
-                        prefetch_limit=prefetch_limit,
-                        fusion=fusion,
-                        exclude_generated=exclude_generated,
-                        dbsf_weights=dbsf_weights,
-                        rrf_weights=rrf_weights,
-                    )
-                    if route.identifiers:
-                        exact_hits = self._exact_identifier_lookup(bi.collection, route.identifiers, limit=2)
-                        if exact_hits:
-                            exact_triggered = True
-                            seen_here = {c.point_id for c in hits}
-                            hits = [e for e in exact_hits if e.point_id not in seen_here] + hits
-                    # Keep fallback chunks that actually contain query identifiers or strong BM25
-                    for h in hits:
-                        h.source = "fallback"
-                        if route.identifiers:
-                            if set(route.identifiers).intersection(h.extracted_identifiers):
-                                fb_hits.append(h)
-                        elif h.bm25_score is not None:
-                            fb_hits.append(h)
-                if fb_hits:
-                    fallback_used = True
-                    for h in fb_hits[:4]:
+        # Round-robin interleave across branches on multi-version queries so EVERY version sits in top 4-8!
+        if route.is_diff and len(per_branch_hits) > 1:
+            max_len = max(len(bh) for bh in per_branch_hits)
+            for idx in range(max_len):
+                for bh in per_branch_hits:
+                    if idx < len(bh):
+                        h = bh[idx]
                         if h.point_id not in existing_ids:
                             all_chunks.append(h)
                             existing_ids.add(h.point_id)
+        else:
+            for bh in per_branch_hits:
+                for h in bh:
+                    if h.point_id not in existing_ids:
+                        all_chunks.append(h)
+                        existing_ids.add(h.point_id)
+
+        for gc in linked_chunks_all:
+            if gc.point_id not in existing_ids:
+                all_chunks.append(gc)
+                existing_ids.add(gc.point_id)
+
+        # Weak-retrieval detection runs on ALL single-branch queries AND diff queries with explicit
+        # identifiers (catches nonexistent gates like ZeroCopyEtcdTurboMode even on diff wording!).
+        # Fallback still ONLY fires on unversioned default_latest queries.
+        if (not route.is_diff) or bool(route.identifiers):
+            weak_match = self._is_weak_match(all_chunks, route.identifiers, fusion)
+
+        if route.mode == "default_latest" and weak_match and enable_fallback and route.fallback_versions:
+            fb_hits: list[RetrievedChunk] = []
+            for ver in route.fallback_versions:
+                bi = self.branches[ver]
+                hits = self._search_collection(
+                    col=bi.collection,
+                    query=query,
+                    qvec=qvec,
+                    limit=3,
+                    prefetch_limit=prefetch_limit,
+                    fusion=fusion,
+                    exclude_generated=exclude_generated,
+                    dbsf_weights=dbsf_weights,
+                    rrf_weights=rrf_weights,
+                )
+                if route.identifiers:
+                    exact_hits = self._exact_identifier_lookup(bi.collection, route.identifiers, limit=2)
+                    if exact_hits:
+                        exact_triggered = True
+                        seen_here = {c.point_id for c in hits}
+                        hits = [e for e in exact_hits if e.point_id not in seen_here] + hits
+                # Keep fallback chunks that actually contain query identifiers or strong BM25
+                for h in hits:
+                    h.source = "fallback"
+                    if route.identifiers:
+                        if set(route.identifiers).intersection(h.extracted_identifiers):
+                            fb_hits.append(h)
+                    elif h.bm25_score is not None:
+                        fb_hits.append(h)
+            if fb_hits:
+                fallback_used = True
+                for h in fb_hits[:4]:
+                    if h.point_id not in existing_ids:
+                        all_chunks.append(h)
+                        existing_ids.add(h.point_id)
 
         return RetrievalResult(
             route=route,

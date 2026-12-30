@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT / "data" / "manifest.json"
 
-VERSION_RE = re.compile(r"(?<![.\d])v?(1\.3[5-8])(?![.\d])", re.I)
+VERSION_RE = re.compile(r"(?<![.\d])v?(1\.3[5-8])(?![\d]|\.\d)", re.I)
 RELEASE_BRANCH_RE = re.compile(r"\brelease-(1\.3[5-8])\b", re.I)
 
 DIFF_CUES_RE = re.compile(
@@ -36,11 +36,11 @@ DIFF_CUES_RE = re.compile(
 FLAG_RE = re.compile(r"(?<![\w-])--[a-zA-Z][a-zA-Z0-9_-]*")
 API_GV_RE = re.compile(r"\b[a-z0-9.-]+\.k8s\.io/v[0-9]+(?:alpha[0-9]+|beta[0-9]+)?\b")
 API_VER_RE = re.compile(r"\bv[0-9]+(?:alpha[0-9]+|beta[0-9]+)\b")
-CAMEL_IDENT_RE = re.compile(r"\b[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]+){1,}\b")
-STOP_CAMEL = {"Kubernetes", "ConfigMap", "DaemonSet"}  # keep rare/specific; note ConfigMap/DaemonSet kept if useful
+# Match PascalCase AND acronym-prefixed K8s names (e.g. NFTablesProxyMode, DRAConsumableCapacity, HPAScaleToZero)
+CAMEL_IDENT_RE = re.compile(r"\b(?:[A-Z]{2,}[a-z0-9]+|[A-Z][a-z0-9]+)(?:[A-Z]+[a-z0-9]*|[A-Z][a-z0-9]+)+\b")
 
 # Always keep real K8s API/gate CamelCase names; only exclude generic non-identifier words if ever matched.
-STOP_CAMEL = {"DoesNot", "HowTo", "WhatIs"}
+STOP_CAMEL = {"DoesNot", "HowTo", "WhatIs", "InKubernetes", "ForKubernetes"}
 
 
 @dataclass(frozen=True)
@@ -133,9 +133,9 @@ def route_query(query: str, branches: dict[str, BranchInfo] | None = None) -> Ro
     if len(mentioned) == 1:
         v = mentioned[0]
         # Handle "what changed since Kubernetes 1.35?" or "when did X change in 1.36?"
-        if re.search(r"\b(since|after|before|between|from)\s+(?:kubernetes\s+|k8s\s+)?v?1\.3[5-8]\b", query, re.I):
+        if re.search(r"\b(since|after|before|between|from)\s+(?:kubernetes\s+|k8s\s+)?v?1\.3[5-8](?![\d]|\.\d)", query, re.I):
             idx = all_versions.index(v)
-            if re.search(r"\b(since|after|from)\s+(?:kubernetes\s+|k8s\s+)?v?1\.3[5-8]\b", query, re.I):
+            if re.search(r"\b(since|after|from)\s+(?:kubernetes\s+|k8s\s+)?v?1\.3[5-8](?![\d]|\.\d)", query, re.I):
                 targets = all_versions[: idx + 1]
             else:
                 targets = all_versions[idx:]

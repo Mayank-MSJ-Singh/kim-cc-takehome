@@ -1,0 +1,29 @@
+{
+  "dataset_path": "eval/eval_dataset.jsonl",
+  "sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+  "total_queries": 140,
+  "slice_counts": {
+    "A_single_version": 32,
+    "B_cross_version_diff": 24,
+    "C_exact_cli_api_sc": 28,
+    "D_abstention_traps": 24,
+    "E_external_holdout": 24,
+    "E2_cache_traps": 8
+  },
+  "max_queries_per_doc_cluster": 1,
+  "branch_commit_shas": {
+    "v1.38": "81debb72f289c738b6324427c7337265b8f4686d",
+    "v1.37": "d443828423edf828d2ce50f05c2d394357c99bf9",
+    "v1.36": "48085192be509fff40d1372c2e228e221af55448",
+    "v1.35": "6c86b2a747d46c2d036fae011b0c7402a2133196"
+  },
+  "external_benchmark": {
+    "name": "evgenypal/k8s-docs-rag-bench",
+    "license": "CC-BY-4.0",
+    "commit": "f8194207544316e1db44ce1f0e81e5cf34a8055b",
+    "file": "qa_test.jsonl",
+    "sampled_count": 24
+  },
+  "rng_seed": 20261230,
+  "blind_to_retriever": true
+}
