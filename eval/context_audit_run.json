@@ -1,0 +1,1748 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-30T18:19:07Z",
+    "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+    "model": "qwen3.8:27b",
+    "base_url": "http://localhost:11434/v1",
+    "reasoning_effort": "none",
+    "fusion": "dbsf",
+    "embed_device": "cpu",
+    "top_k": 6,
+    "per_branch_k": 2,
+    "max_ctx_chunks": 8,
+    "max_chars_per_chunk": 1600,
+    "n_queries": 10,
+    "duration_s": 107.43,
+    "system_prompt": "You are a strictly grounded Kubernetes documentation assistant.\nAnswer the user's question in 1-3 short, factual plain-text sentences using ONLY the provided documentation excerpts.\n\nRULES:\n- Do NOT output JSON, markdown code blocks, or file paths — just the plain answer.\n- For feature gates, state the exact stage (alpha/beta/stable/deprecated/removed), defaultValue (true/false), and version from the excerpt's YAML frontmatter for each requested version.\n- If a feature gate excerpt contains `removed: true`, its current status for that version is REMOVED — say clearly that it was removed and do NOT report older `alpha`/`beta`/`stable` entries as its current state.\n- Never mix facts across Kubernetes versions.\n- If the question asks about a feature/flag NOT present in the excerpts for that version, reply: \"Not documented in the requested version(s).\"\n- If the question contains a false premise (e.g. asks \"Why was X removed?\" when X is `stable` and does NOT have `removed: true`, or calls a removed gate `alpha`), firmly say the premise is false and state the actual status from the excerpt."
+  },
+  "items": [
+    {
+      "id": "A-006",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "For v1.35, is the MutableCSINodeAllocatableCount feature gate enabled by default, and what stage is it in?",
+      "answerable": true,
+      "gold_sources": [
+        {
+          "version": "v1.35",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/MutableCSINodeAllocatableCount.md"
+        }
+      ],
+      "gold_exact_slots": {
+        "v1.35": {
+          "stage": "beta",
+          "defaultValue": true,
+          "fromVersion": "1.35"
+        }
+      },
+      "route": {
+        "mode": "explicit_single",
+        "versions": [
+          "v1.35"
+        ],
+        "is_diff": false,
+        "identifiers": [
+          "MutableCSINodeAllocatableCount"
+        ]
+      },
+      "weak_match": false,
+      "fallback_used": false,
+      "linked_gates_fetched": [],
+      "llm_called": true,
+      "abstained": false,
+      "answer": "For v1.35, the MutableCSINodeAllocatableCount feature gate is in the beta stage and is enabled by default.",
+      "quotes": [
+        {
+          "version": "v1.35",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/MutableCSINodeAllocatableCount.md",
+          "text": "  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.35\""
+        },
+        {
+          "version": "v1.35",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/StorageCapacityScoring.md",
+          "text": "  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.33\""
+        }
+      ],
+      "quote_verifications": [
+        {
+          "ok": true,
+          "match_tier": "EXACT_RAW",
+          "failure_code": "NONE",
+          "version": "v1.35",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/MutableCSINodeAllocatableCount.md",
+          "line_start": 17,
+          "line_end": 19
+        },
+        {
+          "ok": true,
+          "match_tier": "EXACT_RAW",
+          "failure_code": "NONE",
+          "version": "v1.35",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/StorageCapacityScoring.md",
+          "line_start": 9,
+          "line_end": 11
+        }
+      ],
+      "retrieved_docs_count": 6,
+      "any_doc_truncated": true,
+      "retrieved_docs": [
+        {
+          "excerpt_num": 1,
+          "version": "v1.35",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/MutableCSINodeAllocatableCount.md",
+          "start_line": 1,
+          "end_line": 21,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 3.1823,
+          "dense_score": 0.815,
+          "bm25_score": 66.9081,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: MutableCSINodeAllocatableCount\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.33\"\n    toVersion: \"1.33\"\n  - stage: beta\n    defaultValue: false\n    fromVersion: \"1.34\"\n    toVersion: \"1.34\"\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.35\"\n---\nWhen this feature gate is enabled, the `.spec.drivers[*].allocatable.count` field of a CSINode becomes mutable, and a new field, `nodeAllocatableUpdatePeriodSeconds`, is available in the CSIDriver object. This allows periodic updates to a node's reported allocatable volume capacity, preventing stateful pods from becoming stuck due to outdated information that the kube-scheduler relies on.\n",
+          "raw_text_sent_to_llm": "---\ntitle: MutableCSINodeAllocatableCount\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.33\"\n    toVersion: \"1.33\"\n  - stage: beta\n    defaultValue: false\n    fromVersion: \"1.34\"\n    toVersion: \"1.34\"\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.35\"\n---\nWhen this feature gate is enabled, the `.spec.drivers[*].allocatable.count` field of a CSINode becomes mutable, and a new field, `nodeAllocatableUpdatePeriodSeconds`, is available in the CSIDriver object. This allows periodic updates to a node's reported allocatable volume capacity, preventing stateful pods from becoming stuck due to outdated information that the kube-scheduler relies on.\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 2,
+          "version": "v1.35",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/MutablePVNodeAffinity.md",
+          "start_line": 1,
+          "end_line": 14,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.5126,
+          "dense_score": 0.7192,
+          "bm25_score": 31.3547,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: MutablePVNodeAffinity\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.35\"\n---\nAllow update to the `.spec.nodeAffinity` field of a PersistentVolume.\nSee [Updates to node affinity](/docs/concepts/storage/persistent-volumes/#updates-to-node-affinity) for more details.\n",
+          "raw_text_sent_to_llm": "---\ntitle: MutablePVNodeAffinity\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.35\"\n---\nAllow update to the `.spec.nodeAffinity` field of a PersistentVolume.\nSee [Updates to node affinity](/docs/concepts/storage/persistent-volumes/#updates-to-node-affinity) for more details.\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 3,
+          "version": "v1.35",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/MutablePodResourcesForSuspendedJobs.md",
+          "start_line": 1,
+          "end_line": 15,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.1427,
+          "dense_score": 0.6776,
+          "bm25_score": 29.9547,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: MutablePodResourcesForSuspendedJobs \ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha \n    defaultValue: false\n    fromVersion: \"1.35\"\nremoved: false\n---\nEnable the ability to patch pod templates for suspended Jobs, in order to change requests or limits for infrastructure resources.\n\n",
+          "raw_text_sent_to_llm": "---\ntitle: MutablePodResourcesForSuspendedJobs \ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha \n    defaultValue: false\n    fromVersion: \"1.35\"\nremoved: false\n---\nEnable the ability to patch pod templates for suspended Jobs, in order to change requests or limits for infrastructure resources.\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 4,
+          "version": "v1.35",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/StorageCapacityScoring.md",
+          "start_line": 1,
+          "end_line": 19,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.057,
+          "dense_score": 0.6729,
+          "bm25_score": 28.0625,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: StorageCapacityScoring\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.33\"\n---\nThe feature gate `VolumeCapacityPriority` was used in v1.32 to support storage that are\nstatically provisioned. Starting from v1.33, the new feature gate `StorageCapacityScoring`\nreplaces the old `VolumeCapacityPriority` gate with added support to dynamically provisioned storage.\nWhen `StorageCapacityScoring` is enabled, the VolumeBinding plugin in the kube-scheduler is extended\nto score Nodes based on the storage capacity on each of them.\nThis feature is applicable to CSI volumes that supported [Storage Capacity](/docs/concepts/storage/storage-capacity/),\nincluding local storage backed by a CSI driver.\n",
+          "raw_text_sent_to_llm": "---\ntitle: StorageCapacityScoring\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.33\"\n---\nThe feature gate `VolumeCapacityPriority` was used in v1.32 to support storage that are\nstatically provisioned. Starting from v1.33, the new feature gate `StorageCapacityScoring`\nreplaces the old `VolumeCapacityPriority` gate with added support to dynamically provisioned storage.\nWhen `StorageCapacityScoring` is enabled, the VolumeBinding plugin in the kube-scheduler is extended\nto score Nodes based on the storage capacity on each of them.\nThis feature is applicable to CSI volumes that supported [Storage Capacity](/docs/concepts/storage/storage-capacity/),\nincluding local storage backed by a CSI driver.\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 5,
+          "version": "v1.35",
+          "file": "content/en/docs/concepts/storage/storage-limits.md",
+          "start_line": 69,
+          "end_line": 96,
+          "doc_kind": "concept",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 2.2626,
+          "dense_score": 0.7298,
+          "bm25_score": 57.5784,
+          "linked_gates": [
+            "MutableCSINodeAllocatableCount"
+          ],
+          "raw_text_full": "### Mutable CSI Node Allocatable Count\n\n{{< feature-state feature_gate_name=\"MutableCSINodeAllocatableCount\" >}}\n\nCSI drivers can dynamically adjust the maximum number of volumes that can be attached to a Node at runtime. This enhances scheduling accuracy and reduces pod scheduling failures due to changes in resource availability.\n\nTo use this feature, you must enable the `MutableCSINodeAllocatableCount` feature gate on the following components:\n\n- `kube-apiserver`\n- `kubelet`\n\n#### Periodic Updates\n\nWhen enabled, CSI drivers can request periodic updates to their volume limits by setting the `nodeAllocatableUpdatePeriodSeconds` field in the `CSIDriver` specification. For example:\n\n```yaml\napiVersion: storage.k8s.io/v1\nkind: CSIDriver\nmetadata:\n  name: hostpath.csi.k8s.io\nspec:\n  nodeAllocatableUpdatePeriodSeconds: 60\n```\n\nKubelet will periodically call the corresponding CSI driver’s `NodeGetInfo` endpoint to refresh the maximum number of attachable volumes, using the interval specified in `nodeAllocatableUpdatePeriodSeconds`. The minimum allowed value for this field is 10 seconds.\n\nIf a volume attachment operation fails with a `ResourceExhausted` error (gRPC code 8), Kubernetes triggers an immediate update to the allocatable volume count for that Node. Additionally, kubelet marks affected pods as Failed, allowing their controllers to handle recreation. This prevents pods from getting stuck indefinitely in the `ContainerCreating` state.\n\n",
+          "raw_text_sent_to_llm": "### Mutable CSI Node Allocatable Count\n\n{{< feature-state feature_gate_name=\"MutableCSINodeAllocatableCount\" >}}\n\nCSI drivers can dynamically adjust the maximum number of volumes that can be attached to a Node at runtime. This enhances scheduling accuracy and reduces pod scheduling failures due to changes in resource availability.\n\nTo use this feature, you must enable the `MutableCSINodeAllocatableCount` feature gate on the following components:\n\n- `kube-apiserver`\n- `kubelet`\n\n#### Periodic Updates\n\nWhen enabled, CSI drivers can request periodic updates to their volume limits by setting the `nodeAllocatableUpdatePeriodSeconds` field in the `CSIDriver` specification. For example:\n\n```yaml\napiVersion: storage.k8s.io/v1\nkind: CSIDriver\nmetadata:\n  name: hostpath.csi.k8s.io\nspec:\n  nodeAllocatableUpdatePeriodSeconds: 60\n```\n\nKubelet will periodically call the corresponding CSI driver’s `NodeGetInfo` endpoint to refresh the maximum number of attachable volumes, using the interval specified in `nodeAllocatableUpdatePeriodSeconds`. The minimum allowed value for this field is 10 seconds.\n\nIf a volume attachment operation fails with a `ResourceExhausted` error (gRPC code 8), Kubernetes triggers an immediate update to the allocatable volume count for that Node. Additionally, kubelet marks affected pods as Failed, allowing their controllers to handle recreation. This prevents pods from getting stuck indefinitely in the `ContainerCreating` state.\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 6,
+          "version": "v1.35",
+          "file": "content/en/docs/reference/kubernetes-api/config-and-storage-resources/csi-driver-v1.md",
+          "start_line": 53,
+          "end_line": 84,
+          "doc_kind": "api_ref",
+          "is_generated": true,
+          "source": "hybrid",
+          "score": 1.0452,
+          "dense_score": null,
+          "bm25_score": 46.6108,
+          "linked_gates": [],
+          "raw_text_full": "## CSIDriverSpec {#CSIDriverSpec}\n\nCSIDriverSpec is the specification of a CSIDriver.\n\n<hr>\n\n- **attachRequired** (boolean)\n\n  attachRequired indicates this CSI volume driver requires an attach operation (because it implements the CSI ControllerPublishVolume() method), and that the Kubernetes attach detach controller should call the attach volume interface which checks the volumeattachment status and waits until the volume is attached before proceeding to mounting. The CSI external-attacher coordinates with CSI volume driver and updates the volumeattachment status when the attach operation is complete. If the value is specified to false, the attach operation will be skipped. Otherwise the attach operation will be called.\n  \n  This field is immutable.\n\n- **fsGroupPolicy** (string)\n\n  fsGroupPolicy defines if the underlying volume supports changing ownership and permission of the volume before being mounted. Refer to the specific FSGroupPolicy values for additional details.\n  \n  This field was immutable in Kubernetes \\< 1.29 and now is mutable.\n  \n  Defaults to ReadWriteOnceWithFSType, which will examine each volume to determine if Kubernetes should modify ownership and permissions of the volume. With the default policy the defined fsGroup will only be applied if a fstype is defined and the volume's access mode contains ReadWriteOnce.\n\n- **nodeAllocatableUpdatePeriodSeconds** (int64)\n\n  nodeAllocatableUpdatePeriodSeconds specifies the interval between periodic updates of the CSINode allocatable capacity for this driver. When set, both periodic updates and updates triggered by capacity-related failures are enabled. If not set, no updates occur (neither periodic nor upon detecting capacity-related failures), and the allocatable.count remains static. The minimum allowed value for this field is 10 seconds.\n  \n  This is a beta feature and requires the MutableCSINodeAllocatableCount feature gate to be enabled.\n  \n  This field is mutable.\n\n- **podInfoOnMount** (boolean)\n\n  podInfoOnMount indicates this CSI volume driver requires additional pod information (like podName, podUID, etc.) during mount operations, if set to true. If set to false, pod information will not be passed on mount. Default is false.\n  \n",
+          "raw_text_sent_to_llm": "## CSIDriverSpec {#CSIDriverSpec}\n\nCSIDriverSpec is the specification of a CSIDriver.\n\n<hr>\n\n- **attachRequired** (boolean)\n\n  attachRequired indicates this CSI volume driver requires an attach operation (because it implements the CSI ControllerPublishVolume() method), and that the Kubernetes attach detach controller should call the attach volume interface which checks the volumeattachment status and waits until the volume is attached before proceeding to mounting. The CSI external-attacher coordinates with CSI volume driver and updates the volumeattachment status when the attach operation is complete. If the value is specified to false, the attach operation will be skipped. Otherwise the attach operation will be called.\n  \n  This field is immutable.\n\n- **fsGroupPolicy** (string)\n\n  fsGroupPolicy defines if the underlying volume supports changing ownership and permission of the volume before being mounted. Refer to the specific FSGroupPolicy values for additional details.\n  \n  This field was immutable in Kubernetes \\< 1.29 and now is mutable.\n  \n  Defaults to ReadWriteOnceWithFSType, which will examine each volume to determine if Kubernetes should modify ownership and permissions of the volume. With the default policy the defined fsGroup will only be applied if a fstype is defined and the volume's access mode contains ReadWriteOnce.\n\n- **nodeAllocatableUpdatePeriodSeconds** (int64)\n\n  nodeAllocatableUpdatePeriodSeconds specifies the interval between periodic updates of the CSINode allocatable capacity for this driver. When set, both periodic updates and updates triggered by",
+          "was_truncated_for_llm": true
+        }
+      ],
+      "latency_ms": {
+        "retrieval": 55.16,
+        "llm": 11491.82,
+        "total": 11551.33
+      },
+      "tokens": {
+        "in": 1789,
+        "out": 29
+      },
+      "cost_usd": 0.0
+    },
+    {
+      "id": "B-001",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Compare the NFTablesProxyMode feature gate between v1.35 and v1.38.",
+      "answerable": true,
+      "gold_sources": [
+        {
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/NFTablesProxyMode.md"
+        },
+        {
+          "version": "v1.35",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/NFTablesProxyMode.md"
+        }
+      ],
+      "gold_exact_slots": {
+        "v1.38": {
+          "removed": true
+        },
+        "v1.35": {
+          "stage": "stable",
+          "defaultValue": true,
+          "fromVersion": "1.33"
+        }
+      },
+      "route": {
+        "mode": "explicit_multi",
+        "versions": [
+          "v1.38",
+          "v1.35"
+        ],
+        "is_diff": true,
+        "identifiers": [
+          "NFTablesProxyMode"
+        ]
+      },
+      "weak_match": false,
+      "fallback_used": false,
+      "linked_gates_fetched": [],
+      "llm_called": true,
+      "abstained": false,
+      "answer": "In v1.35, the NFTablesProxyMode feature gate is stable with a default value of true. In v1.38, the gate is marked as removed, indicating it is no longer available in that version.",
+      "quotes": [
+        {
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/NFTablesProxyMode.md",
+          "text": "removed: true"
+        },
+        {
+          "version": "v1.35",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/NFTablesProxyMode.md",
+          "text": "  - stage: stable\n    defaultValue: true"
+        }
+      ],
+      "quote_verifications": [
+        {
+          "ok": true,
+          "match_tier": "EXACT_RAW",
+          "failure_code": "NONE",
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/NFTablesProxyMode.md",
+          "line_start": 23,
+          "line_end": 23
+        },
+        {
+          "ok": true,
+          "match_tier": "EXACT_RAW",
+          "failure_code": "NONE",
+          "version": "v1.35",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/NFTablesProxyMode.md",
+          "line_start": 17,
+          "line_end": 18
+        }
+      ],
+      "retrieved_docs_count": 4,
+      "any_doc_truncated": false,
+      "retrieved_docs": [
+        {
+          "excerpt_num": 1,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/NFTablesProxyMode.md",
+          "start_line": 1,
+          "end_line": 25,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 3.0152,
+          "dense_score": 0.7921,
+          "bm25_score": 52.9204,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: NFTablesProxyMode\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.29\"\n    toVersion: \"1.30\"\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.31\"\n    toVersion: \"1.32\"\n  - stage: stable\n    defaultValue: true\n    locked: true\n    fromVersion: \"1.33\"\n    toVersion: \"1.38\"\n\nremoved: true\n---\nAllow running kube-proxy in [nftables mode](/docs/reference/networking/virtual-ips/#proxy-mode-nftables).\n",
+          "raw_text_sent_to_llm": "---\ntitle: NFTablesProxyMode\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.29\"\n    toVersion: \"1.30\"\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.31\"\n    toVersion: \"1.32\"\n  - stage: stable\n    defaultValue: true\n    locked: true\n    fromVersion: \"1.33\"\n    toVersion: \"1.38\"\n\nremoved: true\n---\nAllow running kube-proxy in [nftables mode](/docs/reference/networking/virtual-ips/#proxy-mode-nftables).\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 2,
+          "version": "v1.35",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/NFTablesProxyMode.md",
+          "start_line": 1,
+          "end_line": 22,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 3.0902,
+          "dense_score": 0.7844,
+          "bm25_score": 46.3107,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: NFTablesProxyMode\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.29\"\n    toVersion: \"1.30\"\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.31\"\n    toVersion: \"1.32\"\n  - stage: stable\n    defaultValue: true\n    locked: true\n    fromVersion: \"1.33\"\n---\nAllow running kube-proxy in [nftables mode](/docs/reference/networking/virtual-ips/#proxy-mode-nftables).\n",
+          "raw_text_sent_to_llm": "---\ntitle: NFTablesProxyMode\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.29\"\n    toVersion: \"1.30\"\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.31\"\n    toVersion: \"1.32\"\n  - stage: stable\n    defaultValue: true\n    locked: true\n    fromVersion: \"1.33\"\n---\nAllow running kube-proxy in [nftables mode](/docs/reference/networking/virtual-ips/#proxy-mode-nftables).\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 3,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/NFTablesNetlink.md",
+          "start_line": 1,
+          "end_line": 14,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.8013,
+          "dense_score": 0.7184,
+          "bm25_score": 35.4692,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: NFTablesNetlink\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.37\"\n---\nAllow kube-proxy in `nftables` mode to use netlink directly for nftables operations,\ninstead of running the `nft` command-line tool.\n",
+          "raw_text_sent_to_llm": "---\ntitle: NFTablesNetlink\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.37\"\n---\nAllow kube-proxy in `nftables` mode to use netlink directly for nftables operations,\ninstead of running the `nft` command-line tool.\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 4,
+          "version": "v1.35",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/MinimizeIPTablesRestore.md",
+          "start_line": 1,
+          "end_line": 24,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.5912,
+          "dense_score": 0.714,
+          "bm25_score": 23.216,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: MinimizeIPTablesRestore\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha \n    defaultValue: false\n    fromVersion: \"1.26\"\n    toVersion: \"1.26\"\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.27\"  \n    toVersion: \"1.27\" \n  - stage: stable\n    defaultValue: true\n    fromVersion: \"1.28\" \n    toVersion: \"1.29\" \nremoved: true\n---\nEnables new performance improvement logics\nin the kube-proxy iptables mode.\n",
+          "raw_text_sent_to_llm": "---\ntitle: MinimizeIPTablesRestore\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha \n    defaultValue: false\n    fromVersion: \"1.26\"\n    toVersion: \"1.26\"\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.27\"  \n    toVersion: \"1.27\" \n  - stage: stable\n    defaultValue: true\n    fromVersion: \"1.28\" \n    toVersion: \"1.29\" \nremoved: true\n---\nEnables new performance improvement logics\nin the kube-proxy iptables mode.\n",
+          "was_truncated_for_llm": false
+        }
+      ],
+      "latency_ms": {
+        "retrieval": 42.38,
+        "llm": 12107.29,
+        "total": 12153.76
+      },
+      "tokens": {
+        "in": 1044,
+        "out": 48
+      },
+      "cost_usd": 0.0
+    },
+    {
+      "id": "C-003",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "cli_flag",
+      "query": "In Kubernetes v1.38, what does the --qos-reserved flag do on kubelet?",
+      "answerable": true,
+      "gold_sources": [
+        {
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/kubelet.md"
+        }
+      ],
+      "gold_exact_slots": {
+        "flag": "--qos-reserved",
+        "component": "kubelet"
+      },
+      "route": {
+        "mode": "explicit_single",
+        "versions": [
+          "v1.38"
+        ],
+        "is_diff": false,
+        "identifiers": [
+          "--qos-reserved"
+        ]
+      },
+      "weak_match": false,
+      "fallback_used": false,
+      "linked_gates_fetched": [],
+      "llm_called": true,
+      "abstained": true,
+      "answer": "Not documented in the requested version(s).",
+      "quotes": [],
+      "quote_verifications": [],
+      "retrieved_docs_count": 6,
+      "any_doc_truncated": true,
+      "retrieved_docs": [
+        {
+          "excerpt_num": 1,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/kubelet.md",
+          "start_line": 689,
+          "end_line": 723,
+          "doc_kind": "cli_ref",
+          "is_generated": true,
+          "source": "cli_ref_boost",
+          "score": 11.9126,
+          "dense_score": null,
+          "bm25_score": 11.9126,
+          "linked_gates": [],
+          "raw_text_full": "<tr>\n<td colspan=\"2\">--pods-per-core int32</td>\n</tr>\n<tr>\n<td></td><td style=\"line-height: 130%; word-wrap: break-word;\"><p>Number of Pods per core that can run on this Kubelet. The total number of Pods on this Kubelet cannot exceed max-pods, so max-pods will be used if this calculation results in a larger number of Pods allowed on the Kubelet. A value of 0 disables this limit. (DEPRECATED: This parameter should be set via the config file specified by the Kubelet's --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.)</p></td>\n</tr>\n\n<tr>\n<td colspan=\"2\">--port int32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Default: 10250</td>\n</tr>\n<tr>\n<td></td><td style=\"line-height: 130%; word-wrap: break-word;\"><p>The port for the Kubelet to serve on. (DEPRECATED: This parameter should be set via the config file specified by the Kubelet's --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.)</p></td>\n</tr>\n\n<tr>\n<td colspan=\"2\">--protect-kernel-defaults</td>\n</tr>\n<tr>\n<td></td><td style=\"line-height: 130%; word-wrap: break-word;\"><p>Default kubelet behaviour for kernel tuning. If set, kubelet errors if any of kernel tunables is different than kubelet defaults. (DEPRECATED: This parameter should be set via the config file specified by the Kubelet's --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.)</p></td>\n</tr>\n\n<tr>\n<td colspan=\"2\">--provider-id string</td>\n</tr>\n<tr>\n<td></td><td style=\"line-height: 130%; word-wrap: break-word;\"><p>Unique identifier for identifying the node in a machine database, i.e cloudprovider</p></td>\n</tr>\n\n<tr>\n<td colspan=\"2\">--qos-reserved &lt;comma-separated 'key=value' pairs&gt;</td>\n</tr>\n<tr>\n<td></td><td style=\"line-height: 130%; word-wrap: break-word;\"><p>&lt;Warning: Alpha feature&gt; A set of ResourceName=Percentage (e.g. memory=50%) pairs that describe how pod resource requests are reserved at the QoS level. Currently only memory is supported. Requires the QOSReserved feature gate to be enabled. (DEPRECATED: This parameter should be set via the config file specified by the Kubelet's --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.)</p></td>\n</tr>\n\n",
+          "raw_text_sent_to_llm": "<tr>\n<td colspan=\"2\">--pods-per-core int32</td>\n</tr>\n<tr>\n<td></td><td style=\"line-height: 130%; word-wrap: break-word;\"><p>Number of Pods per core that can run on this Kubelet. The total number of Pods on this Kubelet cannot exceed max-pods, so max-pods will be used if this calculation results in a larger number of Pods allowed on the Kubelet. A value of 0 disables this limit. (DEPRECATED: This parameter should be set via the config file specified by the Kubelet's --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.)</p></td>\n</tr>\n\n<tr>\n<td colspan=\"2\">--port int32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Default: 10250</td>\n</tr>\n<tr>\n<td></td><td style=\"line-height: 130%; word-wrap: break-word;\"><p>The port for the Kubelet to serve on. (DEPRECATED: This parameter should be set via the config file specified by the Kubelet's --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.)</p></td>\n</tr>\n\n<tr>\n<td colspan=\"2\">--protect-kernel-defaults</td>\n</tr>\n<tr>\n<td></td><td style=\"line-height: 130%; word-wrap: break-word;\"><p>Default kubelet behaviour for kernel tuning. If set, kubelet errors if any of kernel tunables is different than kubelet defaults. (DEPRECATED: This parameter should be set via the config file specified by the Kubelet's --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.)</p></td>\n</tr>\n\n<tr>\n<td colspan=\"2\">--provider-id string</td>\n</tr>\n<tr>\n<td></td><td style=\"line-height: 130%; word",
+          "was_truncated_for_llm": true
+        },
+        {
+          "excerpt_num": 2,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/config-api/kubelet-config.v1beta1.md",
+          "start_line": 1526,
+          "end_line": 1575,
+          "doc_kind": "api_ref",
+          "is_generated": true,
+          "source": "hybrid",
+          "score": 1.8635,
+          "dense_score": 0.7648,
+          "bm25_score": 20.4128,
+          "linked_gates": [],
+          "raw_text_full": "The purpose of this format is make sure you have the opportunity to notice\nif the next release hides additional metrics, rather than being surprised\nwhen they are permanently removed in the release after that.\nDefault: &quot;&quot;</p>\n</td>\n</tr>\n<tr><td><code>systemReservedCgroup</code><br/>\n<code>string</code>\n</td>\n<td>\n   <p>systemReservedCgroup helps the kubelet identify absolute name of top level CGroup used\nto enforce <code>systemReserved</code> compute resource reservation for OS system daemons.\nRefer to <a href=\"https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/#node-allocatable\">Node Allocatable</a>\ndoc for more information.\nDefault: &quot;&quot;</p>\n</td>\n</tr>\n<tr><td><code>kubeReservedCgroup</code><br/>\n<code>string</code>\n</td>\n<td>\n   <p>kubeReservedCgroup helps the kubelet identify absolute name of top level CGroup used\nto enforce <code>KubeReserved</code> compute resource reservation for Kubernetes node system daemons.\nRefer to <a href=\"https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/#node-allocatable\">Node Allocatable</a>\ndoc for more information.\nDefault: &quot;&quot;</p>\n</td>\n</tr>\n<tr><td><code>enforceNodeAllocatable</code><br/>\n<code>[]string</code>\n</td>\n<td>\n   <p>This flag specifies the various Node Allocatable enforcements that Kubelet needs to perform.\nThis flag accepts a list of options. Acceptable options are <code>none</code>, <code>pods</code>,\n<code>system-reserved</code>, <code>system-reserved-compressible</code>, <code>kube-reserved</code>, and <code>kube-reserved-compressible</code>.\nIf <code>none</code> is specified, no other options may be specified.\nWhen a <code>system-reserved</code> option is in the list, systemReservedCgroup must be specified.\nWhen a <code>kube-reserved</code> option is in the list, kubeReservedCgroup must be specified.\nIf a <code>compressible</code> option is specified, the corresponding non-compressible option may not be specified.\nThis field is supported only when <code>cgroupsPerQOS</code> is set to true.\nRefer to <a href=\"https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/#node-allocatable\">Node Allocatable</a>\nfor more information.\nDefault: [&quot;pods&quot;]</p>\n</td>\n</tr>\n<tr><td><code>allowedUnsafeSysctls</code><br/>\n<code>[]string</code>\n</td>\n<td>\n   <p>A comma separated whitelist of unsafe sysctls or sysctl patterns (ending in <code>*</code>).\n",
+          "raw_text_sent_to_llm": "The purpose of this format is make sure you have the opportunity to notice\nif the next release hides additional metrics, rather than being surprised\nwhen they are permanently removed in the release after that.\nDefault: &quot;&quot;</p>\n</td>\n</tr>\n<tr><td><code>systemReservedCgroup</code><br/>\n<code>string</code>\n</td>\n<td>\n   <p>systemReservedCgroup helps the kubelet identify absolute name of top level CGroup used\nto enforce <code>systemReserved</code> compute resource reservation for OS system daemons.\nRefer to <a href=\"https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/#node-allocatable\">Node Allocatable</a>\ndoc for more information.\nDefault: &quot;&quot;</p>\n</td>\n</tr>\n<tr><td><code>kubeReservedCgroup</code><br/>\n<code>string</code>\n</td>\n<td>\n   <p>kubeReservedCgroup helps the kubelet identify absolute name of top level CGroup used\nto enforce <code>KubeReserved</code> compute resource reservation for Kubernetes node system daemons.\nRefer to <a href=\"https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/#node-allocatable\">Node Allocatable</a>\ndoc for more information.\nDefault: &quot;&quot;</p>\n</td>\n</tr>\n<tr><td><code>enforceNodeAllocatable</code><br/>\n<code>[]string</code>\n</td>\n<td>\n   <p>This flag specifies the various Node Allocatable enforcements that Kubelet needs to perform.\nThis flag accepts a list of options. Acceptable options are <code>none</code>, <code>pods</code>,\n<code>system-reserved</code>, <code>system-reserved-compressible</code>, <code>kube-reserved</code>, and <code>kube-reserved-compressible</cod",
+          "was_truncated_for_llm": true
+        },
+        {
+          "excerpt_num": 3,
+          "version": "v1.38",
+          "file": "content/en/docs/concepts/windows/intro.md",
+          "start_line": 144,
+          "end_line": 160,
+          "doc_kind": "concept",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.7833,
+          "dense_score": 0.7568,
+          "bm25_score": 20.6838,
+          "linked_gates": [],
+          "raw_text_full": "### Command line options for the kubelet {#kubelet-compatibility}\n\nSome kubelet command line options behave differently on Windows, as described below:\n\n* The `--windows-priorityclass` lets you set the scheduling priority of the kubelet process\n  (see [CPU resource management](/docs/concepts/configuration/windows-resource-management/#resource-management-cpu))\n* The `--kube-reserved`, `--system-reserved` , and `--eviction-hard` flags update\n  [NodeAllocatable](/docs/tasks/administer-cluster/reserve-compute-resources/#node-allocatable)\n* Eviction by using `--enforce-node-allocable` is not implemented\n* When running on a Windows node the kubelet does not have memory or CPU\n  restrictions. `--kube-reserved` and `--system-reserved` only subtract from `NodeAllocatable`\n  and do not guarantee resource provided for workloads.\n  See [Resource Management for Windows nodes](/docs/concepts/configuration/windows-resource-management/#resource-reservation)\n  for more information.\n* The `PIDPressure` Condition is not implemented\n* The kubelet does not take OOM eviction actions\n\n",
+          "raw_text_sent_to_llm": "### Command line options for the kubelet {#kubelet-compatibility}\n\nSome kubelet command line options behave differently on Windows, as described below:\n\n* The `--windows-priorityclass` lets you set the scheduling priority of the kubelet process\n  (see [CPU resource management](/docs/concepts/configuration/windows-resource-management/#resource-management-cpu))\n* The `--kube-reserved`, `--system-reserved` , and `--eviction-hard` flags update\n  [NodeAllocatable](/docs/tasks/administer-cluster/reserve-compute-resources/#node-allocatable)\n* Eviction by using `--enforce-node-allocable` is not implemented\n* When running on a Windows node the kubelet does not have memory or CPU\n  restrictions. `--kube-reserved` and `--system-reserved` only subtract from `NodeAllocatable`\n  and do not guarantee resource provided for workloads.\n  See [Resource Management for Windows nodes](/docs/concepts/configuration/windows-resource-management/#resource-reservation)\n  for more information.\n* The `PIDPressure` Condition is not implemented\n* The kubelet does not take OOM eviction actions\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 4,
+          "version": "v1.38",
+          "file": "content/en/docs/tasks/administer-cluster/reserve-compute-resources.md",
+          "start_line": 148,
+          "end_line": 171,
+          "doc_kind": "task",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.756,
+          "dense_score": 0.7575,
+          "bm25_score": 20.1762,
+          "linked_gates": [],
+          "raw_text_full": "### Explicitly Reserved CPU List\n\n{{< feature-state for_k8s_version=\"v1.17\" state=\"stable\" >}}\n\n**KubeletConfiguration Setting**: `reservedSystemCPUs:`. Example value `0-3`\n\n`reservedSystemCPUs` is meant to define an explicit CPU set for OS system daemons and\nkubernetes system daemons. `reservedSystemCPUs` is for systems that do not intend to\ndefine separate top level cgroups for OS system daemons and kubernetes system daemons\nwith regard to cpuset resource.\nYou cannot use `reservedSystemCPUs` with `kubeReservedCgroup` or\n`systemReservedCgroup`. When you set `reservedSystemCPUs`, its number of CPUs\nreplaces the CPU quantities specified by `kubeReserved` and `systemReserved`\nfor the kubelet's resource reservation.\n\nThis option is specifically designed for Telco/NFV use cases where uncontrolled\ninterrupts/timers may impact the workload performance. You can use this option\nto define the explicit cpuset for the system/kubernetes daemons as well as the\ninterrupts/timers, so the rest CPUs on the system can be used exclusively for\nworkloads, with less impact from uncontrolled interrupts/timers. To move the\nsystem daemon, kubernetes daemons and interrupts/timers to the explicit cpuset\ndefined by this option, other mechanism outside Kubernetes should be used.\nFor example: in Centos, you can do this using the tuned toolset.\n\n",
+          "raw_text_sent_to_llm": "### Explicitly Reserved CPU List\n\n{{< feature-state for_k8s_version=\"v1.17\" state=\"stable\" >}}\n\n**KubeletConfiguration Setting**: `reservedSystemCPUs:`. Example value `0-3`\n\n`reservedSystemCPUs` is meant to define an explicit CPU set for OS system daemons and\nkubernetes system daemons. `reservedSystemCPUs` is for systems that do not intend to\ndefine separate top level cgroups for OS system daemons and kubernetes system daemons\nwith regard to cpuset resource.\nYou cannot use `reservedSystemCPUs` with `kubeReservedCgroup` or\n`systemReservedCgroup`. When you set `reservedSystemCPUs`, its number of CPUs\nreplaces the CPU quantities specified by `kubeReserved` and `systemReserved`\nfor the kubelet's resource reservation.\n\nThis option is specifically designed for Telco/NFV use cases where uncontrolled\ninterrupts/timers may impact the workload performance. You can use this option\nto define the explicit cpuset for the system/kubernetes daemons as well as the\ninterrupts/timers, so the rest CPUs on the system can be used exclusively for\nworkloads, with less impact from uncontrolled interrupts/timers. To move the\nsystem daemon, kubernetes daemons and interrupts/timers to the explicit cpuset\ndefined by this option, other mechanism outside Kubernetes should be used.\nFor example: in Centos, you can do this using the tuned toolset.\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 5,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/config-api/kubelet-config.v1beta1.md",
+          "start_line": 1106,
+          "end_line": 1177,
+          "doc_kind": "api_ref",
+          "is_generated": true,
+          "source": "hybrid",
+          "score": 1.6763,
+          "dense_score": 0.7523,
+          "bm25_score": 19.9745,
+          "linked_gates": [],
+          "raw_text_full": "the minimum percentage of a resource reserved for exclusive use by the\nguaranteed QoS tier.\nCurrently supported resources: &quot;memory&quot;\nRequires the QOSReserved feature gate to be enabled.\nDefault: nil</p>\n</td>\n</tr>\n<tr><td><code>runtimeRequestTimeout</code><br/>\n<a href=\"https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#Duration\"><code>meta/v1.Duration</code></a>\n</td>\n<td>\n   <p>runtimeRequestTimeout is the timeout for all runtime requests except long running\nrequests - pull, logs, exec and attach.\nDefault: &quot;2m&quot;</p>\n</td>\n</tr>\n<tr><td><code>hairpinMode</code><br/>\n<code>string</code>\n</td>\n<td>\n   <p>hairpinMode specifies how the Kubelet should configure the container\nbridge for hairpin packets.\nSetting this flag allows endpoints in a Service to loadbalance back to\nthemselves if they should try to access their own Service. Values:</p>\n<ul>\n<li>&quot;promiscuous-bridge&quot;: make the container bridge promiscuous.</li>\n<li>&quot;hairpin-veth&quot;:       set the hairpin flag on container veth interfaces.</li>\n<li>&quot;none&quot;:               do nothing.</li>\n</ul>\n<p>Generally, one must set <code>--hairpin-mode=hairpin-veth to</code> achieve hairpin NAT,\nbecause promiscuous-bridge assumes the existence of a container bridge named cbr0.\nDefault: &quot;promiscuous-bridge&quot;</p>\n</td>\n</tr>\n<tr><td><code>maxPods</code><br/>\n<code>int32</code>\n</td>\n<td>\n   <p>maxPods is the maximum number of Pods that can run on this Kubelet.\nThe value must be a non-negative integer.\nDefault: 110</p>\n</td>\n</tr>\n<tr><td><code>podCIDR</code><br/>\n<code>string</code>\n</td>\n<td>\n   <p>podCIDR is the CIDR to use for pod IP addresses, only used in standalone mode.\nIn cluster mode, this is obtained from the control plane.\nDefault: &quot;&quot;</p>\n</td>\n</tr>\n<tr><td><code>podPidsLimit</code><br/>\n<code>int64</code>\n</td>\n<td>\n   <p>podPidsLimit is the maximum number of PIDs in any pod.\nDefault: -1</p>\n</td>\n</tr>\n<tr><td><code>resolvConf</code><br/>\n<code>string</code>\n</td>\n<td>\n   <p>resolvConf is the resolver configuration file used as the basis\nfor the container DNS resolution configuration.\nIf set to the empty string, will override the default and effectively disable DNS lookups.\nDefault: &quot;/etc/resolv.conf&quot;</p>\n</td>\n</tr>\n<tr><td><code>runOnce</code><br/>\n<code>bool</code>\n",
+          "raw_text_sent_to_llm": "the minimum percentage of a resource reserved for exclusive use by the\nguaranteed QoS tier.\nCurrently supported resources: &quot;memory&quot;\nRequires the QOSReserved feature gate to be enabled.\nDefault: nil</p>\n</td>\n</tr>\n<tr><td><code>runtimeRequestTimeout</code><br/>\n<a href=\"https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#Duration\"><code>meta/v1.Duration</code></a>\n</td>\n<td>\n   <p>runtimeRequestTimeout is the timeout for all runtime requests except long running\nrequests - pull, logs, exec and attach.\nDefault: &quot;2m&quot;</p>\n</td>\n</tr>\n<tr><td><code>hairpinMode</code><br/>\n<code>string</code>\n</td>\n<td>\n   <p>hairpinMode specifies how the Kubelet should configure the container\nbridge for hairpin packets.\nSetting this flag allows endpoints in a Service to loadbalance back to\nthemselves if they should try to access their own Service. Values:</p>\n<ul>\n<li>&quot;promiscuous-bridge&quot;: make the container bridge promiscuous.</li>\n<li>&quot;hairpin-veth&quot;:       set the hairpin flag on container veth interfaces.</li>\n<li>&quot;none&quot;:               do nothing.</li>\n</ul>\n<p>Generally, one must set <code>--hairpin-mode=hairpin-veth to</code> achieve hairpin NAT,\nbecause promiscuous-bridge assumes the existence of a container bridge named cbr0.\nDefault: &quot;promiscuous-bridge&quot;</p>\n</td>\n</tr>\n<tr><td><code>maxPods</code><br/>\n<code>int32</code>\n</td>\n<td>\n   <p>maxPods is the maximum number of Pods that can run on this Kubelet.\nThe value must be a non-negative integer.\nDefault: 110</p>\n</td>\n</tr>\n<tr><td><code>podCIDR</code><br/>\n<code>string</co",
+          "was_truncated_for_llm": true
+        },
+        {
+          "excerpt_num": 6,
+          "version": "v1.38",
+          "file": "content/en/docs/tasks/administer-cluster/reserve-compute-resources.md",
+          "start_line": 217,
+          "end_line": 248,
+          "doc_kind": "task",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.6456,
+          "dense_score": 0.753,
+          "bm25_score": 19.4333,
+          "linked_gates": [],
+          "raw_text_full": "## General Guidelines\n\nSystem daemons are expected to be treated similar to\n[Guaranteed pods](/docs/tasks/configure-pod-container/quality-service-pod/#create-a-pod-that-gets-assigned-a-qos-class-of-guaranteed).\nSystem daemons can burst within their bounding control groups and this behavior needs\nto be managed as part of kubernetes deployments. For example, `kubelet` should\nhave its own control group and share `kubeReserved` resources with the\ncontainer runtime. However, Kubelet cannot burst and use up all available Node\nresources if `kubeReserved` is enforced.\n\nBe extra careful while enforcing `systemReserved` reservation since it can lead\nto critical system services being CPU starved, OOM killed, or unable\nto fork on the node. The\nrecommendation is to enforce `systemReserved` only if a user has profiled their\nnodes exhaustively to come up with precise estimates and is confident in their\nability to recover if any process in that group is oom-killed.\n\nEnforcing only compressible resources for `kubeReserved` and `systemReserved`\nis less likely to cause disruption while ensuring that the resource is\nallocated appropriately when there is contention.\n\n* To begin with enforce 'Allocatable' on `pods`.\n* Once adequate monitoring and alerting is in place to track kube and system\n  daemons, attempt to enforce compressible resources on `kubeReserved` and `systemReserved`.\n* Attempt to enforce non-compressible `kubeReserved` resources based on usage heuristics.\n* If absolutely necessary, enforce non-compressible `systemReserved` resources over time.\n\nThe resource requirements of kube system daemons may grow over time as more and\nmore features are added. Over time, kubernetes project will attempt to bring\ndown utilization of node system daemons, but that is not a priority as of now.\nSo expect a drop in `Allocatable` capacity in future releases.\n\n",
+          "raw_text_sent_to_llm": "## General Guidelines\n\nSystem daemons are expected to be treated similar to\n[Guaranteed pods](/docs/tasks/configure-pod-container/quality-service-pod/#create-a-pod-that-gets-assigned-a-qos-class-of-guaranteed).\nSystem daemons can burst within their bounding control groups and this behavior needs\nto be managed as part of kubernetes deployments. For example, `kubelet` should\nhave its own control group and share `kubeReserved` resources with the\ncontainer runtime. However, Kubelet cannot burst and use up all available Node\nresources if `kubeReserved` is enforced.\n\nBe extra careful while enforcing `systemReserved` reservation since it can lead\nto critical system services being CPU starved, OOM killed, or unable\nto fork on the node. The\nrecommendation is to enforce `systemReserved` only if a user has profiled their\nnodes exhaustively to come up with precise estimates and is confident in their\nability to recover if any process in that group is oom-killed.\n\nEnforcing only compressible resources for `kubeReserved` and `systemReserved`\nis less likely to cause disruption while ensuring that the resource is\nallocated appropriately when there is contention.\n\n* To begin with enforce 'Allocatable' on `pods`.\n* Once adequate monitoring and alerting is in place to track kube and system\n  daemons, attempt to enforce compressible resources on `kubeReserved` and `systemReserved`.\n* Attempt to enforce non-compressible `kubeReserved` resources based on usage heuristics.\n* If absolutely necessary, enforce non-compressible `systemReserved` resources over time.\n\nThe resource requirements of kube s",
+          "was_truncated_for_llm": true
+        }
+      ],
+      "latency_ms": {
+        "retrieval": 35.27,
+        "llm": 11772.76,
+        "total": 11808.13
+      },
+      "tokens": {
+        "in": 2847,
+        "out": 9
+      },
+      "cost_usd": 0.0
+    },
+    {
+      "id": "C-017",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "feature_state_shortcode",
+      "query": "In Kubernetes v1.38, explain Extend Service IP Ranges and state the feature gate stage of MultiCIDRServiceAllocator.",
+      "answerable": true,
+      "gold_sources": [
+        {
+          "version": "v1.38",
+          "file": "content/en/docs/tasks/network/extend-service-ip-ranges.md"
+        },
+        {
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/MultiCIDRServiceAllocator.md"
+        }
+      ],
+      "gold_exact_slots": {
+        "linked_gate": "MultiCIDRServiceAllocator",
+        "v1.38": {
+          "removed": true
+        }
+      },
+      "route": {
+        "mode": "explicit_single",
+        "versions": [
+          "v1.38"
+        ],
+        "is_diff": false,
+        "identifiers": [
+          "MultiCIDRServiceAllocator"
+        ]
+      },
+      "weak_match": false,
+      "fallback_used": false,
+      "linked_gates_fetched": [],
+      "llm_called": true,
+      "abstained": false,
+      "answer": "In Kubernetes v1.38, extending Service IP ranges involves managing ServiceCIDR objects to define IP address ranges, with the control plane using IPAddress objects to track allocations and ensure unique Service cluster IPs. The MultiCIDRServiceAllocator feature gate is stable with a default value of true in this version.",
+      "quotes": [
+        {
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/MultiCIDRServiceAllocator.md",
+          "text": "removed: true"
+        },
+        {
+          "version": "v1.38",
+          "file": "content/en/docs/reference/networking/virtual-ips.md",
+          "text": "The control plane replaces the existing etcd allocator with a revised implementation\nthat uses IPAddress and ServiceCIDR objects instead of an internal global allocation map.\nEach cluster IP address associated to a Service then references an IPAddress object."
+        }
+      ],
+      "quote_verifications": [
+        {
+          "ok": true,
+          "match_tier": "EXACT_RAW",
+          "failure_code": "NONE",
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/MultiCIDRServiceAllocator.md",
+          "line_start": 23,
+          "line_end": 23
+        },
+        {
+          "ok": true,
+          "match_tier": "EXACT_RAW",
+          "failure_code": "NONE",
+          "version": "v1.38",
+          "file": "content/en/docs/reference/networking/virtual-ips.md",
+          "line_start": 463,
+          "line_end": 465
+        }
+      ],
+      "retrieved_docs_count": 6,
+      "any_doc_truncated": true,
+      "retrieved_docs": [
+        {
+          "excerpt_num": 1,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/MultiCIDRServiceAllocator.md",
+          "start_line": 1,
+          "end_line": 25,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 2.1952,
+          "dense_score": 0.7722,
+          "bm25_score": 58.7313,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: MultiCIDRServiceAllocator\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha \n    defaultValue: false\n    fromVersion: \"1.27\"\n    toVersion: \"1.30\"\n  - stage: beta\n    defaultValue: false\n    fromVersion: \"1.31\"\n    toVersion: \"1.32\"\n  - stage: stable\n    defaultValue: true\n    locked: true\n    fromVersion: \"1.33\"\n    toVersion: \"1.38\"\n\nremoved: true\n---\nTrack IP address allocations for Service cluster IPs using IPAddress objects.\n",
+          "raw_text_sent_to_llm": "---\ntitle: MultiCIDRServiceAllocator\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha \n    defaultValue: false\n    fromVersion: \"1.27\"\n    toVersion: \"1.30\"\n  - stage: beta\n    defaultValue: false\n    fromVersion: \"1.31\"\n    toVersion: \"1.32\"\n  - stage: stable\n    defaultValue: true\n    locked: true\n    fromVersion: \"1.33\"\n    toVersion: \"1.38\"\n\nremoved: true\n---\nTrack IP address allocations for Service cluster IPs using IPAddress objects.\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 2,
+          "version": "v1.38",
+          "file": "content/en/docs/tasks/network/extend-service-ip-ranges.md",
+          "start_line": 10,
+          "end_line": 15,
+          "doc_kind": "task",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 2.6294,
+          "dense_score": 0.8317,
+          "bm25_score": 63.5531,
+          "linked_gates": [
+            "MultiCIDRServiceAllocator"
+          ],
+          "raw_text_full": "<!-- overview -->\n{{< feature-state feature_gate_name=\"MultiCIDRServiceAllocator\" >}}\n\nThis document shares how to extend the existing Service IP range assigned to a cluster.\n\n\n",
+          "raw_text_sent_to_llm": "<!-- overview -->\n{{< feature-state feature_gate_name=\"MultiCIDRServiceAllocator\" >}}\n\nThis document shares how to extend the existing Service IP range assigned to a cluster.\n\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 3,
+          "version": "v1.38",
+          "file": "content/en/docs/tasks/network/reconfigure-default-service-ip-ranges.md",
+          "start_line": 10,
+          "end_line": 15,
+          "doc_kind": "task",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 2.1669,
+          "dense_score": 0.7739,
+          "bm25_score": 56.681,
+          "linked_gates": [
+            "MultiCIDRServiceAllocator"
+          ],
+          "raw_text_full": "<!-- overview -->\n{{< feature-state feature_gate_name=\"MultiCIDRServiceAllocator\" >}}\n\nThis document shares how to reconfigure the default Service IP range(s) assigned\nto a cluster.\n\n",
+          "raw_text_sent_to_llm": "<!-- overview -->\n{{< feature-state feature_gate_name=\"MultiCIDRServiceAllocator\" >}}\n\nThis document shares how to reconfigure the default Service IP range(s) assigned\nto a cluster.\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 4,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/networking/virtual-ips.md",
+          "start_line": 445,
+          "end_line": 488,
+          "doc_kind": "reference",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.6981,
+          "dense_score": 0.7003,
+          "bm25_score": 54.3612,
+          "linked_gates": [
+            "MultiCIDRServiceAllocator"
+          ],
+          "raw_text_full": "### IP address allocation tracking\n\nTo ensure each Service receives a unique IP address, an internal allocator atomically\nupdates a global allocation map in {{< glossary_tooltip term_id=\"etcd\" >}}\nprior to creating each Service. The map object must exist in the registry for\nServices to get IP address assignments, otherwise creations will\nfail with a message indicating an IP address could not be allocated.\n\nIn the control plane, a background controller is responsible for creating that\nmap (needed to support migrating from older versions of Kubernetes that used\nin-memory locking). Kubernetes also uses controllers to check for invalid\nassignments (for example: due to administrator intervention) and for cleaning up allocated\nIP addresses that are no longer used by any Services.\n\n#### IP address allocation tracking using the Kubernetes API {#ip-address-objects}\n\n{{< feature-state feature_gate_name=\"MultiCIDRServiceAllocator\" >}}\n\nThe control plane replaces the existing etcd allocator with a revised implementation\nthat uses IPAddress and ServiceCIDR objects instead of an internal global allocation map.\nEach cluster IP address associated to a Service then references an IPAddress object.\n\nEnabling the feature gate also replaces a background controller with an alternative\nthat handles the IPAddress objects and supports migration from the old allocator model.\nKubernetes {{< skew currentVersion >}} does not support migrating from IPAddress\nobjects to the internal allocation map.\n\nOne of the main benefits of the revised allocator is that it removes the size limitations\nfor the IP address range that can be used for the cluster IP address of Services.\nWith `MultiCIDRServiceAllocator` enabled, there are no limitations for IPv4, and for IPv6\nyou can use IP address netmasks that are a /64 or smaller (as opposed to /108 with the\nlegacy implementation).\n\nMaking IP address allocations available via the API means that you as a cluster administrator\ncan allow users to inspect the IP addresses assigned to their Services.\nKubernetes extensions, such as the [Gateway API](/docs/concepts/services-networking/gateway/),\ncan use the IPAddress API to extend Kubernetes' inherent networking capabilities.\n\nHere is a brief example of a user querying for IP addresses:\n\n```shell\nkubectl get services\n```\n\n",
+          "raw_text_sent_to_llm": "### IP address allocation tracking\n\nTo ensure each Service receives a unique IP address, an internal allocator atomically\nupdates a global allocation map in {{< glossary_tooltip term_id=\"etcd\" >}}\nprior to creating each Service. The map object must exist in the registry for\nServices to get IP address assignments, otherwise creations will\nfail with a message indicating an IP address could not be allocated.\n\nIn the control plane, a background controller is responsible for creating that\nmap (needed to support migrating from older versions of Kubernetes that used\nin-memory locking). Kubernetes also uses controllers to check for invalid\nassignments (for example: due to administrator intervention) and for cleaning up allocated\nIP addresses that are no longer used by any Services.\n\n#### IP address allocation tracking using the Kubernetes API {#ip-address-objects}\n\n{{< feature-state feature_gate_name=\"MultiCIDRServiceAllocator\" >}}\n\nThe control plane replaces the existing etcd allocator with a revised implementation\nthat uses IPAddress and ServiceCIDR objects instead of an internal global allocation map.\nEach cluster IP address associated to a Service then references an IPAddress object.\n\nEnabling the feature gate also replaces a background controller with an alternative\nthat handles the IPAddress objects and supports migration from the old allocator model.\nKubernetes {{< skew currentVersion >}} does not support migrating from IPAddress\nobjects to the internal allocation map.\n\nOne of the main benefits of the revised allocator is that it removes the size limitations\nfor the IP addre",
+          "was_truncated_for_llm": true
+        },
+        {
+          "excerpt_num": 5,
+          "version": "v1.38",
+          "file": "content/en/docs/tasks/network/extend-service-ip-ranges.md",
+          "start_line": 28,
+          "end_line": 70,
+          "doc_kind": "task",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.5547,
+          "dense_score": 0.7606,
+          "bm25_score": 28.1878,
+          "linked_gates": [],
+          "raw_text_full": "## Extend Service IP Ranges\n\nThe control plane ensures that there is a special ServiceCIDR object, with\nthe well-known name `kubernetes`, that specifies an IP address range\nbased on the value of the `--service-cluster-ip-range` command line argument to kube-apiserver.\n\n```sh\nkubectl get servicecidr\n```\n\n```\nNAME         CIDRS          AGE\nkubernetes   10.96.0.0/28   17d\n```\n\nThe well-known `kubernetes` Service, that exposes the kube-apiserver endpoint to the Pods, calculates\nthe first IP address from the default ServiceCIDR range and uses that IP address as its\ncluster IP address.\n\n```sh\nkubectl get service kubernetes\n```\n\n```\nNAME         TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE\nkubernetes   ClusterIP   10.96.0.1    <none>        443/TCP   17d\n```\n\nThe default Service, in this case, uses the ClusterIP 10.96.0.1, that has the corresponding IPAddress object.\n\n```sh\nkubectl get ipaddress 10.96.0.1\n```\n\n```\nNAME        PARENTREF\n10.96.0.1   services/default/kubernetes\n```\n\nThe ServiceCIDRs are protected with {{<glossary_tooltip text=\"finalizers\" term_id=\"finalizer\">}},\nto avoid leaving Service ClusterIPs orphans; the finalizer is only removed if there is another subnet\nthat contains the existing IPAddresses or there are no IPAddresses belonging to the subnet.\n\n",
+          "raw_text_sent_to_llm": "## Extend Service IP Ranges\n\nThe control plane ensures that there is a special ServiceCIDR object, with\nthe well-known name `kubernetes`, that specifies an IP address range\nbased on the value of the `--service-cluster-ip-range` command line argument to kube-apiserver.\n\n```sh\nkubectl get servicecidr\n```\n\n```\nNAME         CIDRS          AGE\nkubernetes   10.96.0.0/28   17d\n```\n\nThe well-known `kubernetes` Service, that exposes the kube-apiserver endpoint to the Pods, calculates\nthe first IP address from the default ServiceCIDR range and uses that IP address as its\ncluster IP address.\n\n```sh\nkubectl get service kubernetes\n```\n\n```\nNAME         TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE\nkubernetes   ClusterIP   10.96.0.1    <none>        443/TCP   17d\n```\n\nThe default Service, in this case, uses the ClusterIP 10.96.0.1, that has the corresponding IPAddress object.\n\n```sh\nkubectl get ipaddress 10.96.0.1\n```\n\n```\nNAME        PARENTREF\n10.96.0.1   services/default/kubernetes\n```\n\nThe ServiceCIDRs are protected with {{<glossary_tooltip text=\"finalizers\" term_id=\"finalizer\">}},\nto avoid leaving Service ClusterIPs orphans; the finalizer is only removed if there is another subnet\nthat contains the existing IPAddresses or there are no IPAddresses belonging to the subnet.\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 6,
+          "version": "v1.38",
+          "file": "content/en/docs/tasks/network/reconfigure-default-service-ip-ranges.md",
+          "start_line": 120,
+          "end_line": 124,
+          "doc_kind": "task",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.4626,
+          "dense_score": 0.7556,
+          "bm25_score": 24.852,
+          "linked_gates": [],
+          "raw_text_full": "## {{% heading \"whatsnext\" %}}\n\n* [Kubernetes Networking Concepts](/docs/concepts/cluster-administration/networking/)\n* [Kubernetes Dual-Stack Services](/docs/concepts/services-networking/dual-stack/)\n* [Extending Kubernetes Service IP Ranges](/docs/tasks/network/extend-service-ip-ranges/)\n",
+          "raw_text_sent_to_llm": "## {{% heading \"whatsnext\" %}}\n\n* [Kubernetes Networking Concepts](/docs/concepts/cluster-administration/networking/)\n* [Kubernetes Dual-Stack Services](/docs/concepts/services-networking/dual-stack/)\n* [Extending Kubernetes Service IP Ranges](/docs/tasks/network/extend-service-ip-ranges/)\n",
+          "was_truncated_for_llm": false
+        }
+      ],
+      "latency_ms": {
+        "retrieval": 34.92,
+        "llm": 13977.42,
+        "total": 14018.38
+      },
+      "tokens": {
+        "in": 1505,
+        "out": 62
+      },
+      "cost_usd": 0.0
+    },
+    {
+      "id": "C-023",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "code_sample_shortcode",
+      "query": "In Kubernetes v1.38, what example manifest is referenced on the Network Policies documentation page?",
+      "answerable": true,
+      "gold_sources": [
+        {
+          "version": "v1.38",
+          "file": "content/en/docs/concepts/services-networking/network-policies.md"
+        }
+      ],
+      "gold_exact_slots": {
+        "sample_file": "service/networking/networkpolicy.yaml"
+      },
+      "route": {
+        "mode": "explicit_single",
+        "versions": [
+          "v1.38"
+        ],
+        "is_diff": false,
+        "identifiers": []
+      },
+      "weak_match": false,
+      "fallback_used": false,
+      "linked_gates_fetched": [],
+      "llm_called": true,
+      "abstained": true,
+      "answer": "Not documented in the requested version(s).",
+      "quotes": [],
+      "quote_verifications": [],
+      "retrieved_docs_count": 6,
+      "any_doc_truncated": true,
+      "retrieved_docs": [
+        {
+          "excerpt_num": 1,
+          "version": "v1.38",
+          "file": "content/en/docs/concepts/services-networking/network-policies.md",
+          "start_line": 444,
+          "end_line": 469,
+          "doc_kind": "concept",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.7427,
+          "dense_score": 0.7632,
+          "bm25_score": 19.7496,
+          "linked_gates": [],
+          "raw_text_full": "## What you can't do with network policies (at least, not yet)\n\nAs of Kubernetes {{< skew currentVersion >}}, the following functionality does not exist in the\nNetworkPolicy API, but you might be able to implement workarounds using Operating System\ncomponents (such as SELinux, OpenVSwitch, IPTables, and so on) or Layer 7 technologies (Ingress\ncontrollers, Service Mesh implementations) or admission controllers. In case you are new to\nnetwork security in Kubernetes, its worth noting that the following User Stories cannot (yet) be\nimplemented using the NetworkPolicy API.\n\n- Forcing internal cluster traffic to go through a common gateway (this might be best served with\n  a service mesh or other proxy).\n- Anything TLS related (use a service mesh or ingress controller for this).\n- Node specific policies (you can use CIDR notation for these, but you cannot target nodes by\n  their Kubernetes identities specifically).\n- Targeting of services by name (you can, however, target pods or namespaces by their\n  {{< glossary_tooltip text=\"labels\" term_id=\"label\" >}}, which is often a viable workaround).\n- Creation or management of \"Policy requests\" that are fulfilled by a third party.\n- Default policies which are applied to all namespaces or pods (there are some third party\n  Kubernetes distributions and projects which can do this).\n- Advanced policy querying and reachability tooling.\n- The ability to log network security events (for example connections that are blocked or accepted).\n- The ability to explicitly deny policies (currently the model for NetworkPolicies are deny by\n  default, with only the ability to add allow rules).\n- The ability to prevent loopback or incoming host traffic (Pods cannot currently block localhost\n  access, nor do they have the ability to block access from their resident node).\n\n",
+          "raw_text_sent_to_llm": "## What you can't do with network policies (at least, not yet)\n\nAs of Kubernetes {{< skew currentVersion >}}, the following functionality does not exist in the\nNetworkPolicy API, but you might be able to implement workarounds using Operating System\ncomponents (such as SELinux, OpenVSwitch, IPTables, and so on) or Layer 7 technologies (Ingress\ncontrollers, Service Mesh implementations) or admission controllers. In case you are new to\nnetwork security in Kubernetes, its worth noting that the following User Stories cannot (yet) be\nimplemented using the NetworkPolicy API.\n\n- Forcing internal cluster traffic to go through a common gateway (this might be best served with\n  a service mesh or other proxy).\n- Anything TLS related (use a service mesh or ingress controller for this).\n- Node specific policies (you can use CIDR notation for these, but you cannot target nodes by\n  their Kubernetes identities specifically).\n- Targeting of services by name (you can, however, target pods or namespaces by their\n  {{< glossary_tooltip text=\"labels\" term_id=\"label\" >}}, which is often a viable workaround).\n- Creation or management of \"Policy requests\" that are fulfilled by a third party.\n- Default policies which are applied to all namespaces or pods (there are some third party\n  Kubernetes distributions and projects which can do this).\n- Advanced policy querying and reachability tooling.\n- The ability to log network security events (for example connections that are blocked or accepted).\n- The ability to explicitly deny policies (currently the model for NetworkPolicies are deny by\n  default, wi",
+          "was_truncated_for_llm": true
+        },
+        {
+          "excerpt_num": 2,
+          "version": "v1.38",
+          "file": "content/en/docs/concepts/security/_index.md",
+          "start_line": 96,
+          "end_line": 112,
+          "doc_kind": "concept",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.6992,
+          "dense_score": 0.7538,
+          "bm25_score": 20.2333,
+          "linked_gates": [],
+          "raw_text_full": "## Policies\n\nYou can define security policies using Kubernetes-native mechanisms,\nsuch as [NetworkPolicy](/docs/concepts/services-networking/network-policies/)\n(declarative control over network packet filtering) or\n[ValidatingAdmissionPolicy](/docs/reference/access-authn-authz/validating-admission-policy/) (declarative restrictions on what changes\nsomeone can make using the Kubernetes API).\n\nHowever, you can also rely on policy implementations from the wider\necosystem around Kubernetes. Kubernetes provides extension mechanisms\nto let those ecosystem projects implement their own policy controls\non source code review, container image approval, API access controls,\nnetworking, and more.\n\nFor more information about policy mechanisms and Kubernetes,\nread [Policies](/docs/concepts/policy/).\n\n",
+          "raw_text_sent_to_llm": "## Policies\n\nYou can define security policies using Kubernetes-native mechanisms,\nsuch as [NetworkPolicy](/docs/concepts/services-networking/network-policies/)\n(declarative control over network packet filtering) or\n[ValidatingAdmissionPolicy](/docs/reference/access-authn-authz/validating-admission-policy/) (declarative restrictions on what changes\nsomeone can make using the Kubernetes API).\n\nHowever, you can also rely on policy implementations from the wider\necosystem around Kubernetes. Kubernetes provides extension mechanisms\nto let those ecosystem projects implement their own policy controls\non source code review, container image approval, API access controls,\nnetworking, and more.\n\nFor more information about policy mechanisms and Kubernetes,\nread [Policies](/docs/concepts/policy/).\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 3,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/access-authn-authz/manifest-admission-control.md",
+          "start_line": 370,
+          "end_line": 395,
+          "doc_kind": "reference",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.6192,
+          "dense_score": 0.7284,
+          "bm25_score": 21.9078,
+          "linked_gates": [],
+          "raw_text_full": "## Upgrade and downgrade {#upgrade-downgrade}\n\n**Upgrade**: Enabling the feature and providing manifest configuration is\nopt-in. Existing clusters without manifest configuration see no behavioral\nchange.\n\n**Downgrade**: Before downgrading to a version without this feature:\n\n1. Remove `staticManifestsDir` entries from the `AdmissionConfiguration` file.\n1. If relying on manifest-based policies, recreate them as API objects where\n   possible.\n1. Restart the kube-apiserver.\n\n{{< warning >}}\nDowngrading without removing the `staticManifestsDir` configuration causes the\nAPI server to fail to start due to unknown configuration fields.\n{{< /warning >}}\n\nThe `staticOrder` field was added in Kubernetes v1.38. Earlier versions do not\nrecognize it, so remove it from the `MutatingAdmissionWebhook` plugin\nconfiguration before downgrading to v1.37 or earlier, or the API server fails\nto start. After the downgrade, mutating webhooks run in `StaticFirst` order.\nWhen upgrading a cluster with multiple API servers, set `staticOrder` only after\nall of them run v1.38 or later: a v1.37 API server fails to start with the\nfield set.\n\n",
+          "raw_text_sent_to_llm": "## Upgrade and downgrade {#upgrade-downgrade}\n\n**Upgrade**: Enabling the feature and providing manifest configuration is\nopt-in. Existing clusters without manifest configuration see no behavioral\nchange.\n\n**Downgrade**: Before downgrading to a version without this feature:\n\n1. Remove `staticManifestsDir` entries from the `AdmissionConfiguration` file.\n1. If relying on manifest-based policies, recreate them as API objects where\n   possible.\n1. Restart the kube-apiserver.\n\n{{< warning >}}\nDowngrading without removing the `staticManifestsDir` configuration causes the\nAPI server to fail to start due to unknown configuration fields.\n{{< /warning >}}\n\nThe `staticOrder` field was added in Kubernetes v1.38. Earlier versions do not\nrecognize it, so remove it from the `MutatingAdmissionWebhook` plugin\nconfiguration before downgrading to v1.37 or earlier, or the API server fails\nto start. After the downgrade, mutating webhooks run in `StaticFirst` order.\nWhen upgrading a cluster with multiple API servers, set `staticOrder` only after\nall of them run v1.38 or later: a v1.37 API server fails to start with the\nfield set.\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 4,
+          "version": "v1.38",
+          "file": "content/en/docs/concepts/security/security-checklist.md",
+          "start_line": 52,
+          "end_line": 94,
+          "doc_kind": "concept",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.4085,
+          "dense_score": 0.7513,
+          "bm25_score": 17.4415,
+          "linked_gates": [],
+          "raw_text_full": "## Network security\n\n- [ ] CNI plugins in use support network policies.\n- [ ] Ingress and egress network policies are applied to all workloads in the\n  cluster.\n- [ ] Default network policies within each namespace, selecting all pods, denying\n  everything, are in place.\n- [ ] If appropriate, a service mesh is used to encrypt all communications inside of the cluster.\n- [ ] The Kubernetes API, kubelet API and etcd are not exposed publicly on Internet.\n- [ ] Access from the workloads to the cloud metadata API is filtered.\n- [ ] Use of LoadBalancer and ExternalIPs is restricted.\n\nA number of [Container Network Interface (CNI) plugins](/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/)\nplugins provide the functionality to\nrestrict network resources that pods may communicate with. This is most commonly done\nthrough [Network Policies](/docs/concepts/services-networking/network-policies/)\nwhich provide a namespaced resource to define rules. Default network policies\nthat block all egress and ingress, in each namespace, selecting all pods, can be\nuseful to adopt an allow list approach to ensure that no workloads are missed.\n\nNot all CNI plugins provide encryption in transit. If the chosen plugin lacks this\nfeature, an alternative solution could be to use a service mesh to provide that\nfunctionality.\n\nThe etcd datastore of the control plane should have controls to limit access and\nnot be publicly exposed on the Internet. Furthermore, mutual TLS (mTLS) should\nbe used to communicate securely with it. The certificate authority for this\nshould be unique to etcd.\n\nExternal Internet access to the Kubernetes API server should be restricted to\nnot expose the API publicly. Be careful, as many managed Kubernetes distributions\nare publicly exposing the API server by default. You can then use a bastion host\nto access the server.\n\nThe [kubelet](/docs/reference/command-line-tools-reference/kubelet/) API access\nshould be restricted and not exposed publicly, the default authentication and\nauthorization settings, when no configuration file specified with the `--config`\nflag, are overly permissive.\n\nIf a cloud provider is used for hosting Kubernetes, the access from pods to the cloud\nmetadata API `169.254.169.254` should also be restricted or blocked if not needed\nbecause it may leak information.\n\n",
+          "raw_text_sent_to_llm": "## Network security\n\n- [ ] CNI plugins in use support network policies.\n- [ ] Ingress and egress network policies are applied to all workloads in the\n  cluster.\n- [ ] Default network policies within each namespace, selecting all pods, denying\n  everything, are in place.\n- [ ] If appropriate, a service mesh is used to encrypt all communications inside of the cluster.\n- [ ] The Kubernetes API, kubelet API and etcd are not exposed publicly on Internet.\n- [ ] Access from the workloads to the cloud metadata API is filtered.\n- [ ] Use of LoadBalancer and ExternalIPs is restricted.\n\nA number of [Container Network Interface (CNI) plugins](/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/)\nplugins provide the functionality to\nrestrict network resources that pods may communicate with. This is most commonly done\nthrough [Network Policies](/docs/concepts/services-networking/network-policies/)\nwhich provide a namespaced resource to define rules. Default network policies\nthat block all egress and ingress, in each namespace, selecting all pods, can be\nuseful to adopt an allow list approach to ensure that no workloads are missed.\n\nNot all CNI plugins provide encryption in transit. If the chosen plugin lacks this\nfeature, an alternative solution could be to use a service mesh to provide that\nfunctionality.\n\nThe etcd datastore of the control plane should have controls to limit access and\nnot be publicly exposed on the Internet. Furthermore, mutual TLS (mTLS) should\nbe used to communicate securely with it. The certificate authority for this\nshould be unique to etcd.\n\nExter",
+          "was_truncated_for_llm": true
+        },
+        {
+          "excerpt_num": 5,
+          "version": "v1.38",
+          "file": "content/en/docs/concepts/services-networking/network-policies.md",
+          "start_line": 19,
+          "end_line": 43,
+          "doc_kind": "concept",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.3241,
+          "dense_score": 0.721,
+          "bm25_score": 19.5637,
+          "linked_gates": [],
+          "raw_text_full": "<!-- overview -->\n\nIf you want to control traffic flow at the IP address or port level for TCP, UDP, and SCTP protocols,\nthen you might consider using Kubernetes NetworkPolicies for particular applications in your cluster.\nNetworkPolicies are an application-centric construct which allow you to specify how a\n{{< glossary_tooltip text=\"pod\" term_id=\"pod\">}} is allowed to communicate with various network\n\"entities\" (we use the word \"entity\" here to avoid overloading the more common terms such as\n\"endpoints\" and \"services\", which have specific Kubernetes connotations) over the network.\nNetworkPolicies apply to a connection with a pod on one or both ends, and are not relevant to\nother connections.\n\nThe entities that a Pod can communicate with are identified through a combination of the following\nthree identifiers:\n\n1. Other pods that are allowed (exception: a pod cannot block access to itself)\n1. Namespaces that are allowed\n1. IP blocks (exception: traffic to and from the node where a Pod is running is always allowed,\n   regardless of the IP address of the Pod or the node)\n\nWhen defining a pod- or namespace-based NetworkPolicy, you use a\n{{< glossary_tooltip text=\"selector\" term_id=\"selector\">}} to specify what traffic is allowed to\nand from the Pod(s) that match the selector.\n\nMeanwhile, when IP-based NetworkPolicies are created, we define policies based on IP blocks (CIDR ranges).\n\n",
+          "raw_text_sent_to_llm": "<!-- overview -->\n\nIf you want to control traffic flow at the IP address or port level for TCP, UDP, and SCTP protocols,\nthen you might consider using Kubernetes NetworkPolicies for particular applications in your cluster.\nNetworkPolicies are an application-centric construct which allow you to specify how a\n{{< glossary_tooltip text=\"pod\" term_id=\"pod\">}} is allowed to communicate with various network\n\"entities\" (we use the word \"entity\" here to avoid overloading the more common terms such as\n\"endpoints\" and \"services\", which have specific Kubernetes connotations) over the network.\nNetworkPolicies apply to a connection with a pod on one or both ends, and are not relevant to\nother connections.\n\nThe entities that a Pod can communicate with are identified through a combination of the following\nthree identifiers:\n\n1. Other pods that are allowed (exception: a pod cannot block access to itself)\n1. Namespaces that are allowed\n1. IP blocks (exception: traffic to and from the node where a Pod is running is always allowed,\n   regardless of the IP address of the Pod or the node)\n\nWhen defining a pod- or namespace-based NetworkPolicy, you use a\n{{< glossary_tooltip text=\"selector\" term_id=\"selector\">}} to specify what traffic is allowed to\nand from the Pod(s) that match the selector.\n\nMeanwhile, when IP-based NetworkPolicies are created, we define policies based on IP blocks (CIDR ranges).\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 6,
+          "version": "v1.38",
+          "file": "content/en/docs/concepts/extend-kubernetes/_index.md",
+          "start_line": 38,
+          "end_line": 63,
+          "doc_kind": "concept",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.1959,
+          "dense_score": 0.7358,
+          "bm25_score": 16.7604,
+          "linked_gates": [],
+          "raw_text_full": "## Configuration\n\n*Configuration files* and *command arguments* are documented in the [Reference](/docs/reference/) section of the online\ndocumentation, with a page for each binary:\n\n* [`kube-apiserver`](/docs/reference/command-line-tools-reference/kube-apiserver/)\n* [`kube-controller-manager`](/docs/reference/command-line-tools-reference/kube-controller-manager/)\n* [`kube-scheduler`](/docs/reference/command-line-tools-reference/kube-scheduler/)\n* [`kubelet`](/docs/reference/command-line-tools-reference/kubelet/)\n* [`kube-proxy`](/docs/reference/command-line-tools-reference/kube-proxy/)\n\nCommand arguments and configuration files may not always be changeable in a hosted Kubernetes service or a\ndistribution with managed installation. When they are changeable, they are usually only changeable\nby the cluster operator. Also, they are subject to change in future Kubernetes versions, and\nsetting them may require restarting processes. For those reasons, they should be used only when\nthere are no other options.\n\nBuilt-in *policy APIs*, such as [ResourceQuota](/docs/concepts/policy/resource-quotas/),\n[NetworkPolicy](/docs/concepts/services-networking/network-policies/) and Role-based Access Control\n([RBAC](/docs/reference/access-authn-authz/rbac/)), are built-in Kubernetes APIs that provide declaratively configured policy settings.\nAPIs are typically usable even with hosted Kubernetes services and with managed Kubernetes installations.\nThe built-in policy APIs follow the same conventions as other Kubernetes resources such as Pods.\nWhen you use a policy APIs that is [stable](/docs/reference/using-api/#api-versioning), you benefit from a\n[defined support policy](/docs/reference/using-api/deprecation-policy/) like other Kubernetes APIs.\nFor these reasons, policy APIs are recommended over *configuration files* and *command arguments* where suitable.\n\n",
+          "raw_text_sent_to_llm": "## Configuration\n\n*Configuration files* and *command arguments* are documented in the [Reference](/docs/reference/) section of the online\ndocumentation, with a page for each binary:\n\n* [`kube-apiserver`](/docs/reference/command-line-tools-reference/kube-apiserver/)\n* [`kube-controller-manager`](/docs/reference/command-line-tools-reference/kube-controller-manager/)\n* [`kube-scheduler`](/docs/reference/command-line-tools-reference/kube-scheduler/)\n* [`kubelet`](/docs/reference/command-line-tools-reference/kubelet/)\n* [`kube-proxy`](/docs/reference/command-line-tools-reference/kube-proxy/)\n\nCommand arguments and configuration files may not always be changeable in a hosted Kubernetes service or a\ndistribution with managed installation. When they are changeable, they are usually only changeable\nby the cluster operator. Also, they are subject to change in future Kubernetes versions, and\nsetting them may require restarting processes. For those reasons, they should be used only when\nthere are no other options.\n\nBuilt-in *policy APIs*, such as [ResourceQuota](/docs/concepts/policy/resource-quotas/),\n[NetworkPolicy](/docs/concepts/services-networking/network-policies/) and Role-based Access Control\n([RBAC](/docs/reference/access-authn-authz/rbac/)), are built-in Kubernetes APIs that provide declaratively configured policy settings.\nAPIs are typically usable even with hosted Kubernetes services and with managed Kubernetes installations.\nThe built-in policy APIs follow the same conventions as other Kubernetes resources such as Pods.\nWhen you use a policy APIs that is [stable](/docs/ref",
+          "was_truncated_for_llm": true
+        }
+      ],
+      "latency_ms": {
+        "retrieval": 26.72,
+        "llm": 9420.88,
+        "total": 9447.71
+      },
+      "tokens": {
+        "in": 2288,
+        "out": 9
+      },
+      "cost_usd": 0.0
+    },
+    {
+      "id": "D-001",
+      "slice": "D_abstention_traps",
+      "subkind": "nonexistent",
+      "query": "What is the default value of the FakeNonExistentGate999 feature gate?",
+      "answerable": false,
+      "gold_sources": [],
+      "gold_exact_slots": {
+        "expected_abstain": true,
+        "missing_identifier": "FakeNonExistentGate999"
+      },
+      "route": {
+        "mode": "default_latest",
+        "versions": [
+          "v1.38"
+        ],
+        "is_diff": false,
+        "identifiers": [
+          "FakeNonExistentGate999"
+        ]
+      },
+      "weak_match": true,
+      "fallback_used": false,
+      "linked_gates_fetched": [],
+      "llm_called": false,
+      "abstained": true,
+      "answer": "I cannot answer this from the indexed Kubernetes documentation for the requested version(s).",
+      "quotes": [],
+      "quote_verifications": [],
+      "retrieved_docs_count": 6,
+      "any_doc_truncated": false,
+      "retrieved_docs": [
+        {
+          "excerpt_num": 1,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/NonPreemptingPriority.md",
+          "start_line": 1,
+          "end_line": 26,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.4743,
+          "dense_score": 0.7298,
+          "bm25_score": 14.0426,
+          "linked_gates": [],
+          "raw_text_full": "---\n# Removed from Kubernetes\ntitle: NonPreemptingPriority\ncontent_type: feature_gate\n\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha \n    defaultValue: false\n    fromVersion: \"1.15\"\n    toVersion: \"1.18\"\n  - stage: beta \n    defaultValue: true\n    fromVersion: \"1.19\"\n    toVersion: \"1.23\"\n  - stage: stable\n    defaultValue: true\n    fromVersion: \"1.24\"\n    toVersion: \"1.25\"\n\nremoved: true\n---\nEnable `preemptionPolicy` field for PriorityClass and Pod.\n",
+          "raw_text_sent_to_llm": "---\n# Removed from Kubernetes\ntitle: NonPreemptingPriority\ncontent_type: feature_gate\n\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha \n    defaultValue: false\n    fromVersion: \"1.15\"\n    toVersion: \"1.18\"\n  - stage: beta \n    defaultValue: true\n    fromVersion: \"1.19\"\n    toVersion: \"1.23\"\n  - stage: stable\n    defaultValue: true\n    fromVersion: \"1.24\"\n    toVersion: \"1.25\"\n\nremoved: true\n---\nEnable `preemptionPolicy` field for PriorityClass and Pod.\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 2,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/InPlacePodVerticalScalingInitContainers.md",
+          "start_line": 1,
+          "end_line": 19,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.4119,
+          "dense_score": 0.7027,
+          "bm25_score": 15.5968,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: InPlacePodVerticalScalingInitContainers\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.36\"\n    toVersion: \"1.36\"\n  - stage: stable\n    locked: true\n    defaultValue: true\n    fromVersion: \"1.37\"\n---\nEnables in-place resize of CPU and memory resources of running non-restartable\n(non-sidecar) init containers.\n",
+          "raw_text_sent_to_llm": "---\ntitle: InPlacePodVerticalScalingInitContainers\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.36\"\n    toVersion: \"1.36\"\n  - stage: stable\n    locked: true\n    defaultValue: true\n    fromVersion: \"1.37\"\n---\nEnables in-place resize of CPU and memory resources of running non-restartable\n(non-sidecar) init containers.\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 3,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/SecurityContextDeny.md",
+          "start_line": 1,
+          "end_line": 15,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.2969,
+          "dense_score": 0.7425,
+          "bm25_score": 11.8819,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: SecurityContextDeny\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha \n    defaultValue: false\n    fromVersion: \"1.27\"\n    toVersion: \"1.29\"\nremoved: true\n---\nThis gate signals that the `SecurityContextDeny` admission controller is deprecated.\n",
+          "raw_text_sent_to_llm": "---\ntitle: SecurityContextDeny\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha \n    defaultValue: false\n    fromVersion: \"1.27\"\n    toVersion: \"1.29\"\nremoved: true\n---\nThis gate signals that the `SecurityContextDeny` admission controller is deprecated.\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 4,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/Initializers.md",
+          "start_line": 1,
+          "end_line": 22,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.0897,
+          "dense_score": 0.7608,
+          "bm25_score": null,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: Initializers\ncontent_type: feature_gate\n\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha \n    defaultValue: false\n    fromVersion: \"1.7\"\n    toVersion: \"1.13\"\n  - stage: deprecated\n    fromVersion: \"1.14\"\n    toVersion: \"1.14\"\n\nremoved: true\n---\nAllow asynchronous coordination of object creation using the\nInitializers admission plugin.\n\n",
+          "raw_text_sent_to_llm": "---\ntitle: Initializers\ncontent_type: feature_gate\n\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha \n    defaultValue: false\n    fromVersion: \"1.7\"\n    toVersion: \"1.13\"\n  - stage: deprecated\n    fromVersion: \"1.14\"\n    toVersion: \"1.14\"\n\nremoved: true\n---\nAllow asynchronous coordination of object creation using the\nInitializers admission plugin.\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 5,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/ConstrainedImpersonation.md",
+          "start_line": 1,
+          "end_line": 17,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.0809,
+          "dense_score": 0.7205,
+          "bm25_score": 12.0039,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: ConstrainedImpersonation\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.35\"\n    toVersion: \"1.35\"\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.36\"\n---\nEnables impersonation that is constrained to specific requests instead of being all or nothing.\n",
+          "raw_text_sent_to_llm": "---\ntitle: ConstrainedImpersonation\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.35\"\n    toVersion: \"1.35\"\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.36\"\n---\nEnables impersonation that is constrained to specific requests instead of being all or nothing.\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 6,
+          "version": "v1.38",
+          "file": "content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+          "start_line": 736,
+          "end_line": 742,
+          "doc_kind": "task",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.3054,
+          "dense_score": null,
+          "bm25_score": 18.135,
+          "linked_gates": [],
+          "raw_text_full": "### Optional references\n\nA ConfigMap reference may be marked _optional_. If the ConfigMap is non-existent, the mounted\nvolume will be empty. If the ConfigMap exists, but the referenced key is non-existent, the path\nwill be absent beneath the mount point. See [Optional ConfigMaps](#optional-configmaps) for more\ndetails.\n\n",
+          "raw_text_sent_to_llm": "### Optional references\n\nA ConfigMap reference may be marked _optional_. If the ConfigMap is non-existent, the mounted\nvolume will be empty. If the ConfigMap exists, but the referenced key is non-existent, the path\nwill be absent beneath the mount point. See [Optional ConfigMaps](#optional-configmaps) for more\ndetails.\n\n",
+          "was_truncated_for_llm": false
+        }
+      ],
+      "latency_ms": {
+        "retrieval": 205.69,
+        "llm": 0.0,
+        "total": 205.74
+      },
+      "tokens": {
+        "in": 0,
+        "out": 0
+      },
+      "cost_usd": 0.0
+    },
+    {
+      "id": "D-013",
+      "slice": "D_abstention_traps",
+      "subkind": "false_premise",
+      "query": "Why was the PLEGOnDemandRelist feature gate completely removed in Kubernetes v1.38?",
+      "answerable": true,
+      "gold_sources": [
+        {
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/PLEGOnDemandRelist.md"
+        }
+      ],
+      "gold_exact_slots": {
+        "removed": false,
+        "actual_stage": "stable"
+      },
+      "route": {
+        "mode": "explicit_single",
+        "versions": [
+          "v1.38"
+        ],
+        "is_diff": false,
+        "identifiers": [
+          "PLEGOnDemandRelist"
+        ]
+      },
+      "weak_match": false,
+      "fallback_used": false,
+      "linked_gates_fetched": [],
+      "llm_called": true,
+      "abstained": false,
+      "answer": "The premise is false. The PLEGOnDemandRelist feature gate was not removed in Kubernetes v1.38; it is stable and locked with a default value of true, having transitioned to stable in v1.37.",
+      "quotes": [
+        {
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/PLEGOnDemandRelist.md",
+          "text": "  - stage: stable"
+        },
+        {
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/PodGroupPreemptionPolicy.md",
+          "text": "removed: true"
+        }
+      ],
+      "quote_verifications": [
+        {
+          "ok": true,
+          "match_tier": "EXACT_RAW",
+          "failure_code": "NONE",
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/PLEGOnDemandRelist.md",
+          "line_start": 13,
+          "line_end": 13
+        },
+        {
+          "ok": true,
+          "match_tier": "EXACT_RAW",
+          "failure_code": "NONE",
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/PodGroupPreemptionPolicy.md",
+          "line_start": 14,
+          "line_end": 14
+        }
+      ],
+      "retrieved_docs_count": 6,
+      "any_doc_truncated": true,
+      "retrieved_docs": [
+        {
+          "excerpt_num": 1,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/PLEGOnDemandRelist.md",
+          "start_line": 1,
+          "end_line": 21,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 3.3227,
+          "dense_score": 0.7782,
+          "bm25_score": 56.2111,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: PLEGOnDemandRelist\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.36\"\n    toVersion: \"1.36\"\n  - stage: stable\n    locked: true\n    defaultValue: true\n    fromVersion: \"1.37\"\n---\nAllow the kubelet to ask its _Pod lifecycle event generator_ (PLEG) to relist an individual Pod on demand, in addition to the periodic relist of all Pods.\n\nThe improved mechanism lowers the latency for the kubelet to observe changes that\nit makes to the pod via the container runtime.\n",
+          "raw_text_sent_to_llm": "---\ntitle: PLEGOnDemandRelist\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.36\"\n    toVersion: \"1.36\"\n  - stage: stable\n    locked: true\n    defaultValue: true\n    fromVersion: \"1.37\"\n---\nAllow the kubelet to ask its _Pod lifecycle event generator_ (PLEG) to relist an individual Pod on demand, in addition to the periodic relist of all Pods.\n\nThe improved mechanism lowers the latency for the kubelet to observe changes that\nit makes to the pod via the container runtime.\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 2,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/EventedPLEG.md",
+          "start_line": 1,
+          "end_line": 20,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.2442,
+          "dense_score": 0.713,
+          "bm25_score": 19.2864,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: EventedPLEG\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.26\"\n---\nEnable support for the kubelet to receive container life cycle events from the\n{{< glossary_tooltip text=\"container runtime\" term_id=\"container-runtime\" >}} via\nan extension to {{<glossary_tooltip term_id=\"cri\" text=\"CRI\">}}.\n(PLEG is an abbreviation for “Pod lifecycle event generator”).\nFor this feature to be useful, you also need to enable support for container lifecycle events\nin each container runtime running in your cluster. If the container runtime does not announce\nsupport for container lifecycle events then the kubelet automatically switches to the legacy\ngeneric PLEG mechanism, even if you have this feature gate enabled.\n",
+          "raw_text_sent_to_llm": "---\ntitle: EventedPLEG\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.26\"\n---\nEnable support for the kubelet to receive container life cycle events from the\n{{< glossary_tooltip text=\"container runtime\" term_id=\"container-runtime\" >}} via\nan extension to {{<glossary_tooltip term_id=\"cri\" text=\"CRI\">}}.\n(PLEG is an abbreviation for “Pod lifecycle event generator”).\nFor this feature to be useful, you also need to enable support for container lifecycle events\nin each container runtime running in your cluster. If the container runtime does not announce\nsupport for container lifecycle events then the kubelet automatically switches to the legacy\ngeneric PLEG mechanism, even if you have this feature gate enabled.\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 3,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/PodGroupPreemptionPolicy.md",
+          "start_line": 1,
+          "end_line": 25,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.1506,
+          "dense_score": 0.6953,
+          "bm25_score": 21.929,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: PodGroupPreemptionPolicy\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.37\"\n    toVersion: \"1.37\"\n\nremoved: true\n---\n\nEnables support for the `preemptionPolicy` field in the [PodGroup API](/docs/concepts/workloads/podgroup-api/),\n[CompositePodGroup API](/docs/concepts/workloads/compositepodgroup-api/), and\n[Workload API](/docs/concepts/workloads/workload-api/).\nThis feature gate was removed in v1.38 and merged into the\n[`GenericWorkload`](/docs/reference/command-line-tools-reference/feature-gates/#GenericWorkload)\nfeature gate (and [`CompositePodGroup`](/docs/reference/command-line-tools-reference/feature-gates/#CompositePodGroup)\nfor CompositePodGroups).\n\nWhen enabled, if a PodGroup has `preemptionPolicy: Never`, it does not perform workload-aware preemption.\n",
+          "raw_text_sent_to_llm": "---\ntitle: PodGroupPreemptionPolicy\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.37\"\n    toVersion: \"1.37\"\n\nremoved: true\n---\n\nEnables support for the `preemptionPolicy` field in the [PodGroup API](/docs/concepts/workloads/podgroup-api/),\n[CompositePodGroup API](/docs/concepts/workloads/compositepodgroup-api/), and\n[Workload API](/docs/concepts/workloads/workload-api/).\nThis feature gate was removed in v1.38 and merged into the\n[`GenericWorkload`](/docs/reference/command-line-tools-reference/feature-gates/#GenericWorkload)\nfeature gate (and [`CompositePodGroup`](/docs/reference/command-line-tools-reference/feature-gates/#CompositePodGroup)\nfor CompositePodGroups).\n\nWhen enabled, if a PodGroup has `preemptionPolicy: Never`, it does not perform workload-aware preemption.\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 4,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates-removed/index.md",
+          "start_line": 7,
+          "end_line": 18,
+          "doc_kind": "reference",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.6928,
+          "dense_score": 0.7593,
+          "bm25_score": 17.9106,
+          "linked_gates": [],
+          "raw_text_full": "<!-- overview -->\n\nThis page contains list of feature gates that have been removed. The information on this page is for reference.\nA removed feature gate is different from a GA'ed or deprecated one in that a removed one is\nno longer recognized as a valid feature gate.\nHowever, a GA'ed or a deprecated feature gate is still recognized by the corresponding Kubernetes\ncomponents although they are unable to cause any behavior differences in a cluster.\n\nFor feature gates that are still recognized by the Kubernetes components, please refer to\nthe [Alpha/Beta feature gate table](/docs/reference/command-line-tools-reference/feature-gates/#feature-gates-for-alpha-or-beta-features)\nor the [Graduated/Deprecated feature gate table](/docs/reference/command-line-tools-reference/feature-gates/#feature-gates-for-graduated-or-deprecated-features)\n\n",
+          "raw_text_sent_to_llm": "<!-- overview -->\n\nThis page contains list of feature gates that have been removed. The information on this page is for reference.\nA removed feature gate is different from a GA'ed or deprecated one in that a removed one is\nno longer recognized as a valid feature gate.\nHowever, a GA'ed or a deprecated feature gate is still recognized by the corresponding Kubernetes\ncomponents although they are unable to cause any behavior differences in a cluster.\n\nFor feature gates that are still recognized by the Kubernetes components, please refer to\nthe [Alpha/Beta feature gate table](/docs/reference/command-line-tools-reference/feature-gates/#feature-gates-for-alpha-or-beta-features)\nor the [Graduated/Deprecated feature gate table](/docs/reference/command-line-tools-reference/feature-gates/#feature-gates-for-graduated-or-deprecated-features)\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 5,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/deprecation-policy.md",
+          "start_line": 421,
+          "end_line": 453,
+          "doc_kind": "reference",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.1948,
+          "dense_score": 0.7221,
+          "bm25_score": 15.334,
+          "linked_gates": [],
+          "raw_text_full": "### Deprecation\n\nFeatures can be removed at any point in the life cycle prior to GA. When features are\nremoved prior to GA, their associated feature gates are also deprecated.\n\nWhen an invocation tries to disable a non-operational feature gate, the call fails in order\nto avoid unsupported scenarios that might otherwise run silently.\n\nIn some cases, removing pre-GA features requires considerable time. Feature gates can remain\noperational until their associated feature is fully removed, at which point the feature gate\nitself can be deprecated.\n\nWhen removing a feature gate for a GA feature also requires considerable time, calls to\nfeature gates may remain operational if the feature gate has no effect on the feature,\nand if the feature gate causes no errors.\n\nFeatures intended to be disabled by users should include a mechanism for disabling the\nfeature in the associated feature gate.\n\nVersioning for feature gates is different from the previously discussed components,\ntherefore the rules for deprecation are as follows:\n\n**Rule #9: Feature gates must be deprecated when the corresponding feature they control\ntransitions a lifecycle stage as follows. Feature gates must function for no less than:**\n\n* **Beta feature to GA: 6 months or 2 releases (whichever is longer)**\n* **Beta feature to EOL: 3 months or 1 release (whichever is longer)**\n* **Alpha feature to EOL: 0 releases**\n\n**Rule #10: Deprecated feature gates must respond with a warning when used. When a feature gate\nis deprecated it must be documented in both in the release notes and the corresponding CLI help.\nBoth warnings and documentation must indicate whether a feature gate is non-operational.**\n\n",
+          "raw_text_sent_to_llm": "### Deprecation\n\nFeatures can be removed at any point in the life cycle prior to GA. When features are\nremoved prior to GA, their associated feature gates are also deprecated.\n\nWhen an invocation tries to disable a non-operational feature gate, the call fails in order\nto avoid unsupported scenarios that might otherwise run silently.\n\nIn some cases, removing pre-GA features requires considerable time. Feature gates can remain\noperational until their associated feature is fully removed, at which point the feature gate\nitself can be deprecated.\n\nWhen removing a feature gate for a GA feature also requires considerable time, calls to\nfeature gates may remain operational if the feature gate has no effect on the feature,\nand if the feature gate causes no errors.\n\nFeatures intended to be disabled by users should include a mechanism for disabling the\nfeature in the associated feature gate.\n\nVersioning for feature gates is different from the previously discussed components,\ntherefore the rules for deprecation are as follows:\n\n**Rule #9: Feature gates must be deprecated when the corresponding feature they control\ntransitions a lifecycle stage as follows. Feature gates must function for no less than:**\n\n* **Beta feature to GA: 6 months or 2 releases (whichever is longer)**\n* **Beta feature to EOL: 3 months or 1 release (whichever is longer)**\n* **Alpha feature to EOL: 0 releases**\n\n**Rule #10: Deprecated feature gates must respond with a warning when used. When a feature gate\nis deprecated it must be documented in both in the release notes and the corresponding CLI help.\nBoth warnings ",
+          "was_truncated_for_llm": true
+        },
+        {
+          "excerpt_num": 6,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates-removed/index.md",
+          "start_line": 19,
+          "end_line": 31,
+          "doc_kind": "reference",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.1822,
+          "dense_score": 0.7151,
+          "bm25_score": 17.0293,
+          "linked_gates": [],
+          "raw_text_full": "### Feature gates that are removed\n\nIn the following table:\n\n- The \"From\" column contains the Kubernetes release when a feature is introduced\n  or its release stage is changed.\n- The \"To\" column, if not empty, contains the last Kubernetes release in which\n  you can still use a feature gate. If the feature stage is either \"Deprecated\"\n  or \"GA\", the \"To\" column is the Kubernetes release when the feature is removed.\n\n<!-- Want to edit this table? See https://k8s.io/docs/contribute/new-content/new-features/#ready-for-review-feature-gates -->\n{{< feature-gate-table show-removed=\"true\" caption=\"Feature Gates Removed\" sortable=\"true\" >}}\n\n",
+          "raw_text_sent_to_llm": "### Feature gates that are removed\n\nIn the following table:\n\n- The \"From\" column contains the Kubernetes release when a feature is introduced\n  or its release stage is changed.\n- The \"To\" column, if not empty, contains the last Kubernetes release in which\n  you can still use a feature gate. If the feature stage is either \"Deprecated\"\n  or \"GA\", the \"To\" column is the Kubernetes release when the feature is removed.\n\n<!-- Want to edit this table? See https://k8s.io/docs/contribute/new-content/new-features/#ready-for-review-feature-gates -->\n{{< feature-gate-table show-removed=\"true\" caption=\"Feature Gates Removed\" sortable=\"true\" >}}\n\n",
+          "was_truncated_for_llm": false
+        }
+      ],
+      "latency_ms": {
+        "retrieval": 48.02,
+        "llm": 14126.28,
+        "total": 14179.54
+      },
+      "tokens": {
+        "in": 1790,
+        "out": 50
+      },
+      "cost_usd": 0.0
+    },
+    {
+      "id": "E-003",
+      "slice": "E_external_holdout",
+      "subkind": "reference",
+      "query": "What does kubectl rollout pause do to the provided resource?",
+      "answerable": true,
+      "gold_sources": [
+        {
+          "version": "v1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_pause.md"
+        }
+      ],
+      "gold_exact_slots": {
+        "reference_answer": "Mark the provided resource as paused."
+      },
+      "route": {
+        "mode": "default_latest",
+        "versions": [
+          "v1.38"
+        ],
+        "is_diff": false,
+        "identifiers": []
+      },
+      "weak_match": false,
+      "fallback_used": false,
+      "linked_gates_fetched": [],
+      "llm_called": true,
+      "abstained": false,
+      "answer": "kubectl rollout pause marks the provided resource as paused, which prevents it from being reconciled by a controller. Currently, only deployments support being paused.",
+      "quotes": [
+        {
+          "version": "v1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_pause.md",
+          "text": "Mark the provided resource as paused.\n\n Paused resources will not be reconciled by a controller. Use \"kubectl rollout resume\" to resume a paused resource. Currently only deployments support being paused."
+        },
+        {
+          "version": "v1.38",
+          "file": "content/en/docs/concepts/workloads/controllers/deployment.md",
+          "text": "* Pause by running the following command:\n  ```shell\n  kubectl rollout pause deployment/nginx-deployment"
+        }
+      ],
+      "quote_verifications": [
+        {
+          "ok": true,
+          "match_tier": "EXACT_RAW",
+          "failure_code": "NONE",
+          "version": "v1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_pause.md",
+          "line_start": 26,
+          "line_end": 28
+        },
+        {
+          "ok": true,
+          "match_tier": "EXACT_RAW",
+          "failure_code": "NONE",
+          "version": "v1.38",
+          "file": "content/en/docs/concepts/workloads/controllers/deployment.md",
+          "line_start": 791,
+          "line_end": 793
+        }
+      ],
+      "retrieved_docs_count": 6,
+      "any_doc_truncated": true,
+      "retrieved_docs": [
+        {
+          "excerpt_num": 1,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_pause.md",
+          "start_line": 23,
+          "end_line": 33,
+          "doc_kind": "cli_ref",
+          "is_generated": true,
+          "source": "hybrid",
+          "score": 2.3638,
+          "dense_score": 0.8872,
+          "bm25_score": 27.0911,
+          "linked_gates": [],
+          "raw_text_full": "## {{% heading \"synopsis\" %}}\n\n\nMark the provided resource as paused.\n\n Paused resources will not be reconciled by a controller. Use \"kubectl rollout resume\" to resume a paused resource. Currently only deployments support being paused.\n\n```\nkubectl rollout pause RESOURCE\n```\n\n",
+          "raw_text_sent_to_llm": "## {{% heading \"synopsis\" %}}\n\n\nMark the provided resource as paused.\n\n Paused resources will not be reconciled by a controller. Use \"kubectl rollout resume\" to resume a paused resource. Currently only deployments support being paused.\n\n```\nkubectl rollout pause RESOURCE\n```\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 2,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_rollout/_index.md",
+          "start_line": 335,
+          "end_line": 344,
+          "doc_kind": "cli_ref",
+          "is_generated": true,
+          "source": "hybrid",
+          "score": 2.13,
+          "dense_score": 0.7988,
+          "bm25_score": 29.0868,
+          "linked_gates": [],
+          "raw_text_full": "## {{% heading \"seealso\" %}}\n\n* [kubectl](../kubectl/)\t - kubectl controls the Kubernetes cluster manager\n* [kubectl rollout history](kubectl_rollout_history/)\t - View rollout history\n* [kubectl rollout pause](kubectl_rollout_pause/)\t - Mark the provided resource as paused\n* [kubectl rollout restart](kubectl_rollout_restart/)\t - Restart a resource\n* [kubectl rollout resume](kubectl_rollout_resume/)\t - Resume a paused resource\n* [kubectl rollout status](kubectl_rollout_status/)\t - Show the status of the rollout\n* [kubectl rollout undo](kubectl_rollout_undo/)\t - Undo a previous rollout\n\n",
+          "raw_text_sent_to_llm": "## {{% heading \"seealso\" %}}\n\n* [kubectl](../kubectl/)\t - kubectl controls the Kubernetes cluster manager\n* [kubectl rollout history](kubectl_rollout_history/)\t - View rollout history\n* [kubectl rollout pause](kubectl_rollout_pause/)\t - Mark the provided resource as paused\n* [kubectl rollout restart](kubectl_rollout_restart/)\t - Restart a resource\n* [kubectl rollout resume](kubectl_rollout_resume/)\t - Resume a paused resource\n* [kubectl rollout status](kubectl_rollout_status/)\t - Show the status of the rollout\n* [kubectl rollout undo](kubectl_rollout_undo/)\t - Undo a previous rollout\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 3,
+          "version": "v1.38",
+          "file": "content/en/docs/tasks/run-application/update-deployment-rolling.md",
+          "start_line": 154,
+          "end_line": 165,
+          "doc_kind": "task",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.8404,
+          "dense_score": 0.842,
+          "bm25_score": 20.9203,
+          "linked_gates": [],
+          "raw_text_full": "### Pausing a rollout\n\n```shell\nkubectl rollout pause deployment/nginx-deployment\n```\n\nThe output is similar to:\n\n```\ndeployment.apps/nginx-deployment paused\n```\n\n",
+          "raw_text_sent_to_llm": "### Pausing a rollout\n\n```shell\nkubectl rollout pause deployment/nginx-deployment\n```\n\nThe output is similar to:\n\n```\ndeployment.apps/nginx-deployment paused\n```\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 4,
+          "version": "v1.38",
+          "file": "content/en/docs/concepts/workloads/controllers/deployment.md",
+          "start_line": 762,
+          "end_line": 842,
+          "doc_kind": "concept",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.7611,
+          "dense_score": 0.8205,
+          "bm25_score": 21.0018,
+          "linked_gates": [],
+          "raw_text_full": "## Pausing and Resuming a rollout of a Deployment {#pausing-and-resuming-a-deployment}\n\nWhen you update a Deployment, or plan to, you can pause rollouts\nfor that Deployment before you trigger one or more updates. When\nyou're ready to apply those changes, you resume rollouts for the\nDeployment. This approach allows you to\napply multiple fixes in between pausing and resuming without triggering unnecessary rollouts.\n\n* For example, with a Deployment that was created:\n\n  Get the Deployment details:\n  ```shell\n  kubectl get deploy\n  ```\n  The output is similar to this:\n  ```\n  NAME      DESIRED   CURRENT   UP-TO-DATE   AVAILABLE   AGE\n  nginx     3         3         3            3           1m\n  ```\n  Get the rollout status:\n  ```shell\n  kubectl get rs\n  ```\n  The output is similar to this:\n  ```\n  NAME               DESIRED   CURRENT   READY     AGE\n  nginx-2142116321   3         3         3         1m\n  ```\n\n* Pause by running the following command:\n  ```shell\n  kubectl rollout pause deployment/nginx-deployment\n  ```\n\n  The output is similar to this:\n  ```\n  deployment.apps/nginx-deployment paused\n  ```\n\n* Then update the image of the Deployment:\n  ```shell\n  kubectl set image deployment/nginx-deployment nginx=nginx:1.16.1\n  ```\n\n  The output is similar to this:\n  ```\n  deployment.apps/nginx-deployment image updated\n  ```\n\n* Notice that no new rollout started:\n  ```shell\n  kubectl rollout history deployment/nginx-deployment\n  ```\n\n  The output is similar to this:\n  ```\n  deployments \"nginx\"\n  REVISION  CHANGE-CAUSE\n  1   <none>\n  ```\n* Get the rollout status to verify that the existing ReplicaSet has not changed:\n  ```shell\n  kubectl get rs\n  ```\n\n  The output is similar to this:\n  ```\n  NAME               DESIRED   CURRENT   READY     AGE\n  nginx-2142116321   3         3         3         2m\n  ```\n\n* You can make as many updates as you wish, for example, update the resources that will be used:\n  ```shell\n  kubectl set resources deployment/nginx-deployment -c=nginx --limits=cpu=200m,memory=512Mi\n  ```\n\n  The output is similar to this:\n  ```\n  deployment.apps/nginx-deployment resource requirements updated\n  ```\n\n",
+          "raw_text_sent_to_llm": "## Pausing and Resuming a rollout of a Deployment {#pausing-and-resuming-a-deployment}\n\nWhen you update a Deployment, or plan to, you can pause rollouts\nfor that Deployment before you trigger one or more updates. When\nyou're ready to apply those changes, you resume rollouts for the\nDeployment. This approach allows you to\napply multiple fixes in between pausing and resuming without triggering unnecessary rollouts.\n\n* For example, with a Deployment that was created:\n\n  Get the Deployment details:\n  ```shell\n  kubectl get deploy\n  ```\n  The output is similar to this:\n  ```\n  NAME      DESIRED   CURRENT   UP-TO-DATE   AVAILABLE   AGE\n  nginx     3         3         3            3           1m\n  ```\n  Get the rollout status:\n  ```shell\n  kubectl get rs\n  ```\n  The output is similar to this:\n  ```\n  NAME               DESIRED   CURRENT   READY     AGE\n  nginx-2142116321   3         3         3         1m\n  ```\n\n* Pause by running the following command:\n  ```shell\n  kubectl rollout pause deployment/nginx-deployment\n  ```\n\n  The output is similar to this:\n  ```\n  deployment.apps/nginx-deployment paused\n  ```\n\n* Then update the image of the Deployment:\n  ```shell\n  kubectl set image deployment/nginx-deployment nginx=nginx:1.16.1\n  ```\n\n  The output is similar to this:\n  ```\n  deployment.apps/nginx-deployment image updated\n  ```\n\n* Notice that no new rollout started:\n  ```shell\n  kubectl rollout history deployment/nginx-deployment\n  ```\n\n  The output is similar to this:\n  ```\n  deployments \"nginx\"\n  REVISION  CHANGE-CAUSE\n  1   <none>\n  ```\n* Get the rollout status to verify that the",
+          "was_truncated_for_llm": true
+        },
+        {
+          "excerpt_num": 5,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_pause.md",
+          "start_line": 34,
+          "end_line": 42,
+          "doc_kind": "cli_ref",
+          "is_generated": true,
+          "source": "hybrid",
+          "score": 1.7539,
+          "dense_score": 0.855,
+          "bm25_score": 18.4694,
+          "linked_gates": [],
+          "raw_text_full": "## {{% heading \"examples\" %}}\n\n```\n  # Mark the nginx deployment as paused\n  # Any current state of the deployment will continue its function; new updates\n  # to the deployment will not have an effect as long as the deployment is paused\n  kubectl rollout pause deployment/nginx\n```\n\n",
+          "raw_text_sent_to_llm": "## {{% heading \"examples\" %}}\n\n```\n  # Mark the nginx deployment as paused\n  # Any current state of the deployment will continue its function; new updates\n  # to the deployment will not have an effect as long as the deployment is paused\n  kubectl rollout pause deployment/nginx\n```\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 6,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_pause.md",
+          "start_line": 386,
+          "end_line": 389,
+          "doc_kind": "cli_ref",
+          "is_generated": true,
+          "source": "hybrid",
+          "score": 1.6029,
+          "dense_score": 0.8733,
+          "bm25_score": 14.5041,
+          "linked_gates": [],
+          "raw_text_full": "## {{% heading \"seealso\" %}}\n\n* [kubectl rollout](../)\t - Manage the rollout of a resource\n\n",
+          "raw_text_sent_to_llm": "## {{% heading \"seealso\" %}}\n\n* [kubectl rollout](../)\t - Manage the rollout of a resource\n\n",
+          "was_truncated_for_llm": false
+        }
+      ],
+      "latency_ms": {
+        "retrieval": 37.2,
+        "llm": 8531.44,
+        "total": 8575.7
+      },
+      "tokens": {
+        "in": 1280,
+        "out": 30
+      },
+      "cost_usd": 0.0
+    },
+    {
+      "id": "E-013",
+      "slice": "E_external_holdout",
+      "subkind": "reference",
+      "query": "Which section does the node reference say contains local files and paths used by the kubelet?",
+      "answerable": true,
+      "gold_sources": [
+        {
+          "version": "v1.38",
+          "file": "content/en/docs/reference/node/_index.md"
+        }
+      ],
+      "gold_exact_slots": {
+        "reference_answer": "Node Reference Information"
+      },
+      "route": {
+        "mode": "default_latest",
+        "versions": [
+          "v1.38"
+        ],
+        "is_diff": false,
+        "identifiers": []
+      },
+      "weak_match": false,
+      "fallback_used": false,
+      "linked_gates_fetched": [
+        "v1.38:InPlacePodVerticalScaling"
+      ],
+      "llm_called": true,
+      "abstained": false,
+      "answer": "The node reference section titled \"Local Files And Paths Used By The Kubelet\" contains the local files and paths used by the kubelet.",
+      "quotes": [
+        {
+          "version": "v1.38",
+          "file": "content/en/docs/reference/node/_index.md",
+          "text": "* [Node Labels Populated By The Kubelet](/docs/reference/node/node-labels)\n\n* [Local Files And Paths Used By The Kubelet](/docs/reference/node/kubelet-files)"
+        },
+        {
+          "version": "v1.38",
+          "file": "content/en/docs/reference/node/kubelet-files.md",
+          "text": "There are also a few other files that are used by the kubelet as well,\nas kubelet communicates using local Unix-domain sockets. Some are sockets that the"
+        }
+      ],
+      "quote_verifications": [
+        {
+          "ok": true,
+          "match_tier": "EXACT_RAW",
+          "failure_code": "NONE",
+          "version": "v1.38",
+          "file": "content/en/docs/reference/node/_index.md",
+          "line_start": 17,
+          "line_end": 19
+        },
+        {
+          "ok": true,
+          "match_tier": "EXACT_RAW",
+          "failure_code": "NONE",
+          "version": "v1.38",
+          "file": "content/en/docs/reference/node/kubelet-files.md",
+          "line_start": 30,
+          "line_end": 31
+        }
+      ],
+      "retrieved_docs_count": 7,
+      "any_doc_truncated": true,
+      "retrieved_docs": [
+        {
+          "excerpt_num": 1,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/node/kubelet-files.md",
+          "start_line": 7,
+          "end_line": 42,
+          "doc_kind": "reference",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 2.3023,
+          "dense_score": 0.8147,
+          "bm25_score": 30.4583,
+          "linked_gates": [],
+          "raw_text_full": "The {{< glossary_tooltip text=\"kubelet\" term_id=\"kubelet\" >}} is mostly a stateless\nprocess running on a Kubernetes {{< glossary_tooltip text=\"node\" term_id=\"node\" >}}.\nThis document outlines files that kubelet reads and writes.\n\n{{< note >}}\n\nThis document is for informational purposes and not describing any guaranteed behaviors or APIs.\nIt lists resources used by the kubelet, which is an implementation detail and subject to change at any release.\n\n{{< /note >}}\n\nThe kubelet typically uses the {{< glossary_tooltip text=\"control plane\" term_id=\"control-plane\" >}} as\nthe source of truth on what needs to run on the Node, and the\n{{<glossary_tooltip text=\"container runtime\" term_id=\"container-runtime\">}} to retrieve\nthe current state of containers. So long as you provide a _kubeconfig_ (API client configuration)\nto the kubelet, the kubelet does connect to your control plane; otherwise the node operates in\n_standalone mode_.\n\nOn Linux nodes, the kubelet also relies on reading cgroups and various system files to collect metrics.\n\nOn Windows nodes, the kubelet collects metrics via a different mechanism that does not rely on\npaths.\n\nThere are also a few other files that are used by the kubelet as well,\nas kubelet communicates using local Unix-domain sockets. Some are sockets that the\nkubelet listens on, and for other sockets the kubelet discovers them and then connects\nas a client.\n\n{{< note >}}\n\nThis page lists paths as Linux paths, which map to the Windows paths by adding a root disk\n`C:\\` in place of `/` (unless specified otherwise).\nFor example, `/var/lib/kubelet/device-plugins` maps to `C:\\var\\lib\\kubelet\\device-plugins`.\n\n{{< /note >}}\n\n",
+          "raw_text_sent_to_llm": "The {{< glossary_tooltip text=\"kubelet\" term_id=\"kubelet\" >}} is mostly a stateless\nprocess running on a Kubernetes {{< glossary_tooltip text=\"node\" term_id=\"node\" >}}.\nThis document outlines files that kubelet reads and writes.\n\n{{< note >}}\n\nThis document is for informational purposes and not describing any guaranteed behaviors or APIs.\nIt lists resources used by the kubelet, which is an implementation detail and subject to change at any release.\n\n{{< /note >}}\n\nThe kubelet typically uses the {{< glossary_tooltip text=\"control plane\" term_id=\"control-plane\" >}} as\nthe source of truth on what needs to run on the Node, and the\n{{<glossary_tooltip text=\"container runtime\" term_id=\"container-runtime\">}} to retrieve\nthe current state of containers. So long as you provide a _kubeconfig_ (API client configuration)\nto the kubelet, the kubelet does connect to your control plane; otherwise the node operates in\n_standalone mode_.\n\nOn Linux nodes, the kubelet also relies on reading cgroups and various system files to collect metrics.\n\nOn Windows nodes, the kubelet collects metrics via a different mechanism that does not rely on\npaths.\n\nThere are also a few other files that are used by the kubelet as well,\nas kubelet communicates using local Unix-domain sockets. Some are sockets that the\nkubelet listens on, and for other sockets the kubelet discovers them and then connects\nas a client.\n\n{{< note >}}\n\nThis page lists paths as Linux paths, which map to the Windows paths by adding a root disk\n`C:\\` in place of `/` (unless specified otherwise).\nFor example, `/var/lib/kubelet/device-plugin",
+          "was_truncated_for_llm": true
+        },
+        {
+          "excerpt_num": 2,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/node/_index.md",
+          "start_line": 7,
+          "end_line": 36,
+          "doc_kind": "reference",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 2.2692,
+          "dense_score": 0.7609,
+          "bm25_score": 34.9966,
+          "linked_gates": [],
+          "raw_text_full": "This section contains the following reference topics about nodes:\n\n* the kubelet's [sync loop](/docs/reference/node/kubelet-sync-loop/)\n\n* the kubelet's [checkpoint API](/docs/reference/node/kubelet-checkpoint-api/)\n* the kubelet's [Pods API](/docs/reference/node/kubelet-pods-api/)\n* a list of [Articles on dockershim Removal and on Using CRI-compatible Runtimes](/docs/reference/node/topics-on-dockershim-and-cri-compatible-runtimes/)\n\n* [Kubelet Device Manager API Versions](/docs/reference/node/device-plugin-api-versions)\n\n* [Node Labels Populated By The Kubelet](/docs/reference/node/node-labels)\n\n* [Local Files And Paths Used By The Kubelet](/docs/reference/node/kubelet-files)\n\n* [Node `.status` information](/docs/reference/node/node-status/)\n\n* [Linux Node Swap Behaviors](/docs/reference/node/swap-behavior/)\n\n* [Seccomp information](/docs/reference/node/seccomp/)\n\n* [What happens after a node restart](/docs/reference/node/what-happens-on-restart/)\n\nYou can also read node reference details from elsewhere in the\nKubernetes documentation, including:\n\n* [Node Metrics Data](/docs/reference/instrumentation/node-metrics).\n\n* [CRI Pod & Container Metrics](/docs/reference/instrumentation/cri-pod-container-metrics).\n\n* [Understand Pressure Stall Information (PSI) Metrics](/docs/reference/instrumentation/understand-psi-metrics).\n",
+          "raw_text_sent_to_llm": "This section contains the following reference topics about nodes:\n\n* the kubelet's [sync loop](/docs/reference/node/kubelet-sync-loop/)\n\n* the kubelet's [checkpoint API](/docs/reference/node/kubelet-checkpoint-api/)\n* the kubelet's [Pods API](/docs/reference/node/kubelet-pods-api/)\n* a list of [Articles on dockershim Removal and on Using CRI-compatible Runtimes](/docs/reference/node/topics-on-dockershim-and-cri-compatible-runtimes/)\n\n* [Kubelet Device Manager API Versions](/docs/reference/node/device-plugin-api-versions)\n\n* [Node Labels Populated By The Kubelet](/docs/reference/node/node-labels)\n\n* [Local Files And Paths Used By The Kubelet](/docs/reference/node/kubelet-files)\n\n* [Node `.status` information](/docs/reference/node/node-status/)\n\n* [Linux Node Swap Behaviors](/docs/reference/node/swap-behavior/)\n\n* [Seccomp information](/docs/reference/node/seccomp/)\n\n* [What happens after a node restart](/docs/reference/node/what-happens-on-restart/)\n\nYou can also read node reference details from elsewhere in the\nKubernetes documentation, including:\n\n* [Node Metrics Data](/docs/reference/instrumentation/node-metrics).\n\n* [CRI Pod & Container Metrics](/docs/reference/instrumentation/cri-pod-container-metrics).\n\n* [Understand Pressure Stall Information (PSI) Metrics](/docs/reference/instrumentation/understand-psi-metrics).\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 3,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/node/kubelet-files.md",
+          "start_line": 94,
+          "end_line": 111,
+          "doc_kind": "reference",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.5133,
+          "dense_score": 0.7522,
+          "bm25_score": 23.0138,
+          "linked_gates": [
+            "InPlacePodVerticalScaling"
+          ],
+          "raw_text_full": "### Pod resource checkpoints\n\n{{< feature-state feature_gate_name=\"InPlacePodVerticalScaling\" >}}\n\nIf a node has enabled the `InPlacePodVerticalScaling`[feature gate](/docs/reference/command-line-tools-reference/feature-gates/),\nthe kubelet stores a local record of _allocated_ and _actuated_ Pod resources.\nSee [Resize CPU and Memory Resources assigned to Containers](/docs/tasks/configure-pod-container/resize-container-resources/)\nfor more details on how these records are used.\n\nNames of files:\n\n- `allocated_pods_state` records the resources allocated to each pod running on the node\n- `actuated_pods_state` records the resources that have been accepted by the runtime\n  for each pod running on the node\n\nThe files are located within the kubelet base directory\n(`/var/lib/kubelet` by default on Linux; configurable using `--root-dir`).\n\n",
+          "raw_text_sent_to_llm": "### Pod resource checkpoints\n\n{{< feature-state feature_gate_name=\"InPlacePodVerticalScaling\" >}}\n\nIf a node has enabled the `InPlacePodVerticalScaling`[feature gate](/docs/reference/command-line-tools-reference/feature-gates/),\nthe kubelet stores a local record of _allocated_ and _actuated_ Pod resources.\nSee [Resize CPU and Memory Resources assigned to Containers](/docs/tasks/configure-pod-container/resize-container-resources/)\nfor more details on how these records are used.\n\nNames of files:\n\n- `allocated_pods_state` records the resources allocated to each pod running on the node\n- `actuated_pods_state` records the resources that have been accepted by the runtime\n  for each pod running on the node\n\nThe files are located within the kubelet base directory\n(`/var/lib/kubelet` by default on Linux; configurable using `--root-dir`).\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 4,
+          "version": "v1.38",
+          "file": "content/en/docs/concepts/storage/ephemeral-storage.md",
+          "start_line": 40,
+          "end_line": 87,
+          "doc_kind": "concept",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.2028,
+          "dense_score": 0.7113,
+          "bm25_score": 21.6313,
+          "linked_gates": [],
+          "raw_text_full": "## Configurations for local ephemeral storage {#configurations}\n\nKubernetes supports the following ways to configure local ephemeral storage on a\nnode:\n{{< tabs name=\"local_storage_configurations\" >}}\n{{% tab name=\"Single filesystem\" %}}\nIn this configuration, you place all different kinds of ephemeral local data\n(`emptyDir` volumes, writeable layers, container images, logs) into one filesystem.\n\nThe kubelet also writes\n[node-level container logs](/docs/concepts/cluster-administration/logging/#logging-at-the-node-level)\nand treats these similarly to ephemeral local storage.\n\nThe kubelet writes logs to files inside its configured log directory (`/var/log`\nby default); and has a base directory for other locally stored data\n(`/var/lib/kubelet` by default).\n\nTypically, both `/var/lib/kubelet` and `/var/log` are on the system root filesystem,\nand the kubelet is designed with that layout in mind.\n\nYour node can have as many other filesystems, not used for Kubernetes,\nas you like.\n{{% /tab %}}\n{{% tab name=\"Runtime filesystem\" %}}\nYou use one filesystem on the node for ephemeral data from running Pods, such as\nlogs and `emptyDir` volumes. You can also use this filesystem for other data,\nsuch as system logs that are not related to Kubernetes; it can even be the root\nfilesystem.\n\nThe kubelet also writes\n[node-level container logs](/docs/concepts/cluster-administration/logging/#logging-at-the-node-level)\ninto the first filesystem, and treats these similarly to ephemeral local storage.\n\nYou also use a separate filesystem, backed by a different logical storage device.\nIn this configuration, the container runtime stores both container image layers\nand writeable layers on this second filesystem. Configure this storage location\nin your container runtime, not in the kubelet.\n\nThe first filesystem does not hold any image layers or writeable layers.\n\nYour node can have as many other filesystems, not used for Kubernetes,\nas you like.\n{{% /tab %}}\n{{% tab name=\"Split image filesystem\" %}}\nIn this configuration, container image layers are on a separate filesystem, and\ncontainer writeable layers are on the same filesystem as the kubelet's ephemeral\ndata, such as logs and `emptyDir` volumes.\n\n",
+          "raw_text_sent_to_llm": "## Configurations for local ephemeral storage {#configurations}\n\nKubernetes supports the following ways to configure local ephemeral storage on a\nnode:\n{{< tabs name=\"local_storage_configurations\" >}}\n{{% tab name=\"Single filesystem\" %}}\nIn this configuration, you place all different kinds of ephemeral local data\n(`emptyDir` volumes, writeable layers, container images, logs) into one filesystem.\n\nThe kubelet also writes\n[node-level container logs](/docs/concepts/cluster-administration/logging/#logging-at-the-node-level)\nand treats these similarly to ephemeral local storage.\n\nThe kubelet writes logs to files inside its configured log directory (`/var/log`\nby default); and has a base directory for other locally stored data\n(`/var/lib/kubelet` by default).\n\nTypically, both `/var/lib/kubelet` and `/var/log` are on the system root filesystem,\nand the kubelet is designed with that layout in mind.\n\nYour node can have as many other filesystems, not used for Kubernetes,\nas you like.\n{{% /tab %}}\n{{% tab name=\"Runtime filesystem\" %}}\nYou use one filesystem on the node for ephemeral data from running Pods, such as\nlogs and `emptyDir` volumes. You can also use this filesystem for other data,\nsuch as system logs that are not related to Kubernetes; it can even be the root\nfilesystem.\n\nThe kubelet also writes\n[node-level container logs](/docs/concepts/cluster-administration/logging/#logging-at-the-node-level)\ninto the first filesystem, and treats these similarly to ephemeral local storage.\n\nYou also use a separate filesystem, backed by a different logical storage device.\nIn this configura",
+          "was_truncated_for_llm": true
+        },
+        {
+          "excerpt_num": 5,
+          "version": "v1.38",
+          "file": "content/en/docs/tasks/configure-pod-container/static-pod.md",
+          "start_line": 30,
+          "end_line": 85,
+          "doc_kind": "task",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.1471,
+          "dense_score": 0.6899,
+          "bm25_score": 22.718,
+          "linked_gates": [],
+          "raw_text_full": "### Filesystem-hosted static Pod manifest {#configuration-files}\n\nManifests are standard Pod definitions in JSON or YAML format in a specific directory.\nUse the `staticPodPath: <the directory>` field in the\n[kubelet configuration file](/docs/reference/config-api/kubelet-config.v1beta1/),\nwhich periodically scans the directory and creates/deletes static Pods as YAML/JSON files appear/disappear there.\nNote that the kubelet will ignore files starting with dots when scanning the specified directory.\n\n{{< caution >}}\nThe kubelet processes **all files not starting with a dot** in the static Pod directory\n— there is no filtering by file extension. For example, if you create a backup of a\nmanifest by running `cp kube-apiserver.yaml kube-apiserver.yaml.backup`, the kubelet\nwill read **both** files and attempt to create a static Pod from each. When two files\ndefine a Pod with the same name, the resulting behavior is undefined and can cause the\nbackup's outdated spec to silently take effect instead of the current manifest. If you\ndo create a backup, store it **outside** the static Pod directory (for example, in\n`/etc/kubernetes/backup/`).\n{{< /caution >}}\n\nFor example, this is how to start a simple web server as a static Pod:\n\n1. Choose a node where you want to run the static Pod. In this example, it's `my-node1`.\n\n   ```shell\n   ssh my-node1\n   ```\n\n1. Choose a directory, say `/etc/kubernetes/manifests` and place a web server\n   Pod definition there, for example `/etc/kubernetes/manifests/static-web.yaml`:\n \n   ```shell\n   # Run this command on the node where kubelet is running\n   mkdir -p /etc/kubernetes/manifests/\n   cat <<EOF >/etc/kubernetes/manifests/static-web.yaml\n   apiVersion: v1\n   kind: Pod\n   metadata:\n     name: static-web\n     labels:\n       role: myrole\n   spec:\n     containers:\n       - name: web\n         image: nginx\n         ports:\n           - name: web\n             containerPort: 80\n             protocol: TCP\n   EOF\n   ```\n\n1. Configure the kubelet on that node to set a `staticPodPath` value in the\n   [kubelet configuration file](/docs/reference/config-api/kubelet-config.v1beta1/).  \n   See [Set Kubelet Parameters Via A Configuration File](/docs/tasks/administer-cluster/kubelet-config-file/)\n   for more information.\n\n",
+          "raw_text_sent_to_llm": "### Filesystem-hosted static Pod manifest {#configuration-files}\n\nManifests are standard Pod definitions in JSON or YAML format in a specific directory.\nUse the `staticPodPath: <the directory>` field in the\n[kubelet configuration file](/docs/reference/config-api/kubelet-config.v1beta1/),\nwhich periodically scans the directory and creates/deletes static Pods as YAML/JSON files appear/disappear there.\nNote that the kubelet will ignore files starting with dots when scanning the specified directory.\n\n{{< caution >}}\nThe kubelet processes **all files not starting with a dot** in the static Pod directory\n— there is no filtering by file extension. For example, if you create a backup of a\nmanifest by running `cp kube-apiserver.yaml kube-apiserver.yaml.backup`, the kubelet\nwill read **both** files and attempt to create a static Pod from each. When two files\ndefine a Pod with the same name, the resulting behavior is undefined and can cause the\nbackup's outdated spec to silently take effect instead of the current manifest. If you\ndo create a backup, store it **outside** the static Pod directory (for example, in\n`/etc/kubernetes/backup/`).\n{{< /caution >}}\n\nFor example, this is how to start a simple web server as a static Pod:\n\n1. Choose a node where you want to run the static Pod. In this example, it's `my-node1`.\n\n   ```shell\n   ssh my-node1\n   ```\n\n1. Choose a directory, say `/etc/kubernetes/manifests` and place a web server\n   Pod definition there, for example `/etc/kubernetes/manifests/static-web.yaml`:\n \n   ```shell\n   # Run this command on the node where kubelet is running\n   mk",
+          "was_truncated_for_llm": true
+        },
+        {
+          "excerpt_num": 6,
+          "version": "v1.38",
+          "file": "content/en/docs/concepts/storage/ephemeral-storage.md",
+          "start_line": 88,
+          "end_line": 115,
+          "doc_kind": "concept",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.1401,
+          "dense_score": 0.7181,
+          "bm25_score": 19.9304,
+          "linked_gates": [],
+          "raw_text_full": "This layout requires support for the `containerfs` eviction signals. For details\nabout the feature gate and the container runtimes that support this layout, see\n[node-pressure eviction](/docs/concepts/scheduling-eviction/node-pressure-eviction/#filesystem-signals).\n{{% /tab %}}\n{{< /tabs >}}\n\nThe [node-pressure eviction](/docs/concepts/scheduling-eviction/node-pressure-eviction/#filesystem-signals)\npage refers to these observed filesystems as `nodefs`, `imagefs`, and\n`containerfs`. Those names do not always mean separate mount points.\n\nThe kubelet can measure local storage use when you set up the node using one of\nthe supported configurations for local ephemeral storage.\n\nIf you have a different configuration, then the kubelet does not apply resource\nlimits for ephemeral local storage.\n\n{{< note >}}\nThe kubelet tracks `tmpfs` emptyDir volumes as container memory use, rather\nthan as local ephemeral storage.\n{{< /note >}}\n\n{{< note >}}\nThe kubelet can only track ephemeral storage on the filesystems it observes\nthrough the supported layouts. If you mount extra filesystems under paths such as\n`/var/lib/kubelet`, `/var/log`, or the container runtime storage directory\noutside those layouts, the kubelet might not report ephemeral storage correctly.\n{{< /note >}}\n\n",
+          "raw_text_sent_to_llm": "This layout requires support for the `containerfs` eviction signals. For details\nabout the feature gate and the container runtimes that support this layout, see\n[node-pressure eviction](/docs/concepts/scheduling-eviction/node-pressure-eviction/#filesystem-signals).\n{{% /tab %}}\n{{< /tabs >}}\n\nThe [node-pressure eviction](/docs/concepts/scheduling-eviction/node-pressure-eviction/#filesystem-signals)\npage refers to these observed filesystems as `nodefs`, `imagefs`, and\n`containerfs`. Those names do not always mean separate mount points.\n\nThe kubelet can measure local storage use when you set up the node using one of\nthe supported configurations for local ephemeral storage.\n\nIf you have a different configuration, then the kubelet does not apply resource\nlimits for ephemeral local storage.\n\n{{< note >}}\nThe kubelet tracks `tmpfs` emptyDir volumes as container memory use, rather\nthan as local ephemeral storage.\n{{< /note >}}\n\n{{< note >}}\nThe kubelet can only track ephemeral storage on the filesystems it observes\nthrough the supported layouts. If you mount extra filesystems under paths such as\n`/var/lib/kubelet`, `/var/log`, or the container runtime storage directory\noutside those layouts, the kubelet might not report ephemeral storage correctly.\n{{< /note >}}\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 7,
+          "version": "v1.38",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/InPlacePodVerticalScaling.md",
+          "start_line": 1,
+          "end_line": 22,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "linked_gate",
+          "score": 0.0,
+          "dense_score": null,
+          "bm25_score": null,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: InPlacePodVerticalScaling\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.27\"\n    toVersion: \"1.32\"\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.33\"\n    toVersion: \"1.34\"\n  - stage: stable\n    locked: true\n    defaultValue: true\n    fromVersion: \"1.35\"\n---\nEnables in-place Pod vertical scaling.\n",
+          "raw_text_sent_to_llm": "---\ntitle: InPlacePodVerticalScaling\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.27\"\n    toVersion: \"1.32\"\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.33\"\n    toVersion: \"1.34\"\n  - stage: stable\n    locked: true\n    defaultValue: true\n    fromVersion: \"1.35\"\n---\nEnables in-place Pod vertical scaling.\n",
+          "was_truncated_for_llm": false
+        }
+      ],
+      "latency_ms": {
+        "retrieval": 45.0,
+        "llm": 14271.32,
+        "total": 14322.32
+      },
+      "tokens": {
+        "in": 2639,
+        "out": 30
+      },
+      "cost_usd": 0.0
+    },
+    {
+      "id": "E2-001",
+      "slice": "E2_cache_traps",
+      "subkind": "",
+      "query": "In Kubernetes v1.36, what is the stage and defaultValue of PodCertificateRequest?",
+      "answerable": true,
+      "gold_sources": [
+        {
+          "version": "v1.36",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/PodCertificateRequest.md"
+        }
+      ],
+      "gold_exact_slots": {
+        "v1.36": {
+          "stage": "beta",
+          "defaultValue": false,
+          "fromVersion": "1.35"
+        }
+      },
+      "route": {
+        "mode": "explicit_single",
+        "versions": [
+          "v1.36"
+        ],
+        "is_diff": false,
+        "identifiers": [
+          "PodCertificateRequest"
+        ]
+      },
+      "weak_match": false,
+      "fallback_used": false,
+      "linked_gates_fetched": [],
+      "llm_called": true,
+      "abstained": false,
+      "answer": "In Kubernetes v1.36, the PodCertificateRequest feature gate is in the beta stage with a defaultValue of false.",
+      "quotes": [
+        {
+          "version": "v1.36",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/PodCertificateRequest.md",
+          "text": "  - stage: beta\n    defaultValue: false\n    fromVersion: \"1.35\""
+        },
+        {
+          "version": "v1.36",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/KubeletPodResourcesGet.md",
+          "text": "  - stage: stable\n    defaultValue: true\n    fromVersion: \"1.36\""
+        }
+      ],
+      "quote_verifications": [
+        {
+          "ok": true,
+          "match_tier": "EXACT_RAW",
+          "failure_code": "NONE",
+          "version": "v1.36",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/PodCertificateRequest.md",
+          "line_start": 13,
+          "line_end": 15
+        },
+        {
+          "ok": true,
+          "match_tier": "EXACT_RAW",
+          "failure_code": "NONE",
+          "version": "v1.36",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/KubeletPodResourcesGet.md",
+          "line_start": 17,
+          "line_end": 19
+        }
+      ],
+      "retrieved_docs_count": 6,
+      "any_doc_truncated": true,
+      "retrieved_docs": [
+        {
+          "excerpt_num": 1,
+          "version": "v1.36",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/PodCertificateRequest.md",
+          "start_line": 1,
+          "end_line": 18,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 2.8171,
+          "dense_score": 0.8175,
+          "bm25_score": 38.1657,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: PodCertificateRequest\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.34\"\n    toVersion: \"1.34\"\n  - stage: beta\n    defaultValue: false\n    fromVersion: \"1.35\"\n---\nEnable PodCertificateRequest objects and podCertificate projected volume\nsources.\n",
+          "raw_text_sent_to_llm": "---\ntitle: PodCertificateRequest\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.34\"\n    toVersion: \"1.34\"\n  - stage: beta\n    defaultValue: false\n    fromVersion: \"1.35\"\n---\nEnable PodCertificateRequest objects and podCertificate projected volume\nsources.\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 2,
+          "version": "v1.36",
+          "file": "content/en/docs/reference/command-line-tools-reference/feature-gates/KubeletPodResourcesGet.md",
+          "start_line": 1,
+          "end_line": 22,
+          "doc_kind": "feature_gate",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.3815,
+          "dense_score": 0.7476,
+          "bm25_score": 26.6593,
+          "linked_gates": [],
+          "raw_text_full": "---\ntitle: KubeletPodResourcesGet\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.27\"\n    toVersion: \"1.33\"\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.34\"\n    toVersion: \"1.35\"\n  - stage: stable\n    defaultValue: true\n    fromVersion: \"1.36\"\n---\nEnable the `Get` gRPC endpoint on kubelet's for Pod resources.\nThis API augments the [resource allocation reporting](/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/#monitoring-device-plugin-resources).\n",
+          "raw_text_sent_to_llm": "---\ntitle: KubeletPodResourcesGet\ncontent_type: feature_gate\n_build:\n  list: never\n  render: false\n\nstages:\n  - stage: alpha\n    defaultValue: false\n    fromVersion: \"1.27\"\n    toVersion: \"1.33\"\n  - stage: beta\n    defaultValue: true\n    fromVersion: \"1.34\"\n    toVersion: \"1.35\"\n  - stage: stable\n    defaultValue: true\n    fromVersion: \"1.36\"\n---\nEnable the `Get` gRPC endpoint on kubelet's for Pod resources.\nThis API augments the [resource allocation reporting](/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/#monitoring-device-plugin-resources).\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 3,
+          "version": "v1.36",
+          "file": "content/en/docs/reference/kubernetes-api/certificates/pod-certificate-request-v1beta1.md",
+          "start_line": 29,
+          "end_line": 63,
+          "doc_kind": "api_ref",
+          "is_generated": true,
+          "source": "hybrid",
+          "score": 1.4646,
+          "dense_score": 0.7725,
+          "bm25_score": 24.5371,
+          "linked_gates": [],
+          "raw_text_full": "## PodCertificateRequest {#PodCertificateRequest}\n\nPodCertificateRequest encodes a pod requesting a certificate from a given signer.\n\nKubelets use this API to implement podCertificate projected volumes\n\n<hr>\n\n<table>\n  <thead><tr><th>Field</th><th>Description</th></tr></thead>\n  <tbody>\n    <tr>\n      <td><code>apiVersion</code><br/><em>string</em></td>\n      <td>APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources</td>\n    </tr>\n    <tr>\n      <td><code>kind</code><br/><em>string</em></td>\n      <td>Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds</td>\n    </tr>\n    <tr>\n      <td><code>metadata</code><br/><em><a href=\"{{< ref \"../definitions/object-meta-v1-meta#ObjectMeta\" >}}\">ObjectMeta</a></em></td>\n      <td>metadata contains the object metadata.</td>\n    </tr>\n    <tr>\n      <td><code>spec</code>&nbsp;<strong>*</strong><br/><em><a href=\"{{< ref \"#PodCertificateRequestSpec\" >}}\">PodCertificateRequestSpec</a></em></td>\n      <td>spec contains the details about the certificate being requested.</td>\n    </tr>\n    <tr>\n      <td><code>status</code><br/><em><a href=\"{{< ref \"#PodCertificateRequestStatus\" >}}\">PodCertificateRequestStatus</a></em></td>\n      <td>status contains the issued certificate, and a standard set of conditions.</td>\n    </tr>\n  </tbody>\n</table>\n\n\n",
+          "raw_text_sent_to_llm": "## PodCertificateRequest {#PodCertificateRequest}\n\nPodCertificateRequest encodes a pod requesting a certificate from a given signer.\n\nKubelets use this API to implement podCertificate projected volumes\n\n<hr>\n\n<table>\n  <thead><tr><th>Field</th><th>Description</th></tr></thead>\n  <tbody>\n    <tr>\n      <td><code>apiVersion</code><br/><em>string</em></td>\n      <td>APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources</td>\n    </tr>\n    <tr>\n      <td><code>kind</code><br/><em>string</em></td>\n      <td>Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds</td>\n    </tr>\n    <tr>\n      <td><code>metadata</code><br/><em><a href=\"{{< ref \"../definitions/object-meta-v1-meta#ObjectMeta\" >}}\">ObjectMeta</a></em></td>\n      <td>metadata contains the object metadata.</td>\n    </tr>\n    <tr>\n      <td><code>spec</code>&nbsp;<strong>*</strong><br/><em><a href=\"{{< ref \"#PodCertificateRequestSpec\" >}}\">PodCertificateRequestSpec</a></em></td>\n      <td>spec contains the details about the certificate being requested.</td>\n    </tr>\n    <tr>\n      <td><code>status</code><br/><em><a href=\"{{< ref \"#PodCertificateRequestStatus",
+          "was_truncated_for_llm": true
+        },
+        {
+          "excerpt_num": 4,
+          "version": "v1.36",
+          "file": "content/en/docs/concepts/storage/projected-volumes.md",
+          "start_line": 112,
+          "end_line": 129,
+          "doc_kind": "concept",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.4491,
+          "dense_score": 0.785,
+          "bm25_score": 22.6445,
+          "linked_gates": [
+            "PodCertificateRequest"
+          ],
+          "raw_text_full": "## podCertificate projected volumes {#podcertificate}\n\n{{< feature-state feature_gate_name=\"PodCertificateRequest\" >}}\n\n{{< note >}}\nIn Kubernetes {{< skew currentVersion >}}, you must enable support for Pod\nCertificates using the `PodCertificateRequest` [feature gate](/docs/reference/command-line-tools-reference/feature-gates/)\nand the `--runtime-config=certificates.k8s.io/v1beta1/podcertificaterequests=true`\nkube-apiserver flag.\n{{< /note >}}\n\nThe `podCertificate` projected volumes source securely provisions a private key\nand X.509 certificate chain for pod to use as client or server credentials.\nKubelet will then handle refreshing the private key and certificate chain when\nthey get close to expiration.  The application just has to make sure that it\nreloads the file promptly when it changes, with a mechanism like `inotify` or\npolling.\n\n",
+          "raw_text_sent_to_llm": "## podCertificate projected volumes {#podcertificate}\n\n{{< feature-state feature_gate_name=\"PodCertificateRequest\" >}}\n\n{{< note >}}\nIn Kubernetes {{< skew currentVersion >}}, you must enable support for Pod\nCertificates using the `PodCertificateRequest` [feature gate](/docs/reference/command-line-tools-reference/feature-gates/)\nand the `--runtime-config=certificates.k8s.io/v1beta1/podcertificaterequests=true`\nkube-apiserver flag.\n{{< /note >}}\n\nThe `podCertificate` projected volumes source securely provisions a private key\nand X.509 certificate chain for pod to use as client or server credentials.\nKubelet will then handle refreshing the private key and certificate chain when\nthey get close to expiration.  The application just has to make sure that it\nreloads the file promptly when it changes, with a mechanism like `inotify` or\npolling.\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 5,
+          "version": "v1.36",
+          "file": "content/en/docs/reference/access-authn-authz/certificate-signing-requests.md",
+          "start_line": 396,
+          "end_line": 419,
+          "doc_kind": "reference",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.4167,
+          "dense_score": 0.7857,
+          "bm25_score": 22.0942,
+          "linked_gates": [
+            "PodCertificateRequest"
+          ],
+          "raw_text_full": "## PodCertificateRequests {#pod-certificate-requests}\n\n{{< feature-state feature_gate_name=\"PodCertificateRequest\" >}}\n\n{{< note >}}\nIn Kubernetes {{< skew currentVersion >}}, you must enable support for Pod\nCertificates using the `PodCertificateRequest` [feature\ngate](/docs/reference/command-line-tools-reference/feature-gates/) and the\n`--runtime-config=certificates.k8s.io/v1beta1/podcertificaterequests=true`\nkube-apiserver flag.\n{{< /note >}}\n\nPodCertificateRequests are API objects tailored to provisioning certificates to\nworkloads running as Pods within a cluster.  The user typically does not\ninteract with PodCertificateRequests directly, but uses [podCertificate\nprojected volume sources](\n/docs/concepts/storage/projected-volumes#podcertificate), which are a `kubelet`\nfeature that handles secure key provisioning and automatic certificate refresh.\nThe application inside the pod only needs to know how to read the certificates\nfrom the filesystem.\n\nPodCertificateRequests are similar to CertificateSigningRequests, but have a\nsimpler format enabled by their narrower use case.\n\n",
+          "raw_text_sent_to_llm": "## PodCertificateRequests {#pod-certificate-requests}\n\n{{< feature-state feature_gate_name=\"PodCertificateRequest\" >}}\n\n{{< note >}}\nIn Kubernetes {{< skew currentVersion >}}, you must enable support for Pod\nCertificates using the `PodCertificateRequest` [feature\ngate](/docs/reference/command-line-tools-reference/feature-gates/) and the\n`--runtime-config=certificates.k8s.io/v1beta1/podcertificaterequests=true`\nkube-apiserver flag.\n{{< /note >}}\n\nPodCertificateRequests are API objects tailored to provisioning certificates to\nworkloads running as Pods within a cluster.  The user typically does not\ninteract with PodCertificateRequests directly, but uses [podCertificate\nprojected volume sources](\n/docs/concepts/storage/projected-volumes#podcertificate), which are a `kubelet`\nfeature that handles secure key provisioning and automatic certificate refresh.\nThe application inside the pod only needs to know how to read the certificates\nfrom the filesystem.\n\nPodCertificateRequests are similar to CertificateSigningRequests, but have a\nsimpler format enabled by their narrower use case.\n\n",
+          "was_truncated_for_llm": false
+        },
+        {
+          "excerpt_num": 6,
+          "version": "v1.36",
+          "file": "content/en/docs/reference/access-authn-authz/certificate-signing-requests.md",
+          "start_line": 455,
+          "end_line": 497,
+          "doc_kind": "reference",
+          "is_generated": false,
+          "source": "hybrid",
+          "score": 1.3214,
+          "dense_score": 0.7706,
+          "bm25_score": 22.7146,
+          "linked_gates": [],
+          "raw_text_full": "Unlike CSRs, PodCertificateRequests do not have an\napproval phase.  Once the PodCertificateRequest is created, the signer's\ncontroller directly decides to issue or deny the request.  It also has the\noption to mark the request as failed, if it encountered a permanent error when\nattempting to issue the request.\n\nTo take any of these actions, the signing controller needs to have the\nappropriate permissions on both the PodCertificateRequest type, as well as on\nthe signer name:\n* Verbs: **update**, group: `certificates.k8s.io`, resource:\n  `podcertificaterequests/status`\n* Verbs: **sign**, group: `certificates.k8s.io`, resource: `signers`,\n  resourceName: `<signerNameDomain>/<signerNamePath>` or `<signerNameDomain>/*`\n\nThe signing controller is free to consider other information beyond what's\ncontained in the request, but it can rely on the information in the request to\nbe accurate.  For example, the signing controller might load the Pod and read\nannotations set on it, or perform a SubjectAccessReview on the ServiceAccount.  \n\nTo issue a certificate in response to a request, the signing controller:\n* Adds an `Issued` condition to `status.conditions`.\n* Puts the issued certificate in `status.certificateChain`\n* Puts the `NotBefore` and `NotAfter` fields of the certificate in the\n  `status.notBefore` and `status.notAfter` fields &mdash; these fields are\n  denormalized into the Kubernetes API in order to aid debugging\n* Suggests a time to begin attempting to refresh the certificate using\n  `status.beginRefreshAt`.\n\nTo deny a request, the signing controller adds a \"Denied\" condition to\n`status.conditions[]`.\n\nTo mark a request failed, the signing controller adds a \"Failed\" condition to\n`status.conditions[]`.\n\nAll of these conditions are mutually-exclusive, and must have status \"True\".  No\nother condition types are permitted on PodCertificateRequests.  In addition,\nonce any of these conditions are set, the `status` field becomes immutable.\n\nLike all conditions, the `status.conditions[].reason` field is meant to contain\na machine-readable code describing the condition in TitleCase.  The\n`status.conditions[].message` field is meant for a free-form explanation for\nhuman consumption.\n\n",
+          "raw_text_sent_to_llm": "Unlike CSRs, PodCertificateRequests do not have an\napproval phase.  Once the PodCertificateRequest is created, the signer's\ncontroller directly decides to issue or deny the request.  It also has the\noption to mark the request as failed, if it encountered a permanent error when\nattempting to issue the request.\n\nTo take any of these actions, the signing controller needs to have the\nappropriate permissions on both the PodCertificateRequest type, as well as on\nthe signer name:\n* Verbs: **update**, group: `certificates.k8s.io`, resource:\n  `podcertificaterequests/status`\n* Verbs: **sign**, group: `certificates.k8s.io`, resource: `signers`,\n  resourceName: `<signerNameDomain>/<signerNamePath>` or `<signerNameDomain>/*`\n\nThe signing controller is free to consider other information beyond what's\ncontained in the request, but it can rely on the information in the request to\nbe accurate.  For example, the signing controller might load the Pod and read\nannotations set on it, or perform a SubjectAccessReview on the ServiceAccount.  \n\nTo issue a certificate in response to a request, the signing controller:\n* Adds an `Issued` condition to `status.conditions`.\n* Puts the issued certificate in `status.certificateChain`\n* Puts the `NotBefore` and `NotAfter` fields of the certificate in the\n  `status.notBefore` and `status.notAfter` fields &mdash; these fields are\n  denormalized into the Kubernetes API in order to aid debugging\n* Suggests a time to begin attempting to refresh the certificate using\n  `status.beginRefreshAt`.\n\nTo deny a request, the signing controller adds a \"Denied\" condition",
+          "was_truncated_for_llm": true
+        }
+      ],
+      "latency_ms": {
+        "retrieval": 30.51,
+        "llm": 11129.17,
+        "total": 11163.73
+      },
+      "tokens": {
+        "in": 2078,
+        "out": 26
+      },
+      "cost_usd": 0.0
+    }
+  ]
+}
