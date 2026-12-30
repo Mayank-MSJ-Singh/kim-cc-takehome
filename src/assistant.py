@@ -146,6 +146,26 @@ def _clean_quotes(raw_quotes: list[Any]) -> tuple[list[dict[str, str]], bool]:
     return cleaned, valid
 
 
+ABSTENTION_PATTERNS = (
+    "cannot answer",
+    "not documented in",
+    "does not document",
+    "doesn't document",
+    "isn't documented",
+    "is not documented",
+    "aren't documented",
+    "are not documented",
+    "does not exist",
+    "no documentation",
+    "not mentioned in",
+)
+
+
+def _is_abstention_text(answer: str) -> bool:
+    low = answer.lower()
+    return any(pat in low for pat in ABSTENTION_PATTERNS)
+
+
 def _content_tokens(text: str) -> set[str]:
     return {
         t.lower().strip(".,:;()[]\"'`")
@@ -369,13 +389,7 @@ class K8sAssistant:
             ]
             llm_resp = self.llm.chat(messages, temperature=0.0, max_tokens=256, json_mode=False)
             answer = llm_resp.text.strip() or ABSTAIN_MSG
-            ans_low = answer.lower()
-            is_abst = (
-                "not documented in" in ans_low
-                or "cannot answer" in ans_low
-                or "does not exist" in ans_low
-                or "no documentation" in ans_low
-            )
+            is_abst = _is_abstention_text(answer)
             raw_quotes = (
                 []
                 if is_abst
@@ -509,14 +523,7 @@ class K8sAssistant:
             answer = parsed["answer"].strip()
             verified_quotes = [rq for rq, v in zip(raw_quotes, verifications) if v.ok]
 
-        ans_low = answer.lower()
-        abstained = (
-            (not verified_quotes and not raw_quotes)
-            or "cannot answer" in ans_low
-            or "not documented in" in ans_low
-            or "does not exist" in ans_low
-            or "no documentation" in ans_low
-        )
+        abstained = (not verified_quotes and not raw_quotes) or _is_abstention_text(answer)
 
         total_ms = (time.perf_counter() - t_total) * 1000.0
         return AssistantResult(

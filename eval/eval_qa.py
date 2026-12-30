@@ -84,40 +84,52 @@ def append_csv(row: dict[str, Any]) -> None:
         w.writerow({col: row.get(col, "") for col in CSV_COLUMNS})
 
 
-def check_slot_em(row: dict[str, Any], answer: str, quotes: list[dict[str, str]]) -> bool | None:
-    """Deterministic slot check for versioned gates, flags, and code samples."""
+def _slots_match_text(row: dict[str, Any], text: str) -> bool | None:
+    """Deterministic slot check strictly against the provided `text`."""
     slots = row.get("gold_exact_slots") or {}
     if not slots or row["slice"] == "E_external_holdout" or not row.get("answerable", True):
         return None
+    low = text.lower()
     if row["slice"] == "D_abstention_traps" and row.get("subkind") == "false_premise":
-        combined = (answer + " " + " ".join(q["text"] for q in quotes)).lower()
         if slots.get("removed") is True:
-            return "removed" in combined
-        return ("stable" in combined) and ("not removed" in combined or "not been removed" in combined or "still" in combined or "stage: stable" in combined)
+            return "removed" in low
+        return ("stable" in low) and (
+            "not removed" in low or "not been removed" in low or "still" in low or "stage: stable" in low
+        )
 
-    combined = (answer + " " + " ".join(q["text"] for q in quotes)).lower()
     checks: list[bool] = []
     if "flag" in slots:
-        checks.append(str(slots["flag"]).lower() in combined)
+        checks.append(str(slots["flag"]).lower() in low)
     if "sample_file" in slots:
-        checks.append(str(slots["sample_file"]).lower() in combined)
+        checks.append(str(slots["sample_file"]).lower() in low)
     if "term" in slots:
-        checks.append(str(slots["term"]).lower() in combined)
+        checks.append(str(slots["term"]).lower() in low)
     if "apiVersion" in slots:
-        checks.append(str(slots["apiVersion"]).lower() in combined)
+        checks.append(str(slots["apiVersion"]).lower() in low)
     for key, val in slots.items():
         if key.startswith("v1.") and isinstance(val, dict):
             if val.get("removed"):
-                checks.append("removed" in combined)
+                checks.append("removed" in low)
             else:
                 st = str(val.get("stage") or "").lower()
                 dv = val.get("defaultValue")
                 if st:
-                    checks.append(st in combined)
+                    checks.append(st in low)
                 if dv is not None:
                     dv_s = "true" if dv is True else ("false" if dv is False else str(dv).lower())
-                    checks.append(dv_s in combined)
+                    checks.append(dv_s in low)
     return all(checks) if checks else None
+
+
+def check_slot_em(row: dict[str, Any], answer: str, quotes: list[dict[str, str]]) -> bool | None:
+    """Score answer accuracy strictly on the AI's `answer` text (NEVER inflated by quotes)."""
+    del quotes  # kept in signature for backwards compatibility
+    return _slots_match_text(row, answer)
+
+
+def check_quote_slot_em(row: dict[str, Any], quotes: list[dict[str, str]]) -> bool | None:
+    """Diagnostic only: did the attached raw quotes contain the gold slot values?"""
+    return _slots_match_text(row, " ".join(q.get("text", "") for q in quotes))
 
 
 def select_smoke_subset(rows: list[dict[str, Any]], n: int = 20) -> list[dict[str, Any]]:
@@ -219,6 +231,7 @@ def main() -> None:
         unans_total = 0
         unans_abstained = 0
         slot_checks: list[bool] = []
+        quote_slot_checks: list[bool] = []
         total_in_tok = 0
         total_out_tok = 0
         total_cost = 0.0
@@ -286,6 +299,9 @@ def main() -> None:
             slot_ok = check_slot_em(row, res.answer, res.quotes)
             if slot_ok is not None:
                 slot_checks.append(slot_ok)
+            q_slot_ok = check_quote_slot_em(row, res.quotes)
+            if q_slot_ok is not None:
+                quote_slot_checks.append(q_slot_ok)
 
             per_query.append(
                 {
@@ -302,6 +318,7 @@ def main() -> None:
                     "retried": res.retried,
                     "weak_match": res.weak_match,
                     "slot_ok": slot_ok,
+                    "quote_slot_ok": q_slot_ok,
                     "retrieval_ms": res.retrieval_ms,
                     "llm_ms": res.llm_ms,
                     "total_ms": res.total_ms,
@@ -321,6 +338,7 @@ def main() -> None:
         cross_leak_rate = ratio(cross_branch_leaks, total_raw_quotes)
         ans_quote_valid_rate = ratio(ans_with_valid_quote, ans_total)
         slot_em_rate = ratio(sum(1 for x in slot_checks if x), len(slot_checks))
+        quote_slot_em_rate = ratio(sum(1 for x in quote_slot_checks if x), len(quote_slot_checks))
         abst_recall = ratio(unans_abstained, unans_total)
         false_refusal_rate = ratio(ans_false_refusal, ans_total)
         retry_rate = ratio(retried_hits, len(rows))
@@ -348,6 +366,8 @@ def main() -> None:
             "answer_all_quotes_valid": ans_quote_valid_rate,
             "slot_em": slot_em_rate,
             "slot_em_n": len(slot_checks),
+            "quote_slot_em_diag": quote_slot_em_rate,
+            "quote_slot_em_n": len(quote_slot_checks),
             "abstention_recall": abst_recall,
             "abstention_counts": f"{unans_abstained}/{unans_total}",
             "false_refusal_rate": false_refusal_rate,
