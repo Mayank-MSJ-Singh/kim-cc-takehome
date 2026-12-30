@@ -19,9 +19,31 @@ from src.retriever import K8sRetriever, RetrievedChunk
 from src.verifier import QuoteVerification, QuoteVerifier
 
 DEFAULT_FUSION = os.environ.get("FUSION_MODE", "dbsf")
+DEFAULT_MODE = os.environ.get("ASSISTANT_MODE", "auto_json")  # auto_json | llm_json
 ABSTAIN_MSG = (
     "I cannot answer this from the indexed Kubernetes documentation for the requested version(s)."
 )
+
+PLAIN_SYSTEM_PROMPT = """You are a strictly grounded Kubernetes documentation assistant.
+Answer the user's question in 1-3 short, factual plain-text sentences using ONLY the provided documentation excerpts.
+
+RULES:
+- Do NOT output JSON, markdown code blocks, or file paths — just the plain answer.
+- For feature gates, state the exact stage (alpha/beta/stable/deprecated/removed), defaultValue (true/false), and version from the excerpt's YAML frontmatter for each requested version.
+- Never mix facts across Kubernetes versions.
+- If the question asks about a feature/flag NOT present in the excerpts for that version, reply: "Not documented in the requested version(s)."
+- If the question contains a false premise (e.g. claims a stable feature was removed), correct it directly using the excerpt."""
+
+STOP_WORDS = {
+    "the", "and", "for", "with", "that", "this", "from", "are", "was", "were",
+    "what", "when", "where", "which", "who", "how", "does", "did", "can", "not",
+    "its", "has", "have", "had", "been", "being", "about", "into", "over", "under",
+    "between", "across", "kubernetes", "feature", "gate", "version", "value",
+    "default", "stage", "check", "state", "confirm", "describe", "explain", "tell",
+    "you", "your", "our", "their", "they", "them", "will", "would", "should",
+}
+WORD_RE = re.compile(r"[a-zA-Z0-9_.:/-]{2,}")
+FLAG_TOKEN_RE = re.compile(r"--[a-zA-Z0-9_-]+")
 
 SYSTEM_PROMPT = """You are a strictly grounded Kubernetes documentation assistant.
 Answer the user's question using ONLY the provided raw documentation excerpts.
@@ -124,6 +146,141 @@ def _clean_quotes(raw_quotes: list[Any]) -> tuple[list[dict[str, str]], bool]:
     return cleaned, valid
 
 
+def _content_tokens(text: str) -> set[str]:
+    return {
+        t.lower().strip(".,:;()[]\"'`")
+        for t in WORD_RE.findall(text)
+        if t.lower().strip(".,:;()[]\"'`") not in STOP_WORDS and len(t) >= 2
+    }
+
+
+def _select_raw_snippet(raw_text: str, query: str, answer: str, doc_kind: str) -> str:
+    """Deterministically slice the tightest exact verbatim line(s) from chunk.raw_text."""
+    lines = raw_text.splitlines()
+    if not lines:
+        return ""
+
+    # 1) Feature-gate YAML frontmatter: extract exact lifecycle stage/default/version/removed lines
+    if doc_kind == "feature_gate" or ("stages:" in raw_text and "defaultValue:" in raw_text):
+        key_idxs = [
+            i for i, ln in enumerate(lines)
+            if re.search(r"^\s*-?\s*(stage|defaultValue|fromVersion|toVersion|removed):", ln)
+        ]
+        if key_idxs:
+            # Take the latest stage block (or removed: true) so it's tight and exact
+            removed_idx = next((i for i, ln in enumerate(lines) if re.match(r"^\s*removed:\s*true\b", ln)), None)
+            if removed_idx is not None:
+                start = max(0, removed_idx)
+                end = min(len(lines), removed_idx + 1)
+                # Expand slightly if snippet is <12 non-ws chars
+                if len(re.sub(r"\s+", "", "\n".join(lines[start:end]))) < 12 and start > 0:
+                    start = max(0, start - 1)
+                return "\n".join(lines[start:end])
+            last_stage_idx = max(
+                (i for i in key_idxs if "stage:" in lines[i]),
+                default=key_idxs[0],
+            )
+            end = min(len(lines), last_stage_idx + 1)
+            while end < len(lines) and re.match(r"^\s*(defaultValue|fromVersion|toVersion|lockToDefault):", lines[end]):
+                end += 1
+            snippet = "\n".join(lines[last_stage_idx:end]).strip("\n")
+            if len(re.sub(r"\s+", "", snippet)) >= 12:
+                return snippet
+
+    # 2) General docs: pick best 1-3 contiguous raw lines matching answer + query tokens
+    q_toks = _content_tokens(query)
+    a_toks = _content_tokens(answer)
+    flags = {f.lower() for f in FLAG_TOKEN_RE.findall(query + " " + answer)}
+    best_score = -1.0
+    best_span = (0, min(len(lines), 3))
+    for i in range(len(lines)):
+        for width in (1, 2, 3):
+            j = i + width
+            if j > len(lines):
+                continue
+            cand = "\n".join(lines[i:j]).strip("\n")
+            non_ws = len(re.sub(r"\s+", "", cand))
+            if non_ws < 12 or cand.strip() in ("---", "```"):
+                continue
+            if "..." in cand or "…" in cand:
+                continue
+            ctoks = _content_tokens(cand)
+            c_low = cand.lower()
+            score = (
+                2.5 * len(ctoks & a_toks)
+                + 1.5 * len(ctoks & q_toks)
+                + 6.0 * sum(1 for fl in flags if fl in c_low)
+                - 0.15 * width  # prefer tighter quotes on ties
+            )
+            if score > best_score:
+                best_score = score
+                best_span = (i, j)
+    return "\n".join(lines[best_span[0] : best_span[1]]).strip("\n")
+
+
+def _auto_select_quotes(
+    chunks: list[RetrievedChunk],
+    query: str,
+    answer: str,
+    target_versions: list[str],
+    is_diff: bool,
+) -> list[dict[str, str]]:
+    """Deterministically pick grounded verbatim quotes from retrieved chunks."""
+    if not chunks:
+        return []
+    q_toks = _content_tokens(query)
+    a_toks = _content_tokens(answer)
+    flags = {f.lower() for f in FLAG_TOKEN_RE.findall(query + " " + answer)}
+
+    def chunk_score(rank: int, c: RetrievedChunk) -> float:
+        ctoks = _content_tokens(c.raw_text)
+        c_low = c.raw_text.lower()
+        q_low = query.lower()
+        lifecycle_q = any(
+            kw in q_low
+            for kw in ("feature gate", "stage", "default", "defaultvalue", "removed", "deprecated", "graduat", "alpha", "beta", "stable")
+        )
+        fg_boost = 15.0 if (lifecycle_q and c.doc_kind == "feature_gate") else 0.0
+        # Penalize noisy giant HTML API tables on lifecycle questions
+        api_penalty = -6.0 if (lifecycle_q and c.doc_kind == "api_ref" and "<td" in c_low) else 0.0
+        return (
+            2.0 * len(ctoks & a_toks)
+            + 1.5 * len(ctoks & q_toks)
+            + 8.0 * sum(1 for fl in flags if fl in c_low)
+            + (2.5 if c.source in ("exact_ident", "cli_ref_boost", "linked_gate") else 0.0)
+            + fg_boost
+            + api_penalty
+            + max(0.0, 1.5 - 0.15 * rank)
+        )
+
+    selected_chunks: list[RetrievedChunk] = []
+    if is_diff and len(target_versions) >= 2:
+        # Pick the 1 best chunk per target version so diffs cite every requested branch
+        for ver in target_versions:
+            cands = [(idx, c) for idx, c in enumerate(chunks) if c.version == ver]
+            if cands:
+                _, best_c = max(cands, key=lambda pair: chunk_score(pair[0], pair[1]))
+                selected_chunks.append(best_c)
+    else:
+        ranked = sorted(enumerate(chunks), key=lambda pair: chunk_score(pair[0], pair[1]), reverse=True)
+        seen_files: set[tuple[str, str]] = set()
+        for _, c in ranked:
+            key = (c.version, c.file)
+            if key in seen_files:
+                continue
+            seen_files.add(key)
+            selected_chunks.append(c)
+            if len(selected_chunks) >= 2:
+                break
+
+    quotes: list[dict[str, str]] = []
+    for c in selected_chunks:
+        text = _select_raw_snippet(c.raw_text, query, answer, c.doc_kind)
+        if text:
+            quotes.append({"version": c.version, "file": c.file, "text": text})
+    return quotes
+
+
 class K8sAssistant:
     def __init__(
         self,
@@ -131,6 +288,7 @@ class K8sAssistant:
         verifier: QuoteVerifier | None = None,
         llm: OpenAICompatClient | None = None,
         fusion: str = DEFAULT_FUSION,
+        mode: str = DEFAULT_MODE,
         top_k: int = 6,
         per_branch_k: int = 2,
         max_ctx_chunks: int = 8,
@@ -142,6 +300,7 @@ class K8sAssistant:
         self.verifier = verifier or QuoteVerifier()
         self.llm = llm or OpenAICompatClient(base_url=DEFAULT_BASE_URL, model=DEFAULT_MODEL)
         self.fusion = fusion
+        self.mode = mode
         self.top_k = top_k
         self.per_branch_k = per_branch_k
         self.max_ctx_chunks = max_ctx_chunks
@@ -182,13 +341,85 @@ class K8sAssistant:
                 total_ms=round(total_ms, 2),
             )
 
-        ctx_chunks = ret.chunks[: self.max_ctx_chunks]
+        # Put exact_ident/feature_gate chunks first on lifecycle queries so small models see YAML frontmatter first
+        q_low = question.lower()
+        if any(kw in q_low for kw in ("feature gate", "stage", "default", "defaultvalue", "removed")):
+            ordered_chunks = sorted(
+                ret.chunks,
+                key=lambda c: (
+                    0 if c.doc_kind == "feature_gate" else 1,
+                    0 if c.source in ("exact_ident", "linked_gate") else 1,
+                ),
+            )
+            ctx_chunks = ordered_chunks[: self.max_ctx_chunks]
+        else:
+            ctx_chunks = ret.chunks[: self.max_ctx_chunks]
         context_block = _format_context(ctx_chunks)
         user_msg = (
             f"Question: {question}\n"
             f"Target version(s): {', '.join(ret.route.versions)}\n\n"
             f"Documentation excerpts:\n{context_block}"
         )
+
+        # ---- MODE: auto_json (LLM writes plain text ONLY; Python builds JSON + exact quotes) ----
+        if self.mode == "auto_json":
+            messages = [
+                {"role": "system", "content": PLAIN_SYSTEM_PROMPT},
+                {"role": "user", "content": user_msg},
+            ]
+            llm_resp = self.llm.chat(messages, temperature=0.0, max_tokens=256, json_mode=False)
+            answer = llm_resp.text.strip() or ABSTAIN_MSG
+            ans_low = answer.lower()
+            is_abst = (
+                "not documented in" in ans_low
+                or "cannot answer" in ans_low
+                or "does not exist" in ans_low
+                or "no documentation" in ans_low
+            )
+            raw_quotes = (
+                []
+                if is_abst
+                else _auto_select_quotes(
+                    ctx_chunks, question, answer, ret.route.versions, ret.route.is_diff
+                )
+            )
+            verifications = self.verifier.verify_all(raw_quotes)
+            failed_quotes = [
+                {
+                    "quote": rq,
+                    "failure_code": v.failure_code,
+                    "leaked_from": v.leaked_from_version,
+                }
+                for rq, v in zip(raw_quotes, verifications)
+                if not v.ok
+            ]
+            verified_quotes = [rq for rq, v in zip(raw_quotes, verifications) if v.ok]
+            total_ms = (time.perf_counter() - t_total) * 1000.0
+            return AssistantResult(
+                query=question,
+                answer=answer,
+                quotes=verified_quotes,
+                verifications=verifications,
+                raw_quotes_before_filter=raw_quotes,
+                failed_quotes=failed_quotes,
+                schema_valid=True,
+                abstained=is_abst,
+                retried=False,
+                weak_match=ret.weak_match,
+                route_mode=ret.route.mode,
+                target_versions=list(ret.route.versions),
+                fusion=self.fusion,
+                model=llm_resp.model,
+                retrieval_ms=round(ret_ms, 2),
+                llm_ms=round(llm_resp.latency_ms, 2),
+                total_ms=round(total_ms, 2),
+                input_tokens=llm_resp.input_tokens,
+                output_tokens=llm_resp.output_tokens,
+                cost_usd=round(llm_resp.cost_usd, 8),
+                raw_model_text=llm_resp.text,
+            )
+
+        # ---- MODE: llm_json (LLM writes full JSON + quotes, verified + 1x retry) ----
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_msg},

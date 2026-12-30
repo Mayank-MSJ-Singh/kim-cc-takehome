@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.assistant import DEFAULT_FUSION, K8sAssistant
+from src.assistant import DEFAULT_FUSION, DEFAULT_MODE, K8sAssistant
 from src.llm import DEFAULT_BASE_URL, DEFAULT_MODEL, OpenAICompatClient
 
 
@@ -19,6 +19,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Ask the grounded Kubernetes docs assistant.")
     parser.add_argument("question", help="Question to answer")
     parser.add_argument("--fusion", default=DEFAULT_FUSION, help="Fusion mode (default: dbsf)")
+    parser.add_argument("--mode", default=DEFAULT_MODE, choices=["auto_json", "llm_json"], help="auto_json (code builds JSON+quotes) or llm_json")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="LLM model name")
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL, help="OpenAI-compatible base URL")
     parser.add_argument("--top-k", type=int, default=6, help="Chunks for single-branch queries")
@@ -30,6 +31,7 @@ def main() -> None:
     assistant = K8sAssistant(
         llm=llm,
         fusion=args.fusion,
+        mode=args.mode,
         top_k=args.top_k,
         enable_retry=not args.no_retry,
     )

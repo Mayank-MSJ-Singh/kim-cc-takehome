@@ -229,3 +229,44 @@ Warming up LLM with 1 call...
 }
 Appended 1 row -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv
 ```
+
+## Run 7
+**Summary:** Small-model test run (`gemma3:1b` on Ollama, `auto_json` mode, 20q smoke, $0) — `schema=1.0`, `quote_exact=1.0` (20/20 `EXACT_RAW`), `slot_em=0.5714`, `abst=4/4`, `false_ref=6/16`, `p50=219.0ms`, `p95=454.3ms`, `0` errors.
+
+```text
+Stage=qa_smoke | mode=auto_json | model=gemma3:1b | url=http://localhost:11434/v1 | fusion=dbsf | n=20
+Warming up LLM with 1 call...
+  progress: 20/20 (last=453ms, abst=False, quotes=2)
+
+=== QA EVAL SUMMARY ===
+{
+  "n_queries": 20,
+  "schema_valid": 1.0,
+  "quote_exact_raw": 1.0,
+  "quote_counts": {
+    "total_emitted_before_filter": 20,
+    "valid": 20,
+    "exact_raw": 20,
+    "exact_norm": 0,
+    "failed": 0,
+    "fail_codes": {}
+  },
+  "cross_branch_leak_rate": 0.0,
+  "answer_all_quotes_valid": 0.625,
+  "slot_em": 0.5714,
+  "slot_em_n": 14,
+  "abstention_recall": 1.0,
+  "abstention_counts": "4/4",
+  "false_refusal_rate": 0.375,
+  "false_refusal_counts": "6/16",
+  "retry_rate": 0.0,
+  "latency_total_p50_ms": 219.0,
+  "latency_total_p95_ms": 454.3,
+  "latency_llm_p50_ms": 191.63,
+  "latency_llm_p95_ms": 426.35,
+  "tokens_in": 26987,
+  "tokens_out": 414,
+  "cost_usd": 0.0
+}
+Appended 1 row -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv
+```

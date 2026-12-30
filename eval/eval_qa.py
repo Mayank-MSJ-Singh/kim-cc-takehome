@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.assistant import DEFAULT_FUSION, K8sAssistant
+from src.assistant import DEFAULT_FUSION, DEFAULT_MODE, K8sAssistant
 from src.llm import DEFAULT_BASE_URL, DEFAULT_MODEL, OpenAICompatClient
 from src.run_logger import record_run
 
@@ -144,6 +144,7 @@ def main() -> None:
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--fusion", default=DEFAULT_FUSION)
+    parser.add_argument("--mode", default=DEFAULT_MODE, choices=["auto_json", "llm_json"])
     parser.add_argument("--top-k", type=int, default=6)
     parser.add_argument("--per-branch-k", type=int, default=2)
     parser.add_argument("--smoke", action="store_true", help="Run stratified 20-query smoke test")
@@ -171,6 +172,7 @@ def main() -> None:
             "base_url": args.base_url,
             "model": args.model,
             "fusion": args.fusion,
+            "mode": args.mode,
             "top_k": args.top_k,
             "per_branch_k": args.per_branch_k,
             "embed_device": embed_device,
@@ -178,11 +180,12 @@ def main() -> None:
         },
         summary=f"{args.model} {stage} ({len(rows)}q)",
     ) as run:
-        print(f"Stage={stage} | model={args.model} | url={args.base_url} | fusion={args.fusion} | n={len(rows)}")
+        print(f"Stage={stage} | mode={args.mode} | model={args.model} | url={args.base_url} | fusion={args.fusion} | n={len(rows)}")
         llm = OpenAICompatClient(base_url=args.base_url, model=args.model)
         assistant = K8sAssistant(
             llm=llm,
             fusion=args.fusion,
+            mode=args.mode,
             top_k=args.top_k,
             per_branch_k=args.per_branch_k,
             enable_retry=not args.no_retry,
@@ -192,12 +195,9 @@ def main() -> None:
         # Warm-up 1 call (loads model into VRAM so steady-state p50/p95 isn't skewed by disk load)
         print("Warming up LLM with 1 call...")
         llm.chat(
-            [
-                {"role": "system", "content": 'Return JSON: {"ok": true}'},
-                {"role": "user", "content": "ping"},
-            ],
-            max_tokens=16,
-            json_mode=True,
+            [{"role": "user", "content": "Say ok."}],
+            max_tokens=8,
+            json_mode=(args.mode == "llm_json"),
         )
 
         per_query: list[dict[str, Any]] = []
