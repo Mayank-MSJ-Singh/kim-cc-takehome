@@ -11,6 +11,7 @@ Reading order:
 8. [x] `arxiv-research/QJL: 1-Bit Quantized JL Transform for KV Cache Quantization\nwith Zero Overhead.pdf` (13 pp)
 9. [x] `arxiv-research/TurboQuant: Online Vector Quantization with Near-optimal\nDistortion Rate.pdf` (25 pp)
 10. [x] `deep-research/Qdrant v1.21.0 Storage and Retrieval.pdf` (31 pp)
+11. [x] `deep-research/Qdrant Docs RAG Empirical Findings.pdf` (33 pp)
 
 Note on filenames: two PDFs in `extra/arxiv-research/` have literal `\n` characters inside their filenames (`QJL:...` and `TurboQuant:...`), which makes plain `find` split them visually onto two lines. Total corpus: 287 pages across 9 PDFs.
 
@@ -475,6 +476,48 @@ Questions to watch for in the next PDFs:
   - **Stage-2 reranking ladder**: (1) FormulaQuery boost (no extra model), (2) ColBERT `MAX_SIM` `turbo4` `m=0`, (3) cross-encoder (`jina-reranker-v2-base-multilingual`, 1,024-tok code-trained, +0.047 to +0.135 nDCG@10 — beware 512-tok truncation on long YAML!).
 - **Subtle tension caught vs Brief**: Doc 10 says put Hugo-expanded prose into `raw_text` (to match rendered `"Stable since Kubernetes v1.37"`), **whereas** Candidate Brief says *"We check quotes against the release branches of the kubernetes/website repository"*! Keep **unmodified raw Git bytes** in `raw_text` if graders verify against raw `.md` files in Git (and cite `feature-gates/*.md` / `examples/*.yaml` directly!).
 - **Note about `data/raw/` user edits**: user already flattened `data/raw/{main,release-1.37,release-1.36,release-1.35}/{docs,examples}` (no `hugo.toml` inside them now), so keep that in mind when writing ingestion!
+
+---
+
+## Doc 11 — Qdrant Docs RAG Empirical Findings (33 pp) — raw read
+
+- **Direct match to what we just measured live!**
+  - `turbo8` raises Qdrant's default `10,000 KB` `indexing_threshold` from 1,667 pts/seg (1536d FP32) to 6,667 pts/seg (1536d `turbo8`) — leaving 4–8 segment K8s collections on exact SIMD full scan (`indexed_vectors=0`)! Confirmed live on our 4 collections (`segments=8`, 768d `turbo8`).
+  - **Gap filled by our own measurement**: Doc 11 p. 19 says *"no public audit quantifies the exact chunk-duplication ratio across kubernetes/website release-1.35 through main"* — **we measured it**: `51,501 total chunks → 19,013 unique (63.1% dedup savings)` without `[v1.3x]` prefix (vs `5.5%` with prefix!).
+- **Section 1 — Chunking, Frontmatter & Breadcrumbs**:
+  - `PodCertificateRequest.md` (22 lines, 431 B): body is 1 sentence; ALL lifecycle facts (`stages`, `defaultValue`, `fromVersion`, `toVersion`) live in YAML frontmatter!
+  - Spider Cloud Nov 2026 crawl (60 K8s concept pages): raw HTML = **7.43M tokens** (486 KB/page median) vs Markdown = **202K tokens** (11.7 KB/page, **37× smaller!**) → 480 chunks (~8/page, ~272 tok/chunk).
+  - Chroma (July 2024): 9 chunkers shifted recall by up to **9 pp** (`LLMSemanticChunker` 0.919, `ClusterSemanticChunker 400` 0.913; `RecursiveCharacterTextSplitter 200/0` strong trade-off; `TokenTextSplitter 250` dropped 0.824→0.771 with 0 overlap).
+  - **DocInsights (ACL Anthology 2026, 208 RAG configs, 11,198 Qs)**: chunker-by-retriever sign reversals (LegalBench-RAG Fixed-256: **−2.17pp BM25 vs +0.75pp dense**, interaction +2.92pp).
+  - **"Fidelity Before Structure" (`arXiv:2601.00821`, 2026)**: verbatim chunks beat LLM-extracted summaries by **+15.9pp LoCoMo**, **+22.0pp LongMemEval-S**, **77.0pp exact-match gap (91% vs 14%)** at lower cost/correct ($12.5 vs $14.9 per 1k!).
+  - **Breadcrumb prepending (`xberg#1393`, Aug 2026)**: helps dense/cross-doc (Anthropic Contextual Retrieval −35%/−49%/−67% top-20 fail; T2-RAGBench +2.8/+2.2pp R@5), **BUT hurts hybrid/BM25** in 4 ways: (1) flattens sibling flag precision (`kube-apiserver > Options`), (2) doesn't fix stranded headings, (3) corrupts byte/line offsets if mutating `chunk.content`, (4) risks LLM citing synthetic prefix + 512-tok silent tail truncation! Fix: keep `raw_text` immutable; separate `heading_path`.
+- **Section 2 — Hybrid Retrieval, Fusion & Reranking**:
+  - **T2-RAGBench (23K Qs)**: BM25 beat `text-embedding-3-large` except R@20; hybrid RRF beat both (+8.1pp R@5). **HyDE regressed** (fabricates plausible wrong numbers!).
+  - **RepoPremium (`arXiv:2611.20455`, Nov 2026, 539 code Qs)**: whole-file BM25 beat dense code encoders on 21–24% of Qs; fixed RRF +0.060 nDCG@10; none of ~30 learned routers beat fixed fusion!
+  - **Qdrant 5-dataset benchmark**: default `RRF k=2` beat single retriever on 4/5 (+0.0156..+0.0311 nDCG@10, +0.60..+1.47 ms), trailed slightly on DBPedia (−0.0039).
+  - **DocInsights + "The Fusion Tax" (`arXiv:2610.30612`)**: adding BM25 via RRF is NOT an unconditional win (degraded FinanceBench/LegalBench-RAG; pooled +0.91 CI crossed zero).
+  - **CRITICAL `RRF k=2` finding**: switching `k=2 → k=61` **flipped #1 on 202/480 queries (42.1%)**! `k=2` caused **12.5% score ties** vs 2.8% (`k=61`) and **0% (`DBSF`)**! JurisBoost (22 Qs): `k=2→10` lifted Top-1 45.5%→63.6%; weighting BM25 `[0.6, 1.4]` lifted to 68.2%.
+  - **`DBSF`** (parameter-free) beat `RRF k=2` on 3/5 Qdrant benchmarks; T2-RAGBench convex fusion (`α=0.5`) beat RRF `k=60` and `k=10` (0.726 vs 0.695/0.716). Note: optimal fusion weights don't track standalone rankings!
+  - **Reranking**: DocInsights: **ONLY component with zero domain sign reversals** (`+5.74` to `+8.76pp`). AIMultiple (Dec 2026, 321 Qs): Cohere 5 Fast (+0.2974 nDCG@10 @ **$0.36/1k**) matched Cohere 4 Pro (+0.3063 @ $4.25/1k, **11.7× cheaper**!). Qdrant CodeSearchNet: `jina-reranker-v2` (1,024-tok, code-trained) beat tuned fusion **+0.135 nDCG@10** (100% held-out).
+  - **ColBERT vs Cross-Encoder concurrency**: ColBERT `23 ms p50 @ 40 QPS` vs cross-encoder `p99.9 > 21s`!
+  - **4 Reranker failure modes**: (1) wins evaporate vs *tuned* fusion (WANDS −0.008), (2) 512-tok silent truncation on long YAML/flags (`MiniLM-L-6`, `bge-reranker-base`), (3) domain mismatch (ACARe/BRIGHT 9/64 cells regressed), (4) uncalibrated cross-query scores (Kapa.ai July 2026: listwise LLM grader pruned **~68%** chunks, kept **~96%** recall, **−34%** cost at +0.7s).
+  - **More Qdrant v1.21.0 bugs/pitfalls**: `#11502` (RF=2 majority consistency collapsed sparse IDF), `qdrant-client#1680` (local RRF helper mutates `ScoredPoint.score` in place), `#4937` (payload filters shift RRF ranks to 0.5–1.0 past root threshold), `#12319` (`>=` vs `>` mismatch on `score_threshold`), `#12104` (unrescored BQ returns Hamming dot products outside `[-1,1]`), `#5703` (custom delimiters unimplemented).
+- **Section 3 — Multi-Version Drift & Isolation**:
+  - **ScaleOps kubeadm `v1.38.0-rc.0` audit**: **30 feature gates removed in v1.38** (incl. `InPlacePodVerticalScaling`, `NodeSwap`, `DynamicResourceAllocation`, `NFTablesProxyMode` — referencing a removed gate breaks component startup!). Verify live against our cloned `main` vs `release-1.37`!
+  - **Fiscal-FR-Bench (Cymbler 2026, 32,436 article-versions)**: static current-version RAG = **2.7% strict accuracy** (0% date-applicable!) vs **98.3%** with versioned index!
+  - **TrustRAG (EMNLP 2026)**: even Permission-Aware RAG kept **6.25% stale-citation rate** → version gating must be deterministic & pre-generative!
+  - **`veristamp.in` (457K docs)**: per-tenant IDF changed **#1 on ~20%** of filtered queries!
+  - **Lightrion (Dec 2026)**: 5 major AOSP releases = 5 dedicated Qdrant collections in production (range-compressed `release_tags` cut payload tokens ~85%).
+- **Section 4 — Quote Grounding, NLI & Eval Power**:
+  - Unverified citation failure rates: Liu et al. 2023 (51.5% recall / 74.5% prec), ALCE ELI5 (49% incomplete), RAGTruth (43.1% overall, 29.1% QA, 14.5% GPT-4), Tow Center 2025 (>60%, best 37%, Grok-3 94%), Stanford RegLab legal (17–33%), LegalCiteBench (89–99% misleading).
+  - **OWASP AISVS Warrant-Strength Monotonicity (198 pairs)**: token/entity verifiers missed "optional/beta→required/stable" inflation **32.8–36.4%**, standard LLM judges **47.2%**!
+  - **Hard semantic-invariant guards**: numbers, versions, booleans, negations (`not/never/no`), modal verbs (`must/should/may`), identifiers — raw RapidFuzz passes `false→true` and `v1.36→v1.37` at >95% similarity!
+  - **Anthropic Citations API trap**: returns **HTTP 400** when combined with JSON structured outputs (`output_config.format`)!
+  - **Local Dual NLI Ensemble (`rag-rack`: `HHEM-2.1-open` 600M + `MiniCheck-Flan-T5-Large` 770M, sentence min-agg)**: **0.844 AUROC / 0.706 F1** on RAGTruth — **matching Claude Sonnet 4.6 Judge (0.846 / 0.707)** at **$0 API cost**!
+  - **Base-rate threshold collapse**: Haiku 4.5 F1 collapsed **0.66 → 0.14** out-of-sample (46% train vs 35% test)!
+  - **Minimum query-set power (Qdrant 95% CIs on nDCG@10)**: `±0.047` (25 q), `±0.035` (50 q), **`±0.025` (100 q)**, **`±0.018` (200 q)**, `±0.015` (300 q) → **25 queries cannot distinguish real 0.012–0.038 fusion gains from noise!**
+  - **External dataset spotted**: `evgenypal/k8s-docs-rag-bench` (`arXiv:2605.28222`, May 2026) — 5,144-pair manually verified K8s docs QA benchmark!
+
 
 
 

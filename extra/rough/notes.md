@@ -2,7 +2,7 @@
 
 > **Scope note:** The candidate brief estimates "about 6 to 8 hours of work, returned within one week." Our study and subsequent execution span the full week, so these notes capture full depth, subtle tradeoffs, ambiguities, and defense points without rushing — and without drafting an implementation plan yet.
 
-**Reading progress:** 10 / 10 PDFs studied (ALL 318 pages complete — including Qdrant v1.21.0 Storage and Retrieval).
+**Reading progress:** 11 / 11 PDFs studied (ALL 351 pages complete — including Qdrant Docs RAG Empirical Findings).
 
 ---
 
@@ -350,7 +350,37 @@ All 3 fit on 1× H100 80GB (or L40S 48GB) in FP8, cut per-token KV **4.8×–12.
 
 ---
 
-## 11. Cross-Document Synthesis & Key Tensions (Study Summary — No Plan Yet)
+## 11. Qdrant Docs RAG Empirical Findings — `deep-research/Qdrant Docs RAG Empirical Findings.pdf` (33 pp)
+
+### Direct Connections to Our Live Setup
+- **`indexed_vectors=0` explained:** `turbo8` raises Qdrant's default `10,000 KB` `indexing_threshold` 4× (e.g., 1,667 → 6,667 pts/seg at 1536d), leaving 8-segment K8s collections on **exact SIMD full scan (100% recall)**.
+- **Public evidence gap we already filled:** PDF notes no public audit quantifies exact dedup across K8s `v1.35..v1.38` — we measured **`51,501 total → 19,013 unique (63.1% dedup savings)`** after stripping `[v1.3x]` from `indexed_text`.
+
+### Key Empirical Findings & Numbers
+- **Chunking & Verbatim Fidelity:**
+  - Raw HTML is **37× bigger** than Markdown (Spider Cloud Nov 2026, 60 K8s concept pages: 7.43M vs 202K tokens).
+  - *Fidelity Before Structure* (`arXiv:2601.00821`): verbatim chunks beat LLM summaries by **+15.9pp LoCoMo**, **+22.0pp LongMemEval-S**, **77pp exact-match gap (91% vs 14%)**, at lower cost/correct answer.
+  - **Breadcrumb pitfall (`xberg#1393`):** prepending identical headings hurts sibling BM25 precision inside long flag tables (`kube-apiserver.md`) and breaks offsets if mutating `raw_text`. Keep `raw_text` untouched; A/B test breadcrumbs on BM25.
+- **Fusion & Reranking:**
+  - **Qdrant default `RRF k=2` flips #1 on 42.1% of queries** vs `k=61` and produces **12.5% score ties** (vs 2.8% at `k=61`, **0% under `DBSF`**). Always benchmark `RRF k=2 / 10 / 61` vs **weighted `DBSF`**.
+  - Hybrid RRF isn't unconditionally better (DocInsights 208 configs, *The Fusion Tax* `arXiv:2610.30612`), and **HyDE hurts** numeric/flag QA (fabricates plausible wrong values).
+  - Reranking was the **only component with zero domain sign reversals** in DocInsights (`+5.74` to `+8.76pp`); `jina-reranker-v2` (1,024-tok code-trained) beat tuned fusion **+0.135 nDCG@10** on CodeSearchNet. Watch 512-tok truncation (`bge-reranker-base`, `MiniLM-L-6`) and concurrency (`ColBERT 23 ms p50 @ 40 QPS` vs cross-encoder `p99.9 > 21s`).
+- **Multi-Version Isolation:**
+  - *Fiscal-FR-Bench* (2026): static current-version RAG scored **2.7%** strict accuracy vs **98.3%** versioned; *TrustRAG* (EMNLP 2026) kept **6.25%** stale-citation rate even with permission-aware prompts → **version gating must be deterministic & pre-generative**.
+  - `veristamp.in` (457K docs): per-tenant IDF changed **#1 on ~20%** of filtered queries.
+  - ScaleOps `v1.38.0-rc.0` audit flagged **30 feature gates removed in v1.38** (verify live against our cloned branches!).
+- **Verification, Local NLI & Eval Power:**
+  - Unverified citations fail **17%–>60%** across commercial/frontier tools; **OWASP AISVS** monotonicity missed `optional/beta → required/stable` inflation 32.8–36.4% (token/entity) and 47.2% (LLM judges).
+  - **Hard semantic-invariant guards** (numbers, versions, booleans, negations, modals `must/should/may`, identifiers) catch >95%-similar flips that RapidFuzz misses.
+  - **Anthropic Citations API** returns **HTTP 400** with JSON structured outputs (`output_config.format`).
+  - **Local Dual NLI Ensemble** (`rag-rack`: `HHEM-2.1-open` + `MiniCheck-Flan-T5-Large`, sentence min-agg) = **0.844 AUROC / 0.706 F1** on RAGTruth, **matching Claude Sonnet 4.6 Judge (0.846 / 0.707)** at **$0 API cost**!
+  - **Base-rate collapse:** Haiku 4.5 F1 dropped **0.66 → 0.14** out-of-sample when train/test base rates shifted.
+  - **Eval query-set power (95% CI on nDCG@10):** `±0.047` (25 q), `±0.035` (50 q), **`±0.025` (100 q)**, **`±0.018` (200 q)**, `±0.015` (300 q) → need **≥100–200 queries** to detect real 0.012–0.038 fusion gains!
+  - **External K8s benchmark noted:** `evgenypal/k8s-docs-rag-bench` (`arXiv:2605.28222`, 5,144 pairs).
+
+---
+
+## 12. Cross-Document Synthesis & Key Tensions (Study Summary — No Plan Yet)
 
 ### How All 9 Documents Fit Together
 1. **Contract & Rubric (Doc 1 — Candidate Brief):** Exact quotes verified against `kubernetes/website` release branches; `./ask "question"` JSON; at 1M q/mo hit **≤20% cost**, **≤50% p95 latency**, **not worse quality**, try **≥1 open-weights model**, spend **<$30 total**, deliver un-squashed Git history, experiment log (with failures), 20 hand-graded answers, ≤2-page write-up.
