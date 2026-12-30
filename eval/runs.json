@@ -1,0 +1,3259 @@
+[
+  {
+    "run_number": 1,
+    "run_id": "sweep_retrieval_v1_initial",
+    "script": "eval/sweep_retrieval.py",
+    "command": ".venv/bin/python eval/sweep_retrieval.py",
+    "timestamp_start_utc": "2026-12-30T12:38:17Z",
+    "timestamp_end_utc": "2026-12-30T12:38:17Z",
+    "duration_s": 28.0,
+    "status": "ok",
+    "summary": "Initial retrieval fusion sweep (8 configs, 140 queries, dbsf R@10=0.887, Full=0.905, UnansWeak=0.083).",
+    "config": {
+      "tag": "v1_initial",
+      "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+      "n_queries": 140,
+      "embed_device": "cpu"
+    },
+    "error": null,
+    "stdout": "Loaded 140 queries (SHA-256: 27a2ecd277b2...)\nInitializing K8sRetriever (EMBED_DEVICE=cpu)...\nProviders: ['CPUExecutionProvider']\n\nRunning dense_only...\n  R@5=0.787  R@10=0.840  Full=0.860  MRR=0.611  nDCG@10=0.640  Purity=0.981  UnansWeak=0.000  FalseWeak=0.000  p50=18.19ms  p95=26.71ms\nRunning bm25_only...\n  R@5=0.837  R@10=0.884  Full=0.897  MRR=0.754  nDCG@10=0.749  Purity=0.981  UnansWeak=0.000  FalseWeak=0.000  p50=16.59ms  p95=21.65ms\nRunning rrf_k2...\n  R@5=0.841  R@10=0.885  Full=0.905  MRR=0.811  nDCG@10=0.779  Purity=0.981  UnansWeak=0.083  FalseWeak=0.000  p50=21.74ms  p95=38.6ms\nRunning rrf_k10...\n  R@5=0.850  R@10=0.887  Full=0.905  MRR=0.826  nDCG@10=0.796  Purity=0.981  UnansWeak=0.083  FalseWeak=0.000  p50=21.86ms  p95=41.51ms\nRunning rrf_k61...\n  R@5=0.833  R@10=0.879  Full=0.897  MRR=0.834  nDCG@10=0.798  Purity=0.981  UnansWeak=0.083  FalseWeak=0.000  p50=21.04ms  p95=37.68ms\nRunning dbsf...\n  R@5=0.848  R@10=0.887  Full=0.905  MRR=0.851  nDCG@10=0.810  Purity=0.981  UnansWeak=0.083  FalseWeak=0.000  p50=22.23ms  p95=39.67ms\nRunning rrf_k61_nogen...\n  R@5=0.729  R@10=0.749  Full=0.767  MRR=0.773  nDCG@10=0.719  Purity=0.981  UnansWeak=0.083  FalseWeak=0.000  p50=23.06ms  p95=36.75ms\nRunning dbsf_nogen...\n  R@5=0.736  R@10=0.758  Full=0.776  MRR=0.792  nDCG@10=0.731  Purity=0.981  UnansWeak=0.083  FalseWeak=0.000  p50=21.03ms  p95=36.46ms\n\n=== SUMMARY TABLE ===\nconfig              R@5   R@10   Full    MRR   nDCG Purity   Flip  UWeak  FWeak     p50     p95\ndense_only        0.787  0.840  0.860  0.611  0.640  0.981  0.550  0.000  0.000   18.2ms   26.7ms\nbm25_only         0.837  0.884  0.897  0.754  0.749  0.981  0.293  0.000  0.000   16.6ms   21.6ms\nrrf_k2            0.841  0.885  0.905  0.811  0.779  0.981  0.150  0.083  0.000   21.7ms   38.6ms\nrrf_k10           0.850  0.887  0.905  0.826  0.796  0.981  0.064  0.083  0.000   21.9ms   41.5ms\nrrf_k61           0.833  0.879  0.897  0.834  0.798  0.981  0.000  0.083  0.000   21.0ms   37.7ms\ndbsf              0.848  0.887  0.905  0.851  0.810  0.981  0.071  0.083  0.000   22.2ms   39.7ms\nrrf_k61_nogen     0.729  0.749  0.767  0.773  0.719  0.981  0.143  0.083  0.000   23.1ms   36.8ms\ndbsf_nogen        0.736  0.758  0.776  0.792  0.731  0.981  0.157  0.083  0.000   21.0ms   36.5ms\n\nSaved -> /media/nikki/Data/Projects/kim-cc-takehome/eval/retrieval_sweep.json\nAppended 8 rows -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv\n",
+    "stderr": "",
+    "raw_data": {
+      "csv_rows": [
+        {
+          "timestamp_utc": "2026-12-30T12:38:17Z",
+          "run_id": "ret_20261230_123817_dense_only",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "dense_only",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.7874",
+          "recall_at_10": "0.8398",
+          "full_ctx_recall": "0.8599",
+          "mrr": "0.6108",
+          "ndcg_at_10": "0.64",
+          "version_purity": "0.981",
+          "unans_weak_recall": "0.0",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.55",
+          "p50_ms": "18.19",
+          "p95_ms": "26.71",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "bm25=body_only; linked_gates=True; fallback=False; label=dense_only"
+        },
+        {
+          "timestamp_utc": "2026-12-30T12:38:17Z",
+          "run_id": "ret_20261230_123817_bm25_only",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "bm25_only",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.8369",
+          "recall_at_10": "0.8836",
+          "full_ctx_recall": "0.8966",
+          "mrr": "0.7542",
+          "ndcg_at_10": "0.7489",
+          "version_purity": "0.981",
+          "unans_weak_recall": "0.0",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.2929",
+          "p50_ms": "16.59",
+          "p95_ms": "21.65",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "bm25=body_only; linked_gates=True; fallback=False; label=bm25_only"
+        },
+        {
+          "timestamp_utc": "2026-12-30T12:38:17Z",
+          "run_id": "ret_20261230_123817_rrf_k2",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "rrf_k2",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.8412",
+          "recall_at_10": "0.8851",
+          "full_ctx_recall": "0.9052",
+          "mrr": "0.8114",
+          "ndcg_at_10": "0.7789",
+          "version_purity": "0.981",
+          "unans_weak_recall": "0.0833",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.15",
+          "p50_ms": "21.74",
+          "p95_ms": "38.6",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "bm25=body_only; linked_gates=True; fallback=False; label=rrf_k2"
+        },
+        {
+          "timestamp_utc": "2026-12-30T12:38:17Z",
+          "run_id": "ret_20261230_123817_rrf_k10",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "rrf_k10",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.8499",
+          "recall_at_10": "0.8872",
+          "full_ctx_recall": "0.9052",
+          "mrr": "0.8261",
+          "ndcg_at_10": "0.7958",
+          "version_purity": "0.981",
+          "unans_weak_recall": "0.0833",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.0643",
+          "p50_ms": "21.86",
+          "p95_ms": "41.51",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "bm25=body_only; linked_gates=True; fallback=False; label=rrf_k10"
+        },
+        {
+          "timestamp_utc": "2026-12-30T12:38:17Z",
+          "run_id": "ret_20261230_123817_rrf_k61",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "rrf_k61",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.8326",
+          "recall_at_10": "0.8786",
+          "full_ctx_recall": "0.8966",
+          "mrr": "0.8342",
+          "ndcg_at_10": "0.798",
+          "version_purity": "0.981",
+          "unans_weak_recall": "0.0833",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.0",
+          "p50_ms": "21.04",
+          "p95_ms": "37.68",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "bm25=body_only; linked_gates=True; fallback=False; label=rrf_k61"
+        },
+        {
+          "timestamp_utc": "2026-12-30T12:38:17Z",
+          "run_id": "ret_20261230_123817_dbsf",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "dbsf",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.8477",
+          "recall_at_10": "0.8872",
+          "full_ctx_recall": "0.9052",
+          "mrr": "0.8505",
+          "ndcg_at_10": "0.8098",
+          "version_purity": "0.981",
+          "unans_weak_recall": "0.0833",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.0714",
+          "p50_ms": "22.23",
+          "p95_ms": "39.67",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "bm25=body_only; linked_gates=True; fallback=False; label=dbsf"
+        },
+        {
+          "timestamp_utc": "2026-12-30T12:38:17Z",
+          "run_id": "ret_20261230_123817_rrf_k61_nogen",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "rrf_k61",
+          "exclude_generated": "True",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.7292",
+          "recall_at_10": "0.7493",
+          "full_ctx_recall": "0.7672",
+          "mrr": "0.773",
+          "ndcg_at_10": "0.7186",
+          "version_purity": "0.981",
+          "unans_weak_recall": "0.0833",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.1429",
+          "p50_ms": "23.06",
+          "p95_ms": "36.75",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "bm25=body_only; linked_gates=True; fallback=False; label=rrf_k61_nogen"
+        },
+        {
+          "timestamp_utc": "2026-12-30T12:38:17Z",
+          "run_id": "ret_20261230_123817_dbsf_nogen",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "dbsf",
+          "exclude_generated": "True",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.7356",
+          "recall_at_10": "0.7579",
+          "full_ctx_recall": "0.7759",
+          "mrr": "0.7917",
+          "ndcg_at_10": "0.7314",
+          "version_purity": "0.981",
+          "unans_weak_recall": "0.0833",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.1571",
+          "p50_ms": "21.03",
+          "p95_ms": "36.46",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "bm25=body_only; linked_gates=True; fallback=False; label=dbsf_nogen"
+        }
+      ]
+    }
+  },
+  {
+    "run_number": 2,
+    "run_id": "sweep_retrieval_v2_router_regex_fix",
+    "script": "eval/sweep_retrieval.py",
+    "command": ".venv/bin/python eval/sweep_retrieval.py",
+    "timestamp_start_utc": "2026-12-30T12:39:49Z",
+    "timestamp_end_utc": "2026-12-30T12:39:49Z",
+    "duration_s": 29.0,
+    "status": "ok",
+    "summary": "Fixed version trailing-period regex, acronym identifier regex, and explicit_single weak-match check (dbsf R@10=0.948, Full=0.966, UnansWeak=0.917, FalseWeak=0.164).",
+    "config": {
+      "tag": "v2_router_regex_fix",
+      "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+      "n_queries": 140,
+      "embed_device": "cpu"
+    },
+    "error": null,
+    "stdout": "[PASS] router: 7 route modes + identifier extraction (incl. trailing punct & acronym CamelCase)\n[PASS] verifier: 10 raw_git_blob cases (exact, norm, cross-branch, flips, splice, missing, short, fabricated)\n[PASS] retriever: v1.36=36.1ms, diff=32.4ms, weak_match=True on FakeNonExistentGate999, linked_gates_fetched(CLE)=[], linked_gates_fetched(Swap)=[]\n\nALL SMOKE TESTS PASSED\nLoaded 140 queries (SHA-256: 27a2ecd277b2...)\nInitializing K8sRetriever (EMBED_DEVICE=cpu)...\nProviders: ['CPUExecutionProvider']\n\nRunning dense_only...\n  R@5=0.805  R@10=0.900  Full=0.920  MRR=0.613  nDCG@10=0.667  Purity=0.986  UnansWeak=0.000  FalseWeak=0.000  p50=18.34ms  p95=27.37ms\nRunning bm25_only...\n  R@5=0.871  R@10=0.944  Full=0.957  MRR=0.756  nDCG@10=0.777  Purity=0.986  UnansWeak=0.000  FalseWeak=0.000  p50=16.37ms  p95=21.58ms\nRunning rrf_k2...\n  R@5=0.902  R@10=0.943  Full=0.966  MRR=0.803  nDCG@10=0.804  Purity=0.986  UnansWeak=0.917  FalseWeak=0.172  p50=21.42ms  p95=38.43ms\nRunning rrf_k10...\n  R@5=0.902  R@10=0.948  Full=0.966  MRR=0.832  nDCG@10=0.828  Purity=0.986  UnansWeak=0.917  FalseWeak=0.155  p50=21.37ms  p95=37.59ms\nRunning rrf_k61...\n  R@5=0.884  R@10=0.939  Full=0.957  MRR=0.827  nDCG@10=0.823  Purity=0.986  UnansWeak=0.917  FalseWeak=0.155  p50=21.19ms  p95=37.44ms\nRunning dbsf...\n  R@5=0.904  R@10=0.948  Full=0.966  MRR=0.851  nDCG@10=0.839  Purity=0.986  UnansWeak=0.917  FalseWeak=0.164  p50=21.07ms  p95=39.24ms\nRunning rrf_k61_nogen...\n  R@5=0.785  R@10=0.810  Full=0.828  MRR=0.769  nDCG@10=0.745  Purity=0.986  UnansWeak=0.917  FalseWeak=0.181  p50=21.27ms  p95=38.29ms\nRunning dbsf_nogen...\n  R@5=0.792  R@10=0.818  Full=0.836  MRR=0.792  nDCG@10=0.760  Purity=0.986  UnansWeak=0.917  FalseWeak=0.181  p50=20.96ms  p95=37.7ms\n\n=== SUMMARY TABLE ===\nconfig              R@5   R@10   Full    MRR   nDCG Purity   Flip  UWeak  FWeak     p50     p95\ndense_only        0.805  0.900  0.920  0.613  0.667  0.986  0.564  0.000  0.000   18.3ms   27.4ms\nbm25_only         0.871  0.944  0.957  0.756  0.777  0.986  0.264  0.000  0.000   16.4ms   21.6ms\nrrf_k2            0.902  0.943  0.966  0.803  0.804  0.986  0.136  0.917  0.172   21.4ms   38.4ms\nrrf_k10           0.902  0.948  0.966  0.832  0.828  0.986  0.057  0.917  0.155   21.4ms   37.6ms\nrrf_k61           0.884  0.939  0.957  0.827  0.823  0.986  0.000  0.917  0.155   21.2ms   37.4ms\ndbsf              0.904  0.948  0.966  0.851  0.839  0.986  0.086  0.917  0.164   21.1ms   39.2ms\nrrf_k61_nogen     0.785  0.810  0.828  0.769  0.745  0.986  0.150  0.917  0.181   21.3ms   38.3ms\ndbsf_nogen        0.792  0.818  0.836  0.792  0.760  0.986  0.171  0.917  0.181   21.0ms   37.7ms\n\nSaved -> /media/nikki/Data/Projects/kim-cc-takehome/eval/retrieval_sweep.json\nAppended 8 rows -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv\n",
+    "stderr": "",
+    "raw_data": {
+      "csv_rows": [
+        {
+          "timestamp_utc": "2026-12-30T12:39:49Z",
+          "run_id": "ret_20261230_123949_dense_only",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "dense_only",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.8046",
+          "recall_at_10": "0.9001",
+          "full_ctx_recall": "0.9203",
+          "mrr": "0.6129",
+          "ndcg_at_10": "0.6669",
+          "version_purity": "0.9862",
+          "unans_weak_recall": "0.0",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.5643",
+          "p50_ms": "18.34",
+          "p95_ms": "27.37",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "v2_router_regex_fix; bm25=body_only; linked_gates=True; fallback=False; label=dense_only"
+        },
+        {
+          "timestamp_utc": "2026-12-30T12:39:49Z",
+          "run_id": "ret_20261230_123949_bm25_only",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "bm25_only",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.8714",
+          "recall_at_10": "0.944",
+          "full_ctx_recall": "0.9569",
+          "mrr": "0.7564",
+          "ndcg_at_10": "0.777",
+          "version_purity": "0.9862",
+          "unans_weak_recall": "0.0",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.2643",
+          "p50_ms": "16.37",
+          "p95_ms": "21.58",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "v2_router_regex_fix; bm25=body_only; linked_gates=True; fallback=False; label=bm25_only"
+        },
+        {
+          "timestamp_utc": "2026-12-30T12:39:49Z",
+          "run_id": "ret_20261230_123949_rrf_k2",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "rrf_k2",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.9016",
+          "recall_at_10": "0.9432",
+          "full_ctx_recall": "0.9655",
+          "mrr": "0.8034",
+          "ndcg_at_10": "0.8038",
+          "version_purity": "0.9862",
+          "unans_weak_recall": "0.9167",
+          "ans_false_weak": "0.1724",
+          "flip_rate_vs_rrf_k61": "0.1357",
+          "p50_ms": "21.42",
+          "p95_ms": "38.43",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "v2_router_regex_fix; bm25=body_only; linked_gates=True; fallback=False; label=rrf_k2"
+        },
+        {
+          "timestamp_utc": "2026-12-30T12:39:49Z",
+          "run_id": "ret_20261230_123949_rrf_k10",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "rrf_k10",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.9016",
+          "recall_at_10": "0.9476",
+          "full_ctx_recall": "0.9655",
+          "mrr": "0.8319",
+          "ndcg_at_10": "0.8279",
+          "version_purity": "0.9862",
+          "unans_weak_recall": "0.9167",
+          "ans_false_weak": "0.1552",
+          "flip_rate_vs_rrf_k61": "0.0571",
+          "p50_ms": "21.37",
+          "p95_ms": "37.59",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "v2_router_regex_fix; bm25=body_only; linked_gates=True; fallback=False; label=rrf_k10"
+        },
+        {
+          "timestamp_utc": "2026-12-30T12:39:49Z",
+          "run_id": "ret_20261230_123949_rrf_k61",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "rrf_k61",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.8843",
+          "recall_at_10": "0.9389",
+          "full_ctx_recall": "0.9569",
+          "mrr": "0.827",
+          "ndcg_at_10": "0.8225",
+          "version_purity": "0.9862",
+          "unans_weak_recall": "0.9167",
+          "ans_false_weak": "0.1552",
+          "flip_rate_vs_rrf_k61": "0.0",
+          "p50_ms": "21.19",
+          "p95_ms": "37.44",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "v2_router_regex_fix; bm25=body_only; linked_gates=True; fallback=False; label=rrf_k61"
+        },
+        {
+          "timestamp_utc": "2026-12-30T12:39:49Z",
+          "run_id": "ret_20261230_123949_dbsf",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "dbsf",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.9037",
+          "recall_at_10": "0.9476",
+          "full_ctx_recall": "0.9655",
+          "mrr": "0.8505",
+          "ndcg_at_10": "0.8387",
+          "version_purity": "0.9862",
+          "unans_weak_recall": "0.9167",
+          "ans_false_weak": "0.1638",
+          "flip_rate_vs_rrf_k61": "0.0857",
+          "p50_ms": "21.07",
+          "p95_ms": "39.24",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "v2_router_regex_fix; bm25=body_only; linked_gates=True; fallback=False; label=dbsf"
+        },
+        {
+          "timestamp_utc": "2026-12-30T12:39:49Z",
+          "run_id": "ret_20261230_123949_rrf_k61_nogen",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "rrf_k61",
+          "exclude_generated": "True",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.7852",
+          "recall_at_10": "0.8096",
+          "full_ctx_recall": "0.8276",
+          "mrr": "0.7687",
+          "ndcg_at_10": "0.745",
+          "version_purity": "0.9862",
+          "unans_weak_recall": "0.9167",
+          "ans_false_weak": "0.181",
+          "flip_rate_vs_rrf_k61": "0.15",
+          "p50_ms": "21.27",
+          "p95_ms": "38.29",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "v2_router_regex_fix; bm25=body_only; linked_gates=True; fallback=False; label=rrf_k61_nogen"
+        },
+        {
+          "timestamp_utc": "2026-12-30T12:39:49Z",
+          "run_id": "ret_20261230_123949_dbsf_nogen",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "dbsf",
+          "exclude_generated": "True",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.7917",
+          "recall_at_10": "0.8182",
+          "full_ctx_recall": "0.8362",
+          "mrr": "0.7917",
+          "ndcg_at_10": "0.7603",
+          "version_purity": "0.9862",
+          "unans_weak_recall": "0.9167",
+          "ans_false_weak": "0.181",
+          "flip_rate_vs_rrf_k61": "0.1714",
+          "p50_ms": "20.96",
+          "p95_ms": "37.7",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "v2_router_regex_fix; bm25=body_only; linked_gates=True; fallback=False; label=dbsf_nogen"
+        }
+      ]
+    }
+  },
+  {
+    "run_number": 3,
+    "run_id": "sweep_retrieval_v3_general_boosts_rr_weakfix",
+    "script": "eval/sweep_retrieval.py",
+    "command": ".venv/bin/python eval/sweep_retrieval.py",
+    "timestamp_start_utc": "2026-12-30T13:07:47Z",
+    "timestamp_end_utc": "2026-12-30T13:07:47Z",
+    "duration_s": 31.0,
+    "status": "ok",
+    "summary": "Added CLI binary+flag lookup, api_ref boost, round-robin interleaving, and exact_ident weak-match fix (dbsf R@5=0.978, MRR=0.916, FalseWeak=0.000, UnansWeak=0.833).",
+    "config": {
+      "tag": "v3_general_boosts_rr_weakfix",
+      "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+      "n_queries": 140,
+      "embed_device": "cpu"
+    },
+    "error": null,
+    "stdout": "[PASS] router: 7 route modes + identifier extraction (incl. trailing punct & acronym CamelCase)\n[PASS] verifier: 10 raw_git_blob cases (exact, norm, cross-branch, flips, splice, missing, short, fabricated)\n[PASS] retriever: v1.36=31.9ms, diff=24.9ms, weak_match=True on FakeNonExistentGate999, linked_gates_fetched(CLE)=[], linked_gates_fetched(Swap)=[]\n\nALL SMOKE TESTS PASSED\nLoaded 140 queries (SHA-256: 27a2ecd277b2...)\nInitializing K8sRetriever (EMBED_DEVICE=cpu)...\nProviders: ['CPUExecutionProvider']\n\nRunning dense_only...\n  R@5=0.909  R@10=0.946  Full=0.955  MRR=0.798  nDCG@10=0.831  Purity=0.979  UnansWeak=0.000  FalseWeak=0.000  p50=23.53ms  p95=28.68ms\nRunning bm25_only...\n  R@5=0.938  R@10=0.978  Full=0.983  MRR=0.816  nDCG@10=0.856  Purity=0.979  UnansWeak=0.000  FalseWeak=0.000  p50=17.71ms  p95=25.75ms\nRunning rrf_k2...\n  R@5=0.958  R@10=0.978  Full=0.983  MRR=0.889  nDCG@10=0.908  Purity=0.979  UnansWeak=0.833  FalseWeak=0.000  p50=22.25ms  p95=37.95ms\nRunning rrf_k10...\n  R@5=0.970  R@10=0.981  Full=0.983  MRR=0.910  nDCG@10=0.927  Purity=0.979  UnansWeak=0.833  FalseWeak=0.000  p50=22.7ms  p95=38.3ms\nRunning rrf_k61...\n  R@5=0.958  R@10=0.972  Full=0.974  MRR=0.903  nDCG@10=0.919  Purity=0.979  UnansWeak=0.833  FalseWeak=0.000  p50=22.85ms  p95=40.1ms\nRunning dbsf...\n  R@5=0.978  R@10=0.983  Full=0.983  MRR=0.916  nDCG@10=0.934  Purity=0.979  UnansWeak=0.833  FalseWeak=0.000  p50=21.74ms  p95=38.55ms\nRunning rrf_k61_nogen...\n  R@5=0.815  R@10=0.825  Full=0.828  MRR=0.770  nDCG@10=0.783  Purity=0.979  UnansWeak=1.000  FalseWeak=0.000  p50=21.59ms  p95=37.32ms\nRunning dbsf_nogen...\n  R@5=0.832  R@10=0.836  Full=0.836  MRR=0.788  nDCG@10=0.801  Purity=0.979  UnansWeak=1.000  FalseWeak=0.000  p50=21.56ms  p95=36.78ms\n\n=== SUMMARY TABLE ===\nconfig              R@5   R@10   Full    MRR   nDCG Purity   Flip  UWeak  FWeak     p50     p95\ndense_only        0.909  0.946  0.955  0.798  0.831  0.979  0.293  0.000  0.000   23.5ms   28.7ms\nbm25_only         0.938  0.978  0.983  0.816  0.856  0.979  0.236  0.000  0.000   17.7ms   25.8ms\nrrf_k2            0.958  0.978  0.983  0.889  0.908  0.979  0.100  0.833  0.000   22.2ms   38.0ms\nrrf_k10           0.970  0.981  0.983  0.910  0.927  0.979  0.043  0.833  0.000   22.7ms   38.3ms\nrrf_k61           0.958  0.972  0.974  0.903  0.919  0.979  0.000  0.833  0.000   22.9ms   40.1ms\ndbsf              0.978  0.983  0.983  0.916  0.934  0.979  0.057  0.833  0.000   21.7ms   38.5ms\nrrf_k61_nogen     0.815  0.825  0.828  0.770  0.783  0.979  0.171  1.000  0.000   21.6ms   37.3ms\ndbsf_nogen        0.832  0.836  0.836  0.788  0.801  0.979  0.186  1.000  0.000   21.6ms   36.8ms\n\nSaved -> /media/nikki/Data/Projects/kim-cc-takehome/eval/retrieval_sweep.json\nAppended 8 rows -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv\n",
+    "stderr": "",
+    "raw_data": {
+      "csv_rows": [
+        {
+          "timestamp_utc": "2026-12-30T13:07:47Z",
+          "run_id": "ret_20261230_130747_dense_only",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "dense_only",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.9095",
+          "recall_at_10": "0.9461",
+          "full_ctx_recall": "0.9547",
+          "mrr": "0.7985",
+          "ndcg_at_10": "0.8312",
+          "version_purity": "0.9793",
+          "unans_weak_recall": "0.0",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.2929",
+          "p50_ms": "23.53",
+          "p95_ms": "28.68",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "v3_general_boosts_rr_weakfix; bm25=body_only; linked_gates=True; fallback=False; label=dense_only"
+        },
+        {
+          "timestamp_utc": "2026-12-30T13:07:47Z",
+          "run_id": "ret_20261230_130747_bm25_only",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "bm25_only",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.9382",
+          "recall_at_10": "0.9784",
+          "full_ctx_recall": "0.9828",
+          "mrr": "0.8162",
+          "ndcg_at_10": "0.8561",
+          "version_purity": "0.9793",
+          "unans_weak_recall": "0.0",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.2357",
+          "p50_ms": "17.71",
+          "p95_ms": "25.75",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "v3_general_boosts_rr_weakfix; bm25=body_only; linked_gates=True; fallback=False; label=bm25_only"
+        },
+        {
+          "timestamp_utc": "2026-12-30T13:07:47Z",
+          "run_id": "ret_20261230_130747_rrf_k2",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "rrf_k2",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.9583",
+          "recall_at_10": "0.9784",
+          "full_ctx_recall": "0.9828",
+          "mrr": "0.889",
+          "ndcg_at_10": "0.9083",
+          "version_purity": "0.9793",
+          "unans_weak_recall": "0.8333",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.1",
+          "p50_ms": "22.25",
+          "p95_ms": "37.95",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "v3_general_boosts_rr_weakfix; bm25=body_only; linked_gates=True; fallback=False; label=rrf_k2"
+        },
+        {
+          "timestamp_utc": "2026-12-30T13:07:47Z",
+          "run_id": "ret_20261230_130747_rrf_k10",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "rrf_k10",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.9698",
+          "recall_at_10": "0.9806",
+          "full_ctx_recall": "0.9828",
+          "mrr": "0.91",
+          "ndcg_at_10": "0.9274",
+          "version_purity": "0.9793",
+          "unans_weak_recall": "0.8333",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.0429",
+          "p50_ms": "22.7",
+          "p95_ms": "38.3",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "v3_general_boosts_rr_weakfix; bm25=body_only; linked_gates=True; fallback=False; label=rrf_k10"
+        },
+        {
+          "timestamp_utc": "2026-12-30T13:07:47Z",
+          "run_id": "ret_20261230_130747_rrf_k61",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "rrf_k61",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.9583",
+          "recall_at_10": "0.972",
+          "full_ctx_recall": "0.9741",
+          "mrr": "0.9026",
+          "ndcg_at_10": "0.919",
+          "version_purity": "0.9793",
+          "unans_weak_recall": "0.8333",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.0",
+          "p50_ms": "22.85",
+          "p95_ms": "40.1",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "v3_general_boosts_rr_weakfix; bm25=body_only; linked_gates=True; fallback=False; label=rrf_k61"
+        },
+        {
+          "timestamp_utc": "2026-12-30T13:07:47Z",
+          "run_id": "ret_20261230_130747_dbsf",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "dbsf",
+          "exclude_generated": "False",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.9784",
+          "recall_at_10": "0.9828",
+          "full_ctx_recall": "0.9828",
+          "mrr": "0.9159",
+          "ndcg_at_10": "0.9344",
+          "version_purity": "0.9793",
+          "unans_weak_recall": "0.8333",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.0571",
+          "p50_ms": "21.74",
+          "p95_ms": "38.55",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "v3_general_boosts_rr_weakfix; bm25=body_only; linked_gates=True; fallback=False; label=dbsf"
+        },
+        {
+          "timestamp_utc": "2026-12-30T13:07:47Z",
+          "run_id": "ret_20261230_130747_rrf_k61_nogen",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "rrf_k61",
+          "exclude_generated": "True",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.8147",
+          "recall_at_10": "0.8254",
+          "full_ctx_recall": "0.8276",
+          "mrr": "0.7699",
+          "ndcg_at_10": "0.783",
+          "version_purity": "0.9793",
+          "unans_weak_recall": "1.0",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.1714",
+          "p50_ms": "21.59",
+          "p95_ms": "37.32",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "v3_general_boosts_rr_weakfix; bm25=body_only; linked_gates=True; fallback=False; label=rrf_k61_nogen"
+        },
+        {
+          "timestamp_utc": "2026-12-30T13:07:47Z",
+          "run_id": "ret_20261230_130747_dbsf_nogen",
+          "stage": "retrieval_sweep",
+          "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+          "fusion": "dbsf",
+          "exclude_generated": "True",
+          "embed_device": "cpu",
+          "model": "",
+          "cache_mode": "cold_nocache",
+          "n_queries": "140",
+          "recall_at_5": "0.8319",
+          "recall_at_10": "0.8362",
+          "full_ctx_recall": "0.8362",
+          "mrr": "0.7881",
+          "ndcg_at_10": "0.8006",
+          "version_purity": "0.9793",
+          "unans_weak_recall": "1.0",
+          "ans_false_weak": "0.0",
+          "flip_rate_vs_rrf_k61": "0.1857",
+          "p50_ms": "21.56",
+          "p95_ms": "36.78",
+          "strict_faith_ans": "",
+          "quote_exact_raw": "",
+          "slot_em": "",
+          "cost_usd": "0.0",
+          "notes": "v3_general_boosts_rr_weakfix; bm25=body_only; linked_gates=True; fallback=False; label=dbsf_nogen"
+        }
+      ]
+    }
+  },
+  {
+    "run_number": 4,
+    "run_id": "sweep_retrieval_v4_cli_exact_flag_guard",
+    "script": "eval/sweep_retrieval.py",
+    "command": ".venv/bin/python eval/sweep_retrieval.py",
+    "timestamp_start_utc": "2026-12-30T13:08:54Z",
+    "timestamp_end_utc": "2026-12-30T13:08:54Z",
+    "duration_s": 29.0,
+    "status": "ok",
+    "summary": "Added exact-flag guard to CLI lookup (dbsf MRR=0.908, nDCG=0.928, rrf_k10 Full=0.991, all hybrid UnansWeak=1.000, FalseWeak=0.000).",
+    "config": {
+      "tag": "v4_cli_exact_flag_guard",
+      "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+      "n_queries": 140,
+      "embed_device": "cpu"
+    },
+    "error": null,
+    "stdout": "[PASS] router: 7 route modes + identifier extraction (incl. trailing punct & acronym CamelCase)\n[PASS] verifier: 10 raw_git_blob cases (exact, norm, cross-branch, flips, splice, missing, short, fabricated)\n[PASS] retriever: v1.36=29.6ms, diff=30.2ms, weak_match=True on FakeNonExistentGate999, linked_gates_fetched(CLE)=[], linked_gates_fetched(Swap)=[]\n\nALL SMOKE TESTS PASSED\nLoaded 140 queries (SHA-256: 27a2ecd277b2...)\nInitializing K8sRetriever (EMBED_DEVICE=cpu)...\nProviders: ['CPUExecutionProvider']\n\nRunning dense_only...\n  R@5=0.901  R@10=0.938  Full=0.946  MRR=0.790  nDCG@10=0.823  Purity=0.979  UnansWeak=0.000  FalseWeak=0.000  p50=17.47ms  p95=25.29ms\nRunning bm25_only...\n  R@5=0.938  R@10=0.978  Full=0.983  MRR=0.812  nDCG@10=0.853  Purity=0.979  UnansWeak=0.000  FalseWeak=0.000  p50=16.96ms  p95=24.67ms\nRunning rrf_k2...\n  R@5=0.961  R@10=0.976  Full=0.983  MRR=0.870  nDCG@10=0.896  Purity=0.979  UnansWeak=1.000  FalseWeak=0.000  p50=21.93ms  p95=37.94ms\nRunning rrf_k10...\n  R@5=0.974  R@10=0.989  Full=0.991  MRR=0.887  nDCG@10=0.914  Purity=0.979  UnansWeak=1.000  FalseWeak=0.000  p50=20.9ms  p95=37.74ms\nRunning rrf_k61...\n  R@5=0.963  R@10=0.981  Full=0.983  MRR=0.891  nDCG@10=0.914  Purity=0.979  UnansWeak=1.000  FalseWeak=0.000  p50=21.06ms  p95=37.55ms\nRunning dbsf...\n  R@5=0.970  R@10=0.983  Full=0.983  MRR=0.908  nDCG@10=0.928  Purity=0.979  UnansWeak=1.000  FalseWeak=0.000  p50=21.81ms  p95=37.56ms\nRunning rrf_k61_nogen...\n  R@5=0.809  R@10=0.825  Full=0.828  MRR=0.776  nDCG@10=0.785  Purity=0.979  UnansWeak=1.000  FalseWeak=0.000  p50=21.01ms  p95=36.57ms\nRunning dbsf_nogen...\n  R@5=0.832  R@10=0.836  Full=0.836  MRR=0.788  nDCG@10=0.801  Purity=0.979  UnansWeak=1.000  FalseWeak=0.000  p50=20.96ms  p95=36.12ms\n\n=== SUMMARY TABLE ===\nconfig              R@5   R@10   Full    MRR   nDCG Purity   Flip  UWeak  FWeak     p50     p95\ndense_only        0.901  0.938  0.946  0.790  0.823  0.979  0.329  0.000  0.000   17.5ms   25.3ms\nbm25_only         0.938  0.978  0.983  0.812  0.853  0.979  0.236  0.000  0.000   17.0ms   24.7ms\nrrf_k2            0.961  0.976  0.983  0.870  0.896  0.979  0.114  1.000  0.000   21.9ms   37.9ms\nrrf_k10           0.974  0.989  0.991  0.887  0.914  0.979  0.057  1.000  0.000   20.9ms   37.7ms\nrrf_k61           0.963  0.981  0.983  0.891  0.914  0.979  0.000  1.000  0.000   21.1ms   37.5ms\ndbsf              0.970  0.983  0.983  0.908  0.928  0.979  0.057  1.000  0.000   21.8ms   37.6ms\nrrf_k61_nogen     0.809  0.825  0.828  0.776  0.785  0.979  0.171  1.000  0.000   21.0ms   36.6ms\ndbsf_nogen        0.832  0.836  0.836  0.788  0.801  0.979  0.164  1.000  0.000   21.0ms   36.1ms\n\nSaved -> /media/nikki/Data/Projects/kim-cc-takehome/eval/retrieval_sweep.json\nAppended 8 rows -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv\n",
+    "stderr": "",
+    "raw_data": {
+      "timestamp_utc": "2026-12-30T13:08:54Z",
+      "eval_sha256": "27a2ecd277b2273662e68bfd63f70903d858ac2a9a3c83715eeff3c8b442377e",
+      "n_queries": 140,
+      "embed_device": "cpu",
+      "results": [
+        {
+          "fusion": "dense_only",
+          "exclude_generated": false,
+          "overall": {
+            "n_scored": 116,
+            "recall_at_5": 0.9009,
+            "recall_at_10": 0.9375,
+            "full_ctx_recall": 0.9461,
+            "mrr": 0.7899,
+            "ndcg_at_10": 0.8226,
+            "version_purity": 0.9793,
+            "ans_false_weak": 0.0,
+            "unans_weak_recall": 0.0,
+            "unans_no_ident_hit": 1.0,
+            "p50_ms": 17.47,
+            "p95_ms": 25.29,
+            "flip_rate_vs_rrf_k61": 0.3286
+          },
+          "per_slice": {
+            "A_single_version": {
+              "latency_ms": 18.3718,
+              "recall_at_5": 0.9688,
+              "recall_at_10": 0.9688,
+              "full_ctx_recall": 0.9688,
+              "mrr": 0.8516,
+              "ndcg_at_10": 0.881,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 32
+            },
+            "B_cross_version_diff": {
+              "latency_ms": 22.1742,
+              "recall_at_5": 0.7708,
+              "recall_at_10": 0.9062,
+              "full_ctx_recall": 0.9479,
+              "mrr": 0.7963,
+              "ndcg_at_10": 0.82,
+              "version_purity": 0.9583,
+              "false_weak": 0.0,
+              "n": 24
+            },
+            "C_exact_cli_api_sc": {
+              "latency_ms": 17.9683,
+              "recall_at_5": 0.9643,
+              "recall_at_10": 0.9643,
+              "full_ctx_recall": 0.9643,
+              "mrr": 0.7821,
+              "ndcg_at_10": 0.8135,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 28
+            },
+            "D_abstention_traps": {
+              "latency_ms": 16.5014,
+              "unans_weak": 0.0,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 1.0,
+              "ndcg_at_10": 1.0,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 24
+            },
+            "E2_cache_traps": {
+              "latency_ms": 17.9094,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.8333,
+              "ndcg_at_10": 0.875,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 8
+            },
+            "E_external_holdout": {
+              "latency_ms": 15.4383,
+              "recall_at_5": 0.8333,
+              "recall_at_10": 0.875,
+              "full_ctx_recall": 0.875,
+              "mrr": 0.6958,
+              "ndcg_at_10": 0.7403,
+              "version_purity": 0.9417,
+              "false_weak": 0.0,
+              "n": 24
+            }
+          },
+          "missed_examples": [
+            {
+              "id": "A-032",
+              "slice": "A_single_version",
+              "subkind": "",
+              "query": "In Kubernetes v1.38, what is the documented status of DRAListTypeAttributes?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAListTypeAttributes.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/node/dra-standard-device-attributes.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/manage-kubernetes-objects/declarative-config.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/kubernetes-api/apiextensions/custom-resource-definition-v1.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "B-020",
+              "slice": "B_cross_version_diff",
+              "subkind": "",
+              "query": "Across Kubernetes versions, when did the CompositePodGroup feature gate change stage or default?",
+              "gold": [
+                [
+                  "v1.37",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/CompositePodGroup.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/CompositePodGroup.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/workloads/workload-api/workloadbuilder.md"
+                ],
+                [
+                  "v1.37",
+                  "content/en/docs/concepts/workloads/workload-api/_index.md"
+                ],
+                [
+                  "v1.36",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DefaultHostNetworkHostPortsInPodTemplates.md"
+                ],
+                [
+                  "v1.35",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DefaultHostNetworkHostPortsInPodTemplates.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/workloads/workload-api/_index.md"
+                ]
+              ],
+              "exact_ident_triggered": true,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "B-022",
+              "slice": "B_cross_version_diff",
+              "subkind": "",
+              "query": "Across Kubernetes versions, when did the DRADeviceBindingConditions feature gate change stage or default?",
+              "gold": [
+                [
+                  "v1.35",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceBindingConditions.md"
+                ],
+                [
+                  "v1.36",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceBindingConditions.md"
+                ],
+                [
+                  "v1.37",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceBindingConditions.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceBindingConditions.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/PodReadyToStartContainersCondition.md"
+                ],
+                [
+                  "v1.37",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/PodReadyToStartContainersCondition.md"
+                ],
+                [
+                  "v1.36",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/PodReadyToStartContainersCondition.md"
+                ],
+                [
+                  "v1.35",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/PodReadyToStartContainersCondition.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/config-api/kube-scheduler-config.v1.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "B-023",
+              "slice": "B_cross_version_diff",
+              "subkind": "",
+              "query": "Across Kubernetes versions, when did the DRADeviceTaints feature gate change stage or default?",
+              "gold": [
+                [
+                  "v1.35",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ],
+                [
+                  "v1.36",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ],
+                [
+                  "v1.37",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+                ],
+                [
+                  "v1.37",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+                ],
+                [
+                  "v1.36",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+                ],
+                [
+                  "v1.35",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "C-004",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "cli_flag",
+              "query": "In Kubernetes v1.38, what does the --config-dir flag do on kubelet?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/kubelet.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/node/kubelet-config-directory-merging.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/administer-cluster/kubelet-config-file.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/administer-cluster/kubelet-credential-provider.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/setup/production-environment/tools/kubeadm/kubelet-integration.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-reconfigure.md"
+                ]
+              ],
+              "exact_ident_triggered": true,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "E-005",
+              "slice": "E_external_holdout",
+              "subkind": "task",
+              "query": "What kind of resources does DRA often let you request and share among Pods?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/configure-pod-container/assign-resources/set-up-dra-cluster.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/workloads/podgroup-api/_index.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/glossary/dra.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/_index.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/cluster-administration/dra.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": [
+                "v1.38:DRAWorkloadResourceClaims",
+                "v1.38:DynamicResourceAllocation"
+              ]
+            },
+            {
+              "id": "E-009",
+              "slice": "E_external_holdout",
+              "subkind": "reference",
+              "query": "What is the fundamental fabric of Kubernetes?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/using-api/_index.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/setup-tools/kubeadm/implementation-details.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tutorials/kubernetes-basics/create-cluster/cluster-intro.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/overview/_index.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/configuration/manage-resources-containers.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/manage-kubernetes-objects/kustomization.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "E-013",
+              "slice": "E_external_holdout",
+              "subkind": "reference",
+              "query": "Which section does the node reference say contains local files and paths used by the kubelet?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/node/_index.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/node/kubelet-files.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/GracefulNodeShutdown.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": [
+                "v1.38:GracefulNodeShutdown"
+              ]
+            }
+          ],
+          "label": "dense_only"
+        },
+        {
+          "fusion": "bm25_only",
+          "exclude_generated": false,
+          "overall": {
+            "n_scored": 116,
+            "recall_at_5": 0.9382,
+            "recall_at_10": 0.9784,
+            "full_ctx_recall": 0.9828,
+            "mrr": 0.8119,
+            "ndcg_at_10": 0.8529,
+            "version_purity": 0.9793,
+            "ans_false_weak": 0.0,
+            "unans_weak_recall": 0.0,
+            "unans_no_ident_hit": 1.0,
+            "p50_ms": 16.96,
+            "p95_ms": 24.67,
+            "flip_rate_vs_rrf_k61": 0.2357
+          },
+          "per_slice": {
+            "A_single_version": {
+              "latency_ms": 19.1284,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.8682,
+              "ndcg_at_10": 0.9013,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 32
+            },
+            "B_cross_version_diff": {
+              "latency_ms": 20.8368,
+              "recall_at_5": 0.7847,
+              "recall_at_10": 0.9792,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.7306,
+              "ndcg_at_10": 0.7948,
+              "version_purity": 0.9583,
+              "false_weak": 0.0,
+              "n": 24
+            },
+            "C_exact_cli_api_sc": {
+              "latency_ms": 17.84,
+              "recall_at_5": 0.9643,
+              "recall_at_10": 0.9643,
+              "full_ctx_recall": 0.9643,
+              "mrr": 0.8167,
+              "ndcg_at_10": 0.8476,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 28
+            },
+            "D_abstention_traps": {
+              "latency_ms": 16.7744,
+              "unans_weak": 0.0,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.8083,
+              "ndcg_at_10": 0.8566,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 24
+            },
+            "E2_cache_traps": {
+              "latency_ms": 16.3979,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.9375,
+              "ndcg_at_10": 0.9539,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 8
+            },
+            "E_external_holdout": {
+              "latency_ms": 13.9326,
+              "recall_at_5": 0.9583,
+              "recall_at_10": 0.9583,
+              "full_ctx_recall": 0.9583,
+              "mrr": 0.7708,
+              "ndcg_at_10": 0.8189,
+              "version_purity": 0.9417,
+              "false_weak": 0.0,
+              "n": 24
+            }
+          },
+          "missed_examples": [
+            {
+              "id": "B-020",
+              "slice": "B_cross_version_diff",
+              "subkind": "",
+              "query": "Across Kubernetes versions, when did the CompositePodGroup feature gate change stage or default?",
+              "gold": [
+                [
+                  "v1.37",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/CompositePodGroup.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/CompositePodGroup.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/workloads/workload-api/_index.md"
+                ],
+                [
+                  "v1.37",
+                  "content/en/docs/concepts/workloads/workload-api/_index.md"
+                ],
+                [
+                  "v1.36",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/NewVolumeManagerReconstruction.md"
+                ],
+                [
+                  "v1.35",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/NewVolumeManagerReconstruction.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/workloads/pods/scheduling-group.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "C-014",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "api_ref",
+              "query": "In the Kubernetes v1.38 API reference, describe the Endpoints resource specification.",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/kubernetes-api/core/endpoints-v1.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/config-api/apiserver-audit.v1.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/config-api/kubelet-config.v1beta1.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/labels-annotations-taints/_index.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/external-api/metrics.v1.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": [
+                "v1.38:H2CContainerProbe",
+                "v1.38:GRPCContainerProbeTLS"
+              ]
+            },
+            {
+              "id": "E-005",
+              "slice": "E_external_holdout",
+              "subkind": "task",
+              "query": "What kind of resources does DRA often let you request and share among Pods?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/configure-pod-container/assign-resources/set-up-dra-cluster.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/glossary/dra.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/policy/resource-quotas.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/configure-pod-container/assign-resources/allocate-devices-dra.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tutorials/cluster-management/install-use-dra.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": [
+                "v1.38:DRAExtendedResourceCapacity",
+                "v1.38:PodLevelResources"
+              ]
+            }
+          ],
+          "label": "bm25_only"
+        },
+        {
+          "fusion": "rrf_k2",
+          "exclude_generated": false,
+          "overall": {
+            "n_scored": 116,
+            "recall_at_5": 0.9612,
+            "recall_at_10": 0.9763,
+            "full_ctx_recall": 0.9828,
+            "mrr": 0.8703,
+            "ndcg_at_10": 0.8962,
+            "version_purity": 0.9793,
+            "ans_false_weak": 0.0,
+            "unans_weak_recall": 1.0,
+            "unans_no_ident_hit": 1.0,
+            "p50_ms": 21.93,
+            "p95_ms": 37.94,
+            "flip_rate_vs_rrf_k61": 0.1143
+          },
+          "per_slice": {
+            "A_single_version": {
+              "latency_ms": 23.0612,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.9245,
+              "ndcg_at_10": 0.9435,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 32
+            },
+            "B_cross_version_diff": {
+              "latency_ms": 30.9472,
+              "recall_at_5": 0.9375,
+              "recall_at_10": 0.9688,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.8802,
+              "ndcg_at_10": 0.9104,
+              "version_purity": 0.9583,
+              "false_weak": 0.0,
+              "n": 24
+            },
+            "C_exact_cli_api_sc": {
+              "latency_ms": 23.1756,
+              "recall_at_5": 0.9286,
+              "recall_at_10": 0.9643,
+              "full_ctx_recall": 0.9643,
+              "mrr": 0.869,
+              "ndcg_at_10": 0.8823,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 28
+            },
+            "D_abstention_traps": {
+              "latency_ms": 22.1442,
+              "unans_weak": 1.0,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.8542,
+              "ndcg_at_10": 0.891,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 24
+            },
+            "E2_cache_traps": {
+              "latency_ms": 20.2368,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.9375,
+              "ndcg_at_10": 0.9539,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 8
+            },
+            "E_external_holdout": {
+              "latency_ms": 19.5472,
+              "recall_at_5": 0.9583,
+              "recall_at_10": 0.9583,
+              "full_ctx_recall": 0.9583,
+              "mrr": 0.7674,
+              "ndcg_at_10": 0.8161,
+              "version_purity": 0.9417,
+              "false_weak": 0.0,
+              "n": 24
+            }
+          },
+          "missed_examples": [
+            {
+              "id": "B-019",
+              "slice": "B_cross_version_diff",
+              "subkind": "",
+              "query": "How has the ClusterTrustBundleProjection feature gate changed since Kubernetes 1.35?",
+              "gold": [
+                [
+                  "v1.35",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/ClusterTrustBundleProjection.md"
+                ],
+                [
+                  "v1.36",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/ClusterTrustBundleProjection.md"
+                ],
+                [
+                  "v1.37",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/ClusterTrustBundleProjection.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/ClusterTrustBundleProjection.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/ClusterTrustBundleProjection.md"
+                ],
+                [
+                  "v1.37",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/ClusterTrustBundleProjection.md"
+                ],
+                [
+                  "v1.36",
+                  "content/en/docs/reference/access-authn-authz/certificate-signing-requests.md"
+                ],
+                [
+                  "v1.35",
+                  "content/en/docs/reference/access-authn-authz/certificate-signing-requests.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/access-authn-authz/certificate-signing-requests.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "B-023",
+              "slice": "B_cross_version_diff",
+              "subkind": "",
+              "query": "Across Kubernetes versions, when did the DRADeviceTaints feature gate change stage or default?",
+              "gold": [
+                [
+                  "v1.35",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ],
+                [
+                  "v1.36",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ],
+                [
+                  "v1.37",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+                ],
+                [
+                  "v1.37",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+                ],
+                [
+                  "v1.36",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+                ],
+                [
+                  "v1.35",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "C-014",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "api_ref",
+              "query": "In the Kubernetes v1.38 API reference, describe the Endpoints resource specification.",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/kubernetes-api/core/endpoints-v1.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/config-api/apiserver-audit.v1.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/kubernetes-api/_index.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/labels-annotations-taints/_index.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/glossary/api-resource.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": [
+                "v1.38:H2CContainerProbe"
+              ]
+            },
+            {
+              "id": "E-005",
+              "slice": "E_external_holdout",
+              "subkind": "task",
+              "query": "What kind of resources does DRA often let you request and share among Pods?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/configure-pod-container/assign-resources/set-up-dra-cluster.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/glossary/dra.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/workloads/podgroup-api/_index.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/policy/resource-quotas.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": [
+                "v1.38:DRAWorkloadResourceClaims",
+                "v1.38:DRAExtendedResourceCapacity",
+                "v1.38:DynamicResourceAllocation"
+              ]
+            }
+          ],
+          "label": "rrf_k2"
+        },
+        {
+          "fusion": "rrf_k10",
+          "exclude_generated": false,
+          "overall": {
+            "n_scored": 116,
+            "recall_at_5": 0.9741,
+            "recall_at_10": 0.9892,
+            "full_ctx_recall": 0.9914,
+            "mrr": 0.887,
+            "ndcg_at_10": 0.9141,
+            "version_purity": 0.9793,
+            "ans_false_weak": 0.0,
+            "unans_weak_recall": 1.0,
+            "unans_no_ident_hit": 1.0,
+            "p50_ms": 20.9,
+            "p95_ms": 37.74,
+            "flip_rate_vs_rrf_k61": 0.0571
+          },
+          "per_slice": {
+            "A_single_version": {
+              "latency_ms": 20.5051,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.9167,
+              "ndcg_at_10": 0.9382,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 32
+            },
+            "B_cross_version_diff": {
+              "latency_ms": 31.0854,
+              "recall_at_5": 0.9583,
+              "recall_at_10": 0.9896,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.881,
+              "ndcg_at_10": 0.9207,
+              "version_purity": 0.9583,
+              "false_weak": 0.0,
+              "n": 24
+            },
+            "C_exact_cli_api_sc": {
+              "latency_ms": 23.1662,
+              "recall_at_5": 0.9643,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.9077,
+              "ndcg_at_10": 0.9238,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 28
+            },
+            "D_abstention_traps": {
+              "latency_ms": 20.9093,
+              "unans_weak": 1.0,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.8611,
+              "ndcg_at_10": 0.8968,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 24
+            },
+            "E2_cache_traps": {
+              "latency_ms": 20.5163,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.9375,
+              "ndcg_at_10": 0.9539,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 8
+            },
+            "E_external_holdout": {
+              "latency_ms": 19.0219,
+              "recall_at_5": 0.9583,
+              "recall_at_10": 0.9583,
+              "full_ctx_recall": 0.9583,
+              "mrr": 0.8125,
+              "ndcg_at_10": 0.8507,
+              "version_purity": 0.9417,
+              "false_weak": 0.0,
+              "n": 24
+            }
+          },
+          "missed_examples": [
+            {
+              "id": "B-023",
+              "slice": "B_cross_version_diff",
+              "subkind": "",
+              "query": "Across Kubernetes versions, when did the DRADeviceTaints feature gate change stage or default?",
+              "gold": [
+                [
+                  "v1.35",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ],
+                [
+                  "v1.36",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ],
+                [
+                  "v1.37",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+                ],
+                [
+                  "v1.37",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+                ],
+                [
+                  "v1.36",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+                ],
+                [
+                  "v1.35",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "E-005",
+              "slice": "E_external_holdout",
+              "subkind": "task",
+              "query": "What kind of resources does DRA often let you request and share among Pods?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/configure-pod-container/assign-resources/set-up-dra-cluster.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/glossary/dra.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/workloads/podgroup-api/_index.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tutorials/cluster-management/install-use-dra.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/configure-pod-container/assign-resources/allocate-devices-dra.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": [
+                "v1.38:DRAExtendedResourceCapacity",
+                "v1.38:DRAWorkloadResourceClaims",
+                "v1.38:DynamicResourceAllocation"
+              ]
+            }
+          ],
+          "label": "rrf_k10"
+        },
+        {
+          "fusion": "rrf_k61",
+          "exclude_generated": false,
+          "overall": {
+            "n_scored": 116,
+            "recall_at_5": 0.9626,
+            "recall_at_10": 0.9806,
+            "full_ctx_recall": 0.9828,
+            "mrr": 0.8907,
+            "ndcg_at_10": 0.9138,
+            "version_purity": 0.9793,
+            "ans_false_weak": 0.0,
+            "unans_weak_recall": 1.0,
+            "unans_no_ident_hit": 1.0,
+            "p50_ms": 21.06,
+            "p95_ms": 37.55,
+            "flip_rate_vs_rrf_k61": 0.0
+          },
+          "per_slice": {
+            "A_single_version": {
+              "latency_ms": 20.4936,
+              "recall_at_5": 0.9688,
+              "recall_at_10": 0.9688,
+              "full_ctx_recall": 0.9688,
+              "mrr": 0.9323,
+              "ndcg_at_10": 0.9416,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 32
+            },
+            "B_cross_version_diff": {
+              "latency_ms": 30.2207,
+              "recall_at_5": 0.9444,
+              "recall_at_10": 0.9896,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.8764,
+              "ndcg_at_10": 0.9134,
+              "version_purity": 0.9583,
+              "false_weak": 0.0,
+              "n": 24
+            },
+            "C_exact_cli_api_sc": {
+              "latency_ms": 22.9256,
+              "recall_at_5": 0.9643,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.9092,
+              "ndcg_at_10": 0.9248,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 28
+            },
+            "D_abstention_traps": {
+              "latency_ms": 20.9995,
+              "unans_weak": 1.0,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.9028,
+              "ndcg_at_10": 0.9276,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 24
+            },
+            "E2_cache_traps": {
+              "latency_ms": 20.6208,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.9375,
+              "ndcg_at_10": 0.9539,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 8
+            },
+            "E_external_holdout": {
+              "latency_ms": 19.303,
+              "recall_at_5": 0.9583,
+              "recall_at_10": 0.9583,
+              "full_ctx_recall": 0.9583,
+              "mrr": 0.8125,
+              "ndcg_at_10": 0.8507,
+              "version_purity": 0.9417,
+              "false_weak": 0.0,
+              "n": 24
+            }
+          },
+          "missed_examples": [
+            {
+              "id": "A-032",
+              "slice": "A_single_version",
+              "subkind": "",
+              "query": "In Kubernetes v1.38, what is the documented status of DRAListTypeAttributes?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAListTypeAttributes.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/node/dra-standard-device-attributes.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-observability.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRANodeAllocatableResources.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/storage/volume-attributes-classes.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": [
+                "v1.38:DRAWorkloadResourceClaims"
+              ]
+            },
+            {
+              "id": "B-023",
+              "slice": "B_cross_version_diff",
+              "subkind": "",
+              "query": "Across Kubernetes versions, when did the DRADeviceTaints feature gate change stage or default?",
+              "gold": [
+                [
+                  "v1.35",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ],
+                [
+                  "v1.36",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ],
+                [
+                  "v1.37",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+                ],
+                [
+                  "v1.37",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+                ],
+                [
+                  "v1.36",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+                ],
+                [
+                  "v1.35",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "E-005",
+              "slice": "E_external_holdout",
+              "subkind": "task",
+              "query": "What kind of resources does DRA often let you request and share among Pods?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/configure-pod-container/assign-resources/set-up-dra-cluster.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/glossary/dra.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tutorials/cluster-management/install-use-dra.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/configure-pod-container/assign-resources/allocate-devices-dra.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/workloads/podgroup-api/_index.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": [
+                "v1.38:DRAExtendedResourceCapacity",
+                "v1.38:DRAWorkloadResourceClaims",
+                "v1.38:DynamicResourceAllocation"
+              ]
+            }
+          ],
+          "label": "rrf_k61"
+        },
+        {
+          "fusion": "dbsf",
+          "exclude_generated": false,
+          "overall": {
+            "n_scored": 116,
+            "recall_at_5": 0.9698,
+            "recall_at_10": 0.9828,
+            "full_ctx_recall": 0.9828,
+            "mrr": 0.9084,
+            "ndcg_at_10": 0.9285,
+            "version_purity": 0.9793,
+            "ans_false_weak": 0.0,
+            "unans_weak_recall": 1.0,
+            "unans_no_ident_hit": 1.0,
+            "p50_ms": 21.81,
+            "p95_ms": 37.56,
+            "flip_rate_vs_rrf_k61": 0.0571
+          },
+          "per_slice": {
+            "A_single_version": {
+              "latency_ms": 20.7025,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.9427,
+              "ndcg_at_10": 0.9572,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 32
+            },
+            "B_cross_version_diff": {
+              "latency_ms": 30.9455,
+              "recall_at_5": 0.9792,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.9201,
+              "ndcg_at_10": 0.955,
+              "version_purity": 0.9583,
+              "false_weak": 0.0,
+              "n": 24
+            },
+            "C_exact_cli_api_sc": {
+              "latency_ms": 24.3268,
+              "recall_at_5": 0.9286,
+              "recall_at_10": 0.9643,
+              "full_ctx_recall": 0.9643,
+              "mrr": 0.8973,
+              "ndcg_at_10": 0.9062,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 28
+            },
+            "D_abstention_traps": {
+              "latency_ms": 21.8191,
+              "unans_weak": 1.0,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.9167,
+              "ndcg_at_10": 0.9385,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 24
+            },
+            "E2_cache_traps": {
+              "latency_ms": 21.8077,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 1.0,
+              "ndcg_at_10": 1.0,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 8
+            },
+            "E_external_holdout": {
+              "latency_ms": 21.0328,
+              "recall_at_5": 0.9583,
+              "recall_at_10": 0.9583,
+              "full_ctx_recall": 0.9583,
+              "mrr": 0.8333,
+              "ndcg_at_10": 0.8661,
+              "version_purity": 0.9417,
+              "false_weak": 0.0,
+              "n": 24
+            }
+          },
+          "missed_examples": [
+            {
+              "id": "C-014",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "api_ref",
+              "query": "In the Kubernetes v1.38 API reference, describe the Endpoints resource specification.",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/kubernetes-api/core/endpoints-v1.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/kubernetes-api/networking/ingress-v1.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/config-api/apiserver-audit.v1.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/overview/kubernetes-api.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/services-networking/service.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/glossary/endpoint.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "E-005",
+              "slice": "E_external_holdout",
+              "subkind": "task",
+              "query": "What kind of resources does DRA often let you request and share among Pods?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/configure-pod-container/assign-resources/set-up-dra-cluster.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/glossary/dra.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/workloads/podgroup-api/_index.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tutorials/cluster-management/install-use-dra.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": [
+                "v1.38:DRAWorkloadResourceClaims",
+                "v1.38:DRAExtendedResourceCapacity",
+                "v1.38:DynamicResourceAllocation"
+              ]
+            }
+          ],
+          "label": "dbsf"
+        },
+        {
+          "fusion": "rrf_k61",
+          "exclude_generated": true,
+          "overall": {
+            "n_scored": 116,
+            "recall_at_5": 0.8089,
+            "recall_at_10": 0.8254,
+            "full_ctx_recall": 0.8276,
+            "mrr": 0.7757,
+            "ndcg_at_10": 0.7847,
+            "version_purity": 0.9793,
+            "ans_false_weak": 0.0,
+            "unans_weak_recall": 1.0,
+            "unans_no_ident_hit": 1.0,
+            "p50_ms": 21.01,
+            "p95_ms": 36.57,
+            "flip_rate_vs_rrf_k61": 0.1714
+          },
+          "per_slice": {
+            "A_single_version": {
+              "latency_ms": 20.6135,
+              "recall_at_5": 0.9688,
+              "recall_at_10": 0.9688,
+              "full_ctx_recall": 0.9688,
+              "mrr": 0.9375,
+              "ndcg_at_10": 0.9457,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 32
+            },
+            "B_cross_version_diff": {
+              "latency_ms": 30.011,
+              "recall_at_5": 0.9097,
+              "recall_at_10": 0.9896,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.9018,
+              "ndcg_at_10": 0.9195,
+              "version_purity": 0.9583,
+              "false_weak": 0.0,
+              "n": 24
+            },
+            "C_exact_cli_api_sc": {
+              "latency_ms": 23.1647,
+              "recall_at_5": 0.6786,
+              "recall_at_10": 0.6786,
+              "full_ctx_recall": 0.6786,
+              "mrr": 0.6548,
+              "ndcg_at_10": 0.6491,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 28
+            },
+            "D_abstention_traps": {
+              "latency_ms": 21.2025,
+              "unans_weak": 1.0,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.8611,
+              "ndcg_at_10": 0.8968,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 24
+            },
+            "E2_cache_traps": {
+              "latency_ms": 23.3887,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 1.0,
+              "ndcg_at_10": 1.0,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 8
+            },
+            "E_external_holdout": {
+              "latency_ms": 19.2497,
+              "recall_at_5": 0.5833,
+              "recall_at_10": 0.5833,
+              "full_ctx_recall": 0.5833,
+              "mrr": 0.5,
+              "ndcg_at_10": 0.5218,
+              "version_purity": 0.9417,
+              "false_weak": 0.0,
+              "n": 24
+            }
+          },
+          "missed_examples": [
+            {
+              "id": "A-032",
+              "slice": "A_single_version",
+              "subkind": "",
+              "query": "In Kubernetes v1.38, what is the documented status of DRAListTypeAttributes?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAListTypeAttributes.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/node/dra-standard-device-attributes.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-observability.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/storage/volume-attributes-classes.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRANodeAllocatableResources.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": [
+                "v1.38:DRAWorkloadResourceClaims"
+              ]
+            },
+            {
+              "id": "B-023",
+              "slice": "B_cross_version_diff",
+              "subkind": "",
+              "query": "Across Kubernetes versions, when did the DRADeviceTaints feature gate change stage or default?",
+              "gold": [
+                [
+                  "v1.35",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ],
+                [
+                  "v1.36",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ],
+                [
+                  "v1.37",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaints.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+                ],
+                [
+                  "v1.37",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+                ],
+                [
+                  "v1.36",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRADeviceTaintRules.md"
+                ],
+                [
+                  "v1.35",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/DRAAdminAccess.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "C-002",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "cli_flag",
+              "query": "In Kubernetes v1.38, what does the --disable-admission-plugins flag do on kube-apiserver?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/kube-apiserver.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/access-authn-authz/admission-controllers.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/access-authn-authz/node.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/access-authn-authz/manifest-admission-control.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/setup/production-environment/tools/kubeadm/control-plane-flags.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/configure-pod-container/migrate-from-psp.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "C-004",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "cli_flag",
+              "query": "In Kubernetes v1.38, what does the --config-dir flag do on kubelet?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/kubelet.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/administer-cluster/kubelet-config-file.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/node/kubelet-config-directory-merging.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/setup/production-environment/tools/kubeadm/kubelet-integration.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/access-authn-authz/kubelet-tls-bootstrapping.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/setup/best-practices/node-conformance.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "C-008",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "cli_flag",
+              "query": "In Kubernetes v1.38, what does the --authorization-webhook-cache-unauthorized-ttl flag do on kube-scheduler?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/kube-scheduler.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/access-authn-authz/authorization.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/instrumentation/zpages.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/access-authn-authz/authentication.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/setup/production-environment/_index.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/security/hardening-guide/scheduler.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": [
+                "v1.38:ComponentFlagz"
+              ]
+            },
+            {
+              "id": "C-009",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "cli_flag",
+              "query": "In Kubernetes v1.38, what does the --show-hidden-metrics-for-version flag do on kube-proxy?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/kube-proxy.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/cluster-administration/system-metrics.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/deprecation-policy.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/ComponentSLIs.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/architecture/mixed-version-proxy.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/instrumentation/metrics.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "C-010",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "cli_flag",
+              "query": "In Kubernetes v1.38, what does the --proxy-mode flag do on kube-proxy?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/kube-proxy.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/networking/virtual-ips.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tutorials/services/source-ip.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/NFTablesProxyMode.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/node/kernel-version-requirements.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/debug/debug-application/debug-service.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "C-011",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "api_ref",
+              "query": "In the Kubernetes v1.38 API reference, describe the LocalObjectReference resource specification.",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/kubernetes-api/definitions/local-object-reference-v1.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/kubernetes-api/core/pod-v1.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/pod-level-resource-managers.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/services-networking/service.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/labels-annotations-taints/_index.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/configuration/manage-resources-containers.md"
+                ]
+              ],
+              "exact_ident_triggered": true,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "C-013",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "api_ref",
+              "query": "In the Kubernetes v1.38 API reference, describe the ResourceClaimTemplate resource specification.",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/kubernetes-api/resource/resource-claim-template-v1.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/glossary/resourceclaimtemplate.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/configure-pod-container/assign-resources/access-dra-device-metadata.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/configure-pod-container/assign-resources/allocate-devices-dra.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/glossary/resourceclaim.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": [
+                "v1.38:DRAWorkloadResourceClaims"
+              ]
+            },
+            {
+              "id": "C-014",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "api_ref",
+              "query": "In the Kubernetes v1.38 API reference, describe the Endpoints resource specification.",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/kubernetes-api/core/endpoints-v1.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/overview/kubernetes-api.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/services-networking/service.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/glossary/endpoint.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/services-networking/endpoint-slices.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/using-api/api-concepts.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "C-015",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "api_ref",
+              "query": "In the Kubernetes v1.38 API reference, describe the ConditionsMap resource specification.",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/kubernetes-api/definitions/conditions-map-v1-authorization.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/access-authn-authz/webhook.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/node/node-status.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/access-authn-authz/authorization.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/workloads/pods/probes.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "E-001",
+              "slice": "E_external_holdout",
+              "subkind": "reference",
+              "query": "What does `kubeadm init phase etcd` generate?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_etcd.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/setup-tools/kubeadm/kubeadm-init-phase.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/setup-tools/kubeadm/implementation-details.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/setup/production-environment/tools/kubeadm/setup-ha-etcd-with-kubeadm.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/setup-tools/kubeadm/kubeadm-init.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/setup-tools/kubeadm/kubeadm-join-phase.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            }
+          ],
+          "label": "rrf_k61_nogen"
+        },
+        {
+          "fusion": "dbsf",
+          "exclude_generated": true,
+          "overall": {
+            "n_scored": 116,
+            "recall_at_5": 0.8319,
+            "recall_at_10": 0.8362,
+            "full_ctx_recall": 0.8362,
+            "mrr": 0.7881,
+            "ndcg_at_10": 0.8006,
+            "version_purity": 0.9793,
+            "ans_false_weak": 0.0,
+            "unans_weak_recall": 1.0,
+            "unans_no_ident_hit": 1.0,
+            "p50_ms": 20.96,
+            "p95_ms": 36.12,
+            "flip_rate_vs_rrf_k61": 0.1643
+          },
+          "per_slice": {
+            "A_single_version": {
+              "latency_ms": 21.4731,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.9479,
+              "ndcg_at_10": 0.9613,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 32
+            },
+            "B_cross_version_diff": {
+              "latency_ms": 29.3728,
+              "recall_at_5": 0.9792,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.941,
+              "ndcg_at_10": 0.965,
+              "version_purity": 0.9583,
+              "false_weak": 0.0,
+              "n": 24
+            },
+            "C_exact_cli_api_sc": {
+              "latency_ms": 21.481,
+              "recall_at_5": 0.6786,
+              "recall_at_10": 0.6786,
+              "full_ctx_recall": 0.6786,
+              "mrr": 0.6429,
+              "ndcg_at_10": 0.645,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 28
+            },
+            "D_abstention_traps": {
+              "latency_ms": 21.0301,
+              "unans_weak": 1.0,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 0.9167,
+              "ndcg_at_10": 0.9385,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 24
+            },
+            "E2_cache_traps": {
+              "latency_ms": 20.0846,
+              "recall_at_5": 1.0,
+              "recall_at_10": 1.0,
+              "full_ctx_recall": 1.0,
+              "mrr": 1.0,
+              "ndcg_at_10": 1.0,
+              "version_purity": 1.0,
+              "false_weak": 0.0,
+              "n": 8
+            },
+            "E_external_holdout": {
+              "latency_ms": 19.8445,
+              "recall_at_5": 0.5833,
+              "recall_at_10": 0.5833,
+              "full_ctx_recall": 0.5833,
+              "mrr": 0.5208,
+              "ndcg_at_10": 0.5372,
+              "version_purity": 0.9417,
+              "false_weak": 0.0,
+              "n": 24
+            }
+          },
+          "missed_examples": [
+            {
+              "id": "C-002",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "cli_flag",
+              "query": "In Kubernetes v1.38, what does the --disable-admission-plugins flag do on kube-apiserver?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/kube-apiserver.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/access-authn-authz/admission-controllers.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/access-authn-authz/node.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/access-authn-authz/manifest-admission-control.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/administer-cluster/compress-data.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "C-004",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "cli_flag",
+              "query": "In Kubernetes v1.38, what does the --config-dir flag do on kubelet?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/kubelet.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/administer-cluster/kubelet-config-file.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/node/kubelet-config-directory-merging.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/setup/production-environment/tools/kubeadm/kubelet-integration.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/administer-cluster/kubelet-credential-provider.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/access-authn-authz/kubelet-tls-bootstrapping.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "C-008",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "cli_flag",
+              "query": "In Kubernetes v1.38, what does the --authorization-webhook-cache-unauthorized-ttl flag do on kube-scheduler?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/kube-scheduler.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/access-authn-authz/authorization.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/instrumentation/zpages.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/security/hardening-guide/scheduler.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/access-authn-authz/authentication.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/setup/production-environment/_index.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": [
+                "v1.38:ComponentFlagz"
+              ]
+            },
+            {
+              "id": "C-009",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "cli_flag",
+              "query": "In Kubernetes v1.38, what does the --show-hidden-metrics-for-version flag do on kube-proxy?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/kube-proxy.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/cluster-administration/system-metrics.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/deprecation-policy.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/ComponentSLIs.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/architecture/mixed-version-proxy.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/instrumentation/metrics.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "C-010",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "cli_flag",
+              "query": "In Kubernetes v1.38, what does the --proxy-mode flag do on kube-proxy?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/kube-proxy.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/networking/virtual-ips.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tutorials/services/source-ip.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/command-line-tools-reference/feature-gates/NFTablesProxyMode.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/debug/debug-application/debug-service.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/node/kernel-version-requirements.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "C-011",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "api_ref",
+              "query": "In the Kubernetes v1.38 API reference, describe the LocalObjectReference resource specification.",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/kubernetes-api/definitions/local-object-reference-v1.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/kubernetes-api/core/pod-v1.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/labels-annotations-taints/_index.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/services-networking/service.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/pod-level-resource-managers.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/external-api/metrics.v1beta1.md"
+                ]
+              ],
+              "exact_ident_triggered": true,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "C-013",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "api_ref",
+              "query": "In the Kubernetes v1.38 API reference, describe the ResourceClaimTemplate resource specification.",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/kubernetes-api/resource/resource-claim-template-v1.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/glossary/resourceclaimtemplate.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/resource-management/dynamic-resource-allocation/dra-api.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/configure-pod-container/assign-resources/access-dra-device-metadata.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/configure-pod-container/assign-resources/allocate-devices-dra.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/glossary/resourceclaim.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": [
+                "v1.38:DRAWorkloadResourceClaims"
+              ]
+            },
+            {
+              "id": "C-014",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "api_ref",
+              "query": "In the Kubernetes v1.38 API reference, describe the Endpoints resource specification.",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/kubernetes-api/core/endpoints-v1.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/overview/kubernetes-api.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/services-networking/service.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/glossary/endpoint.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/services-networking/endpoint-slices.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/glossary/api-resource.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "C-015",
+              "slice": "C_exact_cli_api_sc",
+              "subkind": "api_ref",
+              "query": "In the Kubernetes v1.38 API reference, describe the ConditionsMap resource specification.",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/kubernetes-api/definitions/conditions-map-v1-authorization.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/access-authn-authz/webhook.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/glossary/condition.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/access-authn-authz/authorization.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/node/node-status.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "E-001",
+              "slice": "E_external_holdout",
+              "subkind": "reference",
+              "query": "What does `kubeadm init phase etcd` generate?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_etcd.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/setup-tools/kubeadm/kubeadm-init-phase.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/setup-tools/kubeadm/implementation-details.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/setup/production-environment/tools/kubeadm/setup-ha-etcd-with-kubeadm.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/setup-tools/kubeadm/kubeadm-init.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/setup-tools/kubeadm/kubeadm-join-phase.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "E-002",
+              "slice": "E_external_holdout",
+              "subkind": "reference",
+              "query": "What does `kubeadm join phase control-plane-join all` do?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/setup-tools/kubeadm/generated/kubeadm_join/kubeadm_join_phase_control-plane-join_all.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/setup-tools/kubeadm/kubeadm-join-phase.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/setup/production-environment/tools/kubeadm/high-availability.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/setup-tools/kubeadm/kubeadm-init.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/reference/setup-tools/kubeadm/kubeadm-join.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            },
+            {
+              "id": "E-003",
+              "slice": "E_external_holdout",
+              "subkind": "reference",
+              "query": "What does kubectl rollout pause do to the provided resource?",
+              "gold": [
+                [
+                  "v1.38",
+                  "content/en/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_pause.md"
+                ]
+              ],
+              "top5": [
+                [
+                  "v1.38",
+                  "content/en/docs/tasks/run-application/update-deployment-rolling.md"
+                ],
+                [
+                  "v1.38",
+                  "content/en/docs/concepts/workloads/controllers/deployment.md"
+                ]
+              ],
+              "exact_ident_triggered": false,
+              "linked_gates_fetched": []
+            }
+          ],
+          "label": "dbsf_nogen"
+        }
+      ]
+    }
+  }
+]

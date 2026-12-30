@@ -37,6 +37,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.retriever import K8sRetriever
+from src.run_logger import record_run
 
 DATASET_PATH = ROOT / "eval" / "eval_dataset.jsonl"
 EVAL_MANIFEST_PATH = ROOT / "eval" / "eval_manifest.json"
@@ -268,11 +269,6 @@ def main() -> None:
     eval_sha = eval_manifest["sha256"]
     rows = [json.loads(line) for line in DATASET_PATH.read_text(encoding="utf-8").splitlines() if line.strip()]
 
-    print(f"Loaded {len(rows)} queries (SHA-256: {eval_sha[:12]}...)")
-    print(f"Initializing K8sRetriever (EMBED_DEVICE={embed_device})...")
-    retriever = K8sRetriever(embed_device=embed_device)
-    print(f"Providers: {retriever.embed_providers}\n")
-
     configs = [
         ("dense_only", False),
         ("bm25_only", False),
@@ -284,84 +280,108 @@ def main() -> None:
         ("dbsf", True),
     ]
 
-    results: list[dict[str, Any]] = []
-    for fusion, excl_gen in configs:
-        label = f"{fusion}{'_nogen' if excl_gen else ''}"
-        print(f"Running {label}...")
-        res = evaluate_config(retriever, rows, fusion=fusion, exclude_generated=excl_gen)
-        res["label"] = label
-        results.append(res)
-        ov = res["overall"]
-        print(
-            f"  R@5={ov['recall_at_5']:.3f}  R@10={ov['recall_at_10']:.3f}  Full={ov['full_ctx_recall']:.3f}  "
-            f"MRR={ov['mrr']:.3f}  nDCG@10={ov['ndcg_at_10']:.3f}  Purity={ov['version_purity']:.3f}  "
-            f"UnansWeak={ov['unans_weak_recall']:.3f}  FalseWeak={ov['ans_false_weak']:.3f}  "
-            f"p50={ov['p50_ms']}ms  p95={ov['p95_ms']}ms"
+    with record_run(
+        script="eval/sweep_retrieval.py",
+        config={
+            "eval_sha256": eval_sha,
+            "n_queries": len(rows),
+            "embed_device": embed_device,
+            "configs": [{"fusion": f, "exclude_generated": eg} for f, eg in configs],
+        },
+        summary="Retrieval fusion sweep",
+    ) as run:
+        print(f"Loaded {len(rows)} queries (SHA-256: {eval_sha[:12]}...)")
+        print(f"Initializing K8sRetriever (EMBED_DEVICE={embed_device})...")
+        retriever = K8sRetriever(embed_device=embed_device)
+        print(f"Providers: {retriever.embed_providers}\n")
+
+        results: list[dict[str, Any]] = []
+        for fusion, excl_gen in configs:
+            label = f"{fusion}{'_nogen' if excl_gen else ''}"
+            print(f"Running {label}...")
+            res = evaluate_config(retriever, rows, fusion=fusion, exclude_generated=excl_gen)
+            res["label"] = label
+            results.append(res)
+            ov = res["overall"]
+            print(
+                f"  R@5={ov['recall_at_5']:.3f}  R@10={ov['recall_at_10']:.3f}  Full={ov['full_ctx_recall']:.3f}  "
+                f"MRR={ov['mrr']:.3f}  nDCG@10={ov['ndcg_at_10']:.3f}  Purity={ov['version_purity']:.3f}  "
+                f"UnansWeak={ov['unans_weak_recall']:.3f}  FalseWeak={ov['ans_false_weak']:.3f}  "
+                f"p50={ov['p50_ms']}ms  p95={ov['p95_ms']}ms"
+            )
+
+        # Compute #1 rank flip rate vs rrf_k61 (exclude_generated=False)
+        ref = next(r for r in results if r["label"] == "rrf_k61")["top1_by_id"]
+        now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        run_stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+
+        for r in results:
+            t1 = r.pop("top1_by_id")
+            flips = sum(1 for qid, doc in ref.items() if t1.get(qid) != doc)
+            flip_rate = round(flips / max(1, len(ref)), 4)
+            r["overall"]["flip_rate_vs_rrf_k61"] = flip_rate
+
+            ov = r["overall"]
+            append_csv(
+                {
+                    "timestamp_utc": now_iso,
+                    "run_id": f"ret_{run_stamp}_{r['label']}",
+                    "stage": "retrieval_sweep",
+                    "eval_sha256": eval_sha,
+                    "fusion": r["fusion"],
+                    "exclude_generated": r["exclude_generated"],
+                    "embed_device": embed_device,
+                    "model": "",
+                    "cache_mode": "cold_nocache",
+                    "n_queries": len(rows),
+                    "recall_at_5": ov["recall_at_5"],
+                    "recall_at_10": ov["recall_at_10"],
+                    "full_ctx_recall": ov["full_ctx_recall"],
+                    "mrr": ov["mrr"],
+                    "ndcg_at_10": ov["ndcg_at_10"],
+                    "version_purity": ov["version_purity"],
+                    "unans_weak_recall": ov["unans_weak_recall"],
+                    "ans_false_weak": ov["ans_false_weak"],
+                    "flip_rate_vs_rrf_k61": flip_rate,
+                    "p50_ms": ov["p50_ms"],
+                    "p95_ms": ov["p95_ms"],
+                    "strict_faith_ans": "",
+                    "quote_exact_raw": "",
+                    "slot_em": "",
+                    "cost_usd": 0.0,
+                    "notes": f"v4_cli_exact_flag_guard; bm25=body_only; linked_gates=True; fallback=False; label={r['label']}",
+                }
+            )
+
+        out_payload = {
+            "timestamp_utc": now_iso,
+            "eval_sha256": eval_sha,
+            "n_queries": len(rows),
+            "embed_device": embed_device,
+            "results": results,
+        }
+        SWEEP_OUT_PATH.write_text(json.dumps(out_payload, indent=2) + "\n", encoding="utf-8")
+
+        dbsf_ov = next(r["overall"] for r in results if r["label"] == "dbsf")
+        rrf10_ov = next(r["overall"] for r in results if r["label"] == "rrf_k10")
+        run.summary = (
+            f"dbsf R@10={dbsf_ov['recall_at_10']:.3f} Full={dbsf_ov['full_ctx_recall']:.3f} "
+            f"MRR={dbsf_ov['mrr']:.3f} UWeak={dbsf_ov['unans_weak_recall']:.3f} FWeak={dbsf_ov['ans_false_weak']:.3f}; "
+            f"rrf_k10 Full={rrf10_ov['full_ctx_recall']:.3f}"
         )
+        run.raw_data = out_payload
 
-    # Compute #1 rank flip rate vs rrf_k61 (exclude_generated=False)
-    ref = next(r for r in results if r["label"] == "rrf_k61")["top1_by_id"]
-    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    run_stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-
-    for r in results:
-        t1 = r.pop("top1_by_id")
-        flips = sum(1 for qid, doc in ref.items() if t1.get(qid) != doc)
-        flip_rate = round(flips / max(1, len(ref)), 4)
-        r["overall"]["flip_rate_vs_rrf_k61"] = flip_rate
-
-        ov = r["overall"]
-        append_csv(
-            {
-                "timestamp_utc": now_iso,
-                "run_id": f"ret_{run_stamp}_{r['label']}",
-                "stage": "retrieval_sweep",
-                "eval_sha256": eval_sha,
-                "fusion": r["fusion"],
-                "exclude_generated": r["exclude_generated"],
-                "embed_device": embed_device,
-                "model": "",
-                "cache_mode": "cold_nocache",
-                "n_queries": len(rows),
-                "recall_at_5": ov["recall_at_5"],
-                "recall_at_10": ov["recall_at_10"],
-                "full_ctx_recall": ov["full_ctx_recall"],
-                "mrr": ov["mrr"],
-                "ndcg_at_10": ov["ndcg_at_10"],
-                "version_purity": ov["version_purity"],
-                "unans_weak_recall": ov["unans_weak_recall"],
-                "ans_false_weak": ov["ans_false_weak"],
-                "flip_rate_vs_rrf_k61": flip_rate,
-                "p50_ms": ov["p50_ms"],
-                "p95_ms": ov["p95_ms"],
-                "strict_faith_ans": "",
-                "quote_exact_raw": "",
-                "slot_em": "",
-                "cost_usd": 0.0,
-                "notes": f"v4_cli_exact_flag_guard; bm25=body_only; linked_gates=True; fallback=False; label={r['label']}",
-            }
-        )
-
-    out_payload = {
-        "timestamp_utc": now_iso,
-        "eval_sha256": eval_sha,
-        "n_queries": len(rows),
-        "embed_device": embed_device,
-        "results": results,
-    }
-    SWEEP_OUT_PATH.write_text(json.dumps(out_payload, indent=2) + "\n", encoding="utf-8")
-
-    print("\n=== SUMMARY TABLE ===")
-    print(f"{'config':<16} {'R@5':>6} {'R@10':>6} {'Full':>6} {'MRR':>6} {'nDCG':>6} {'Purity':>6} {'Flip':>6} {'UWeak':>6} {'FWeak':>6} {'p50':>7} {'p95':>7}")
-    for r in results:
-        o = r["overall"]
-        print(
-            f"{r['label']:<16} {o['recall_at_5']:>6.3f} {o['recall_at_10']:>6.3f} {o['full_ctx_recall']:>6.3f} "
-            f"{o['mrr']:>6.3f} {o['ndcg_at_10']:>6.3f} {o['version_purity']:>6.3f} {o['flip_rate_vs_rrf_k61']:>6.3f} "
-            f"{o['unans_weak_recall']:>6.3f} {o['ans_false_weak']:>6.3f} {o['p50_ms']:>6.1f}ms {o['p95_ms']:>6.1f}ms"
-        )
-    print(f"\nSaved -> {SWEEP_OUT_PATH}")
-    print(f"Appended {len(results)} rows -> {EXP_CSV_PATH}")
+        print("\n=== SUMMARY TABLE ===")
+        print(f"{'config':<16} {'R@5':>6} {'R@10':>6} {'Full':>6} {'MRR':>6} {'nDCG':>6} {'Purity':>6} {'Flip':>6} {'UWeak':>6} {'FWeak':>6} {'p50':>7} {'p95':>7}")
+        for r in results:
+            o = r["overall"]
+            print(
+                f"{r['label']:<16} {o['recall_at_5']:>6.3f} {o['recall_at_10']:>6.3f} {o['full_ctx_recall']:>6.3f} "
+                f"{o['mrr']:>6.3f} {o['ndcg_at_10']:>6.3f} {o['version_purity']:>6.3f} {o['flip_rate_vs_rrf_k61']:>6.3f} "
+                f"{o['unans_weak_recall']:>6.3f} {o['ans_false_weak']:>6.3f} {o['p50_ms']:>6.1f}ms {o['p95_ms']:>6.1f}ms"
+            )
+        print(f"\nSaved -> {SWEEP_OUT_PATH}")
+        print(f"Appended {len(results)} rows -> {EXP_CSV_PATH}")
 
 
 if __name__ == "__main__":
