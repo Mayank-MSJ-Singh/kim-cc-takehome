@@ -1,0 +1,176 @@
+# LOG
+
+## Run 1
+**Summary:** Initial retrieval fusion sweep (8 configs, 140 queries, `dbsf` `R@10=0.887`, `Full=0.905`, `UnansWeak=0.083`).
+
+```text
+Loaded 140 queries (SHA-256: 27a2ecd277b2...)
+Initializing K8sRetriever (EMBED_DEVICE=cpu)...
+Providers: ['CPUExecutionProvider']
+
+Running dense_only...
+  R@5=0.787  R@10=0.840  Full=0.860  MRR=0.611  nDCG@10=0.640  Purity=0.981  UnansWeak=0.000  FalseWeak=0.000  p50=18.19ms  p95=26.71ms
+Running bm25_only...
+  R@5=0.837  R@10=0.884  Full=0.897  MRR=0.754  nDCG@10=0.749  Purity=0.981  UnansWeak=0.000  FalseWeak=0.000  p50=16.59ms  p95=21.65ms
+Running rrf_k2...
+  R@5=0.841  R@10=0.885  Full=0.905  MRR=0.811  nDCG@10=0.779  Purity=0.981  UnansWeak=0.083  FalseWeak=0.000  p50=21.74ms  p95=38.6ms
+Running rrf_k10...
+  R@5=0.850  R@10=0.887  Full=0.905  MRR=0.826  nDCG@10=0.796  Purity=0.981  UnansWeak=0.083  FalseWeak=0.000  p50=21.86ms  p95=41.51ms
+Running rrf_k61...
+  R@5=0.833  R@10=0.879  Full=0.897  MRR=0.834  nDCG@10=0.798  Purity=0.981  UnansWeak=0.083  FalseWeak=0.000  p50=21.04ms  p95=37.68ms
+Running dbsf...
+  R@5=0.848  R@10=0.887  Full=0.905  MRR=0.851  nDCG@10=0.810  Purity=0.981  UnansWeak=0.083  FalseWeak=0.000  p50=22.23ms  p95=39.67ms
+Running rrf_k61_nogen...
+  R@5=0.729  R@10=0.749  Full=0.767  MRR=0.773  nDCG@10=0.719  Purity=0.981  UnansWeak=0.083  FalseWeak=0.000  p50=23.06ms  p95=36.75ms
+Running dbsf_nogen...
+  R@5=0.736  R@10=0.758  Full=0.776  MRR=0.792  nDCG@10=0.731  Purity=0.981  UnansWeak=0.083  FalseWeak=0.000  p50=21.03ms  p95=36.46ms
+
+=== SUMMARY TABLE ===
+config              R@5   R@10   Full    MRR   nDCG Purity   Flip  UWeak  FWeak     p50     p95
+dense_only        0.787  0.840  0.860  0.611  0.640  0.981  0.550  0.000  0.000   18.2ms   26.7ms
+bm25_only         0.837  0.884  0.897  0.754  0.749  0.981  0.293  0.000  0.000   16.6ms   21.6ms
+rrf_k2            0.841  0.885  0.905  0.811  0.779  0.981  0.150  0.083  0.000   21.7ms   38.6ms
+rrf_k10           0.850  0.887  0.905  0.826  0.796  0.981  0.064  0.083  0.000   21.9ms   41.5ms
+rrf_k61           0.833  0.879  0.897  0.834  0.798  0.981  0.000  0.083  0.000   21.0ms   37.7ms
+dbsf              0.848  0.887  0.905  0.851  0.810  0.981  0.071  0.083  0.000   22.2ms   39.7ms
+rrf_k61_nogen     0.729  0.749  0.767  0.773  0.719  0.981  0.143  0.083  0.000   23.1ms   36.8ms
+dbsf_nogen        0.736  0.758  0.776  0.792  0.731  0.981  0.157  0.083  0.000   21.0ms   36.5ms
+
+Saved -> /media/nikki/Data/Projects/kim-cc-takehome/eval/retrieval_sweep.json
+Appended 8 rows -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv
+```
+
+## Run 2
+**Summary:** Fixed version trailing-period regex, acronym identifier regex, and `explicit_single` weak-match check (`dbsf` `R@10=0.948`, `Full=0.966`, `UnansWeak=0.917`, `FalseWeak=0.164`).
+
+```text
+[PASS] router: 7 route modes + identifier extraction (incl. trailing punct & acronym CamelCase)
+[PASS] verifier: 10 raw_git_blob cases (exact, norm, cross-branch, flips, splice, missing, short, fabricated)
+[PASS] retriever: v1.36=36.1ms, diff=32.4ms, weak_match=True on FakeNonExistentGate999, linked_gates_fetched(CLE)=[], linked_gates_fetched(Swap)=[]
+
+ALL SMOKE TESTS PASSED
+Loaded 140 queries (SHA-256: 27a2ecd277b2...)
+Initializing K8sRetriever (EMBED_DEVICE=cpu)...
+Providers: ['CPUExecutionProvider']
+
+Running dense_only...
+  R@5=0.805  R@10=0.900  Full=0.920  MRR=0.613  nDCG@10=0.667  Purity=0.986  UnansWeak=0.000  FalseWeak=0.000  p50=18.34ms  p95=27.37ms
+Running bm25_only...
+  R@5=0.871  R@10=0.944  Full=0.957  MRR=0.756  nDCG@10=0.777  Purity=0.986  UnansWeak=0.000  FalseWeak=0.000  p50=16.37ms  p95=21.58ms
+Running rrf_k2...
+  R@5=0.902  R@10=0.943  Full=0.966  MRR=0.803  nDCG@10=0.804  Purity=0.986  UnansWeak=0.917  FalseWeak=0.172  p50=21.42ms  p95=38.43ms
+Running rrf_k10...
+  R@5=0.902  R@10=0.948  Full=0.966  MRR=0.832  nDCG@10=0.828  Purity=0.986  UnansWeak=0.917  FalseWeak=0.155  p50=21.37ms  p95=37.59ms
+Running rrf_k61...
+  R@5=0.884  R@10=0.939  Full=0.957  MRR=0.827  nDCG@10=0.823  Purity=0.986  UnansWeak=0.917  FalseWeak=0.155  p50=21.19ms  p95=37.44ms
+Running dbsf...
+  R@5=0.904  R@10=0.948  Full=0.966  MRR=0.851  nDCG@10=0.839  Purity=0.986  UnansWeak=0.917  FalseWeak=0.164  p50=21.07ms  p95=39.24ms
+Running rrf_k61_nogen...
+  R@5=0.785  R@10=0.810  Full=0.828  MRR=0.769  nDCG@10=0.745  Purity=0.986  UnansWeak=0.917  FalseWeak=0.181  p50=21.27ms  p95=38.29ms
+Running dbsf_nogen...
+  R@5=0.792  R@10=0.818  Full=0.836  MRR=0.792  nDCG@10=0.760  Purity=0.986  UnansWeak=0.917  FalseWeak=0.181  p50=20.96ms  p95=37.7ms
+
+=== SUMMARY TABLE ===
+config              R@5   R@10   Full    MRR   nDCG Purity   Flip  UWeak  FWeak     p50     p95
+dense_only        0.805  0.900  0.920  0.613  0.667  0.986  0.564  0.000  0.000   18.3ms   27.4ms
+bm25_only         0.871  0.944  0.957  0.756  0.777  0.986  0.264  0.000  0.000   16.4ms   21.6ms
+rrf_k2            0.902  0.943  0.966  0.803  0.804  0.986  0.136  0.917  0.172   21.4ms   38.4ms
+rrf_k10           0.902  0.948  0.966  0.832  0.828  0.986  0.057  0.917  0.155   21.4ms   37.6ms
+rrf_k61           0.884  0.939  0.957  0.827  0.823  0.986  0.000  0.917  0.155   21.2ms   37.4ms
+dbsf              0.904  0.948  0.966  0.851  0.839  0.986  0.086  0.917  0.164   21.1ms   39.2ms
+rrf_k61_nogen     0.785  0.810  0.828  0.769  0.745  0.986  0.150  0.917  0.181   21.3ms   38.3ms
+dbsf_nogen        0.792  0.818  0.836  0.792  0.760  0.986  0.171  0.917  0.181   21.0ms   37.7ms
+
+Saved -> /media/nikki/Data/Projects/kim-cc-takehome/eval/retrieval_sweep.json
+Appended 8 rows -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv
+```
+
+## Run 3
+**Summary:** Added CLI binary+flag lookup, `api_ref` boost, round-robin interleaving, and `exact_ident` weak-match fix (`dbsf` `R@5=0.978`, `MRR=0.916`, `FalseWeak=0.000`, `UnansWeak=0.833`).
+
+```text
+[PASS] router: 7 route modes + identifier extraction (incl. trailing punct & acronym CamelCase)
+[PASS] verifier: 10 raw_git_blob cases (exact, norm, cross-branch, flips, splice, missing, short, fabricated)
+[PASS] retriever: v1.36=31.9ms, diff=24.9ms, weak_match=True on FakeNonExistentGate999, linked_gates_fetched(CLE)=[], linked_gates_fetched(Swap)=[]
+
+ALL SMOKE TESTS PASSED
+Loaded 140 queries (SHA-256: 27a2ecd277b2...)
+Initializing K8sRetriever (EMBED_DEVICE=cpu)...
+Providers: ['CPUExecutionProvider']
+
+Running dense_only...
+  R@5=0.909  R@10=0.946  Full=0.955  MRR=0.798  nDCG@10=0.831  Purity=0.979  UnansWeak=0.000  FalseWeak=0.000  p50=23.53ms  p95=28.68ms
+Running bm25_only...
+  R@5=0.938  R@10=0.978  Full=0.983  MRR=0.816  nDCG@10=0.856  Purity=0.979  UnansWeak=0.000  FalseWeak=0.000  p50=17.71ms  p95=25.75ms
+Running rrf_k2...
+  R@5=0.958  R@10=0.978  Full=0.983  MRR=0.889  nDCG@10=0.908  Purity=0.979  UnansWeak=0.833  FalseWeak=0.000  p50=22.25ms  p95=37.95ms
+Running rrf_k10...
+  R@5=0.970  R@10=0.981  Full=0.983  MRR=0.910  nDCG@10=0.927  Purity=0.979  UnansWeak=0.833  FalseWeak=0.000  p50=22.7ms  p95=38.3ms
+Running rrf_k61...
+  R@5=0.958  R@10=0.972  Full=0.974  MRR=0.903  nDCG@10=0.919  Purity=0.979  UnansWeak=0.833  FalseWeak=0.000  p50=22.85ms  p95=40.1ms
+Running dbsf...
+  R@5=0.978  R@10=0.983  Full=0.983  MRR=0.916  nDCG@10=0.934  Purity=0.979  UnansWeak=0.833  FalseWeak=0.000  p50=21.74ms  p95=38.55ms
+Running rrf_k61_nogen...
+  R@5=0.815  R@10=0.825  Full=0.828  MRR=0.770  nDCG@10=0.783  Purity=0.979  UnansWeak=1.000  FalseWeak=0.000  p50=21.59ms  p95=37.32ms
+Running dbsf_nogen...
+  R@5=0.832  R@10=0.836  Full=0.836  MRR=0.788  nDCG@10=0.801  Purity=0.979  UnansWeak=1.000  FalseWeak=0.000  p50=21.56ms  p95=36.78ms
+
+=== SUMMARY TABLE ===
+config              R@5   R@10   Full    MRR   nDCG Purity   Flip  UWeak  FWeak     p50     p95
+dense_only        0.909  0.946  0.955  0.798  0.831  0.979  0.293  0.000  0.000   23.5ms   28.7ms
+bm25_only         0.938  0.978  0.983  0.816  0.856  0.979  0.236  0.000  0.000   17.7ms   25.8ms
+rrf_k2            0.958  0.978  0.983  0.889  0.908  0.979  0.100  0.833  0.000   22.2ms   38.0ms
+rrf_k10           0.970  0.981  0.983  0.910  0.927  0.979  0.043  0.833  0.000   22.7ms   38.3ms
+rrf_k61           0.958  0.972  0.974  0.903  0.919  0.979  0.000  0.833  0.000   22.9ms   40.1ms
+dbsf              0.978  0.983  0.983  0.916  0.934  0.979  0.057  0.833  0.000   21.7ms   38.5ms
+rrf_k61_nogen     0.815  0.825  0.828  0.770  0.783  0.979  0.171  1.000  0.000   21.6ms   37.3ms
+dbsf_nogen        0.832  0.836  0.836  0.788  0.801  0.979  0.186  1.000  0.000   21.6ms   36.8ms
+
+Saved -> /media/nikki/Data/Projects/kim-cc-takehome/eval/retrieval_sweep.json
+Appended 8 rows -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv
+```
+
+## Run 4
+**Summary:** Added exact-flag guard to CLI lookup (`dbsf` `MRR=0.908`, `nDCG=0.928`, `rrf_k10` `Full=0.991`, all hybrid `UnansWeak=1.000`, `FalseWeak=0.000`).
+
+```text
+[PASS] router: 7 route modes + identifier extraction (incl. trailing punct & acronym CamelCase)
+[PASS] verifier: 10 raw_git_blob cases (exact, norm, cross-branch, flips, splice, missing, short, fabricated)
+[PASS] retriever: v1.36=29.6ms, diff=30.2ms, weak_match=True on FakeNonExistentGate999, linked_gates_fetched(CLE)=[], linked_gates_fetched(Swap)=[]
+
+ALL SMOKE TESTS PASSED
+Loaded 140 queries (SHA-256: 27a2ecd277b2...)
+Initializing K8sRetriever (EMBED_DEVICE=cpu)...
+Providers: ['CPUExecutionProvider']
+
+Running dense_only...
+  R@5=0.901  R@10=0.938  Full=0.946  MRR=0.790  nDCG@10=0.823  Purity=0.979  UnansWeak=0.000  FalseWeak=0.000  p50=17.47ms  p95=25.29ms
+Running bm25_only...
+  R@5=0.938  R@10=0.978  Full=0.983  MRR=0.812  nDCG@10=0.853  Purity=0.979  UnansWeak=0.000  FalseWeak=0.000  p50=16.96ms  p95=24.67ms
+Running rrf_k2...
+  R@5=0.961  R@10=0.976  Full=0.983  MRR=0.870  nDCG@10=0.896  Purity=0.979  UnansWeak=1.000  FalseWeak=0.000  p50=21.93ms  p95=37.94ms
+Running rrf_k10...
+  R@5=0.974  R@10=0.989  Full=0.991  MRR=0.887  nDCG@10=0.914  Purity=0.979  UnansWeak=1.000  FalseWeak=0.000  p50=20.9ms  p95=37.74ms
+Running rrf_k61...
+  R@5=0.963  R@10=0.981  Full=0.983  MRR=0.891  nDCG@10=0.914  Purity=0.979  UnansWeak=1.000  FalseWeak=0.000  p50=21.06ms  p95=37.55ms
+Running dbsf...
+  R@5=0.970  R@10=0.983  Full=0.983  MRR=0.908  nDCG@10=0.928  Purity=0.979  UnansWeak=1.000  FalseWeak=0.000  p50=21.81ms  p95=37.56ms
+Running rrf_k61_nogen...
+  R@5=0.809  R@10=0.825  Full=0.828  MRR=0.776  nDCG@10=0.785  Purity=0.979  UnansWeak=1.000  FalseWeak=0.000  p50=21.01ms  p95=36.57ms
+Running dbsf_nogen...
+  R@5=0.832  R@10=0.836  Full=0.836  MRR=0.788  nDCG@10=0.801  Purity=0.979  UnansWeak=1.000  FalseWeak=0.000  p50=20.96ms  p95=36.12ms
+
+=== SUMMARY TABLE ===
+config              R@5   R@10   Full    MRR   nDCG Purity   Flip  UWeak  FWeak     p50     p95
+dense_only        0.901  0.938  0.946  0.790  0.823  0.979  0.329  0.000  0.000   17.5ms   25.3ms
+bm25_only         0.938  0.978  0.983  0.812  0.853  0.979  0.236  0.000  0.000   17.0ms   24.7ms
+rrf_k2            0.961  0.976  0.983  0.870  0.896  0.979  0.114  1.000  0.000   21.9ms   37.9ms
+rrf_k10           0.974  0.989  0.991  0.887  0.914  0.979  0.057  1.000  0.000   20.9ms   37.7ms
+rrf_k61           0.963  0.981  0.983  0.891  0.914  0.979  0.000  1.000  0.000   21.1ms   37.5ms
+dbsf              0.970  0.983  0.983  0.908  0.928  0.979  0.057  1.000  0.000   21.8ms   37.6ms
+rrf_k61_nogen     0.809  0.825  0.828  0.776  0.785  0.979  0.171  1.000  0.000   21.0ms   36.6ms
+dbsf_nogen        0.832  0.836  0.836  0.788  0.801  0.979  0.164  1.000  0.000   21.0ms   36.1ms
+
+Saved -> /media/nikki/Data/Projects/kim-cc-takehome/eval/retrieval_sweep.json
+Appended 8 rows -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv
+```
