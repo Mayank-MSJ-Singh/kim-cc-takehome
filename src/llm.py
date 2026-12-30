@@ -22,6 +22,7 @@ from typing import Any
 DEFAULT_BASE_URL = os.environ.get("LLM_BASE_URL", "http://localhost:11434/v1")
 DEFAULT_MODEL = os.environ.get("LLM_MODEL", "gemma3:1b")
 DEFAULT_API_KEY = os.environ.get("LLM_API_KEY", "")
+DEFAULT_REASONING_EFFORT = os.environ.get("LLM_REASONING_EFFORT", "")
 
 
 @dataclass
@@ -45,11 +46,13 @@ class OpenAICompatClient:
         timeout: int = 120,
         input_cost_per_m: float | None = None,
         output_cost_per_m: float | None = None,
+        reasoning_effort: str = DEFAULT_REASONING_EFFORT,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.model = model
         self.api_key = api_key
         self.timeout = timeout
+        self.reasoning_effort = reasoning_effort.strip()
         self.input_cost_per_m = (
             float(os.environ.get("LLM_INPUT_COST_PER_M", "0"))
             if input_cost_per_m is None
@@ -77,6 +80,8 @@ class OpenAICompatClient:
         }
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
+        if self.reasoning_effort:
+            payload["reasoning_effort"] = self.reasoning_effort
 
         headers = {"Content-Type": "application/json"}
         if self.api_key:

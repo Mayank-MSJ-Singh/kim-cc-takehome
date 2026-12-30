@@ -20,6 +20,7 @@ from src.verifier import QuoteVerification, QuoteVerifier
 
 DEFAULT_FUSION = os.environ.get("FUSION_MODE", "dbsf")
 DEFAULT_MODE = os.environ.get("ASSISTANT_MODE", "auto_json")  # auto_json | llm_json
+DEFAULT_MAX_TOKENS = int(os.environ.get("LLM_MAX_TOKENS", "1024"))
 ABSTAIN_MSG = (
     "I cannot answer this from the indexed Kubernetes documentation for the requested version(s)."
 )
@@ -312,6 +313,7 @@ class K8sAssistant:
         top_k: int = 6,
         per_branch_k: int = 2,
         max_ctx_chunks: int = 8,
+        max_tokens: int = DEFAULT_MAX_TOKENS,
         abstain_on_weak: bool = True,
         enable_retry: bool = True,
         embed_device: str | None = None,
@@ -324,6 +326,7 @@ class K8sAssistant:
         self.top_k = top_k
         self.per_branch_k = per_branch_k
         self.max_ctx_chunks = max_ctx_chunks
+        self.max_tokens = max_tokens
         self.abstain_on_weak = abstain_on_weak
         self.enable_retry = enable_retry
 
@@ -387,7 +390,7 @@ class K8sAssistant:
                 {"role": "system", "content": PLAIN_SYSTEM_PROMPT},
                 {"role": "user", "content": user_msg},
             ]
-            llm_resp = self.llm.chat(messages, temperature=0.0, max_tokens=256, json_mode=False)
+            llm_resp = self.llm.chat(messages, temperature=0.0, max_tokens=self.max_tokens, json_mode=False)
             answer = llm_resp.text.strip() or ABSTAIN_MSG
             is_abst = _is_abstention_text(answer)
             raw_quotes = (
@@ -440,7 +443,7 @@ class K8sAssistant:
         ]
 
         # 3) First LLM call
-        llm_resp = self.llm.chat(messages, temperature=0.0, max_tokens=512, json_mode=True)
+        llm_resp = self.llm.chat(messages, temperature=0.0, max_tokens=self.max_tokens, json_mode=True)
         total_llm_ms = llm_resp.latency_ms
         in_tok = llm_resp.input_tokens
         out_tok = llm_resp.output_tokens
@@ -490,7 +493,7 @@ class K8sAssistant:
                 {"role": "assistant", "content": raw_text},
                 {"role": "user", "content": feedback},
             ]
-            r2 = self.llm.chat(retry_msgs, temperature=0.0, max_tokens=512, json_mode=True)
+            r2 = self.llm.chat(retry_msgs, temperature=0.0, max_tokens=self.max_tokens, json_mode=True)
             total_llm_ms += r2.latency_ms
             in_tok += r2.input_tokens
             out_tok += r2.output_tokens

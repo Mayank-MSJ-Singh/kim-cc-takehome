@@ -162,6 +162,7 @@ def main() -> None:
     parser.add_argument("--smoke", action="store_true", help="Run stratified 20-query smoke test")
     parser.add_argument("--limit", type=int, default=0, help="Optional cap on queries")
     parser.add_argument("--tag", default="small_model_test", help="Run tag for notes/run_id")
+    parser.add_argument("--reasoning-effort", default=os.environ.get("LLM_REASONING_EFFORT", ""), help="e.g. none to disable thinking")
     parser.add_argument("--no-retry", action="store_true")
     args = parser.parse_args()
 
@@ -185,6 +186,7 @@ def main() -> None:
             "model": args.model,
             "fusion": args.fusion,
             "mode": args.mode,
+            "reasoning_effort": args.reasoning_effort or "default",
             "top_k": args.top_k,
             "per_branch_k": args.per_branch_k,
             "embed_device": embed_device,
@@ -192,8 +194,8 @@ def main() -> None:
         },
         summary=f"{args.model} {stage} ({len(rows)}q)",
     ) as run:
-        print(f"Stage={stage} | mode={args.mode} | model={args.model} | url={args.base_url} | fusion={args.fusion} | n={len(rows)}")
-        llm = OpenAICompatClient(base_url=args.base_url, model=args.model)
+        print(f"Stage={stage} | mode={args.mode} | model={args.model} | reasoning={args.reasoning_effort or 'default'} | url={args.base_url} | fusion={args.fusion} | n={len(rows)}")
+        llm = OpenAICompatClient(base_url=args.base_url, model=args.model, reasoning_effort=args.reasoning_effort)
         assistant = K8sAssistant(
             llm=llm,
             fusion=args.fusion,
