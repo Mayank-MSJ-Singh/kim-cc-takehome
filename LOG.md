@@ -506,3 +506,95 @@ Warming up LLM with 1 call...
 }
 Appended 1 row -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv
 ```
+
+## Run 13
+**Summary:** 20q smoke eval (`qwen3.8:27b` on Ollama, 67% CPU/33% GPU, `auto_json`, `reasoning_effort=none`, $0, 3m17s) — `slot_em=0.9286` (13/14!), `abst=4/4` (17/18 = 94.4% combined), `schema=1.0`, `quote_exact=1.0` (30/30 `EXACT_RAW`), `false_ref=1/16`, `p50=10498.9ms`, `p95=17645.44ms`, `tokens_out=578`.
+
+```text
+Stage=qa_smoke | mode=auto_json | model=qwen3.8:27b | reasoning=none | url=http://localhost:11434/v1 | fusion=dbsf | n=20
+Warming up LLM with 1 call...
+  progress: 20/20 (last=12775ms, abst=False, quotes=2)
+
+=== QA EVAL SUMMARY ===
+{
+  "n_queries": 20,
+  "schema_valid": 1.0,
+  "quote_exact_raw": 1.0,
+  "quote_counts": {
+    "total_emitted_before_filter": 30,
+    "valid": 30,
+    "exact_raw": 30,
+    "exact_norm": 0,
+    "failed": 0,
+    "fail_codes": {}
+  },
+  "cross_branch_leak_rate": 0.0,
+  "answer_all_quotes_valid": 0.9375,
+  "slot_em": 0.9286,
+  "slot_em_n": 14,
+  "quote_slot_em_diag": 0.7857,
+  "quote_slot_em_n": 14,
+  "abstention_recall": 1.0,
+  "abstention_counts": "4/4",
+  "false_refusal_rate": 0.0625,
+  "false_refusal_counts": "1/16",
+  "retry_rate": 0.0,
+  "latency_total_p50_ms": 10498.9,
+  "latency_total_p95_ms": 17645.44,
+  "latency_llm_p50_ms": 10439.17,
+  "latency_llm_p95_ms": 17602.54,
+  "tokens_in": 26803,
+  "tokens_out": 578,
+  "cost_usd": 0.0
+}
+Appended 1 row -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv
+```
+
+## Run 14
+**Summary:** Full 140q eval (`qwen3.8:27b` on Ollama, 67% CPU/33% GPU, `auto_json`, `reasoning_effort=none`, $0, 25m53s) — `slot_em=0.8942` (93/104!), `abst=12/12` (105/116 = 90.5% combined), `schema=1.0`, `quote_exact=1.0` (267/267 `EXACT_RAW`), `ans_qvalid=0.9688`, `false_ref=4/128`, `p50=11162.26ms`, `p95=17302.22ms`, `tokens_out=5487`.
+
+```text
+Stage=qa_eval | mode=auto_json | model=qwen3.8:27b | reasoning=none | url=http://localhost:11434/v1 | fusion=dbsf | n=140
+Warming up LLM with 1 call...
+  progress: 20/140 (last=9878ms, abst=False, quotes=2)
+  progress: 40/140 (last=8105ms, abst=False, quotes=2)
+  progress: 60/140 (last=15032ms, abst=False, quotes=2)
+  progress: 80/140 (last=10816ms, abst=False, quotes=2)
+  progress: 100/140 (last=13333ms, abst=False, quotes=2)
+  progress: 120/140 (last=15011ms, abst=False, quotes=2)
+  progress: 140/140 (last=13000ms, abst=False, quotes=2)
+
+=== QA EVAL SUMMARY ===
+{
+  "n_queries": 140,
+  "schema_valid": 1.0,
+  "quote_exact_raw": 1.0,
+  "quote_counts": {
+    "total_emitted_before_filter": 267,
+    "valid": 267,
+    "exact_raw": 267,
+    "exact_norm": 0,
+    "failed": 0,
+    "fail_codes": {}
+  },
+  "cross_branch_leak_rate": 0.0,
+  "answer_all_quotes_valid": 0.9688,
+  "slot_em": 0.8942,
+  "slot_em_n": 104,
+  "quote_slot_em_diag": 0.7115,
+  "quote_slot_em_n": 104,
+  "abstention_recall": 1.0,
+  "abstention_counts": "12/12",
+  "false_refusal_rate": 0.0312,
+  "false_refusal_counts": "4/128",
+  "retry_rate": 0.0,
+  "latency_total_p50_ms": 11162.26,
+  "latency_total_p95_ms": 17302.22,
+  "latency_llm_p50_ms": 11122.83,
+  "latency_llm_p95_ms": 17254.9,
+  "tokens_in": 237842,
+  "tokens_out": 5487,
+  "cost_usd": 0.0
+}
+Appended 1 row -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv
+```
