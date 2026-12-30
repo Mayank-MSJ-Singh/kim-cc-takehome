@@ -174,3 +174,58 @@ dbsf_nogen        0.832  0.836  0.836  0.788  0.801  0.979  0.164  1.000  0.000 
 Saved -> /media/nikki/Data/Projects/kim-cc-takehome/eval/retrieval_sweep.json
 Appended 8 rows -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv
 ```
+
+## Run 5
+**Summary:** Small-model test run (`gemma3:1b` on Ollama, 20q smoke) — errored on query 1 with HTTP 500 `token repeat limit reached` (auto-captured in `eval/runs.json`).
+
+```text
+Stage=qa_smoke | model=gemma3:1b | url=http://localhost:11434/v1 | fusion=dbsf | n=20
+Warming up LLM with 1 call...
+RuntimeError: LLM HTTP 500 from http://localhost:11434/v1/chat/completions: {"error":{"message":"prediction aborted, token repeat limit reached","type":"api_error","param":null,"code":null}}
+```
+
+## Run 6
+**Summary:** Small-model test run (`gemma3:1b` on Ollama, 20q smoke, $0) — pipeline verified end-to-end; `schema=0.25`, `quote_exact=0.0`, `slot_em=0.25`, `abst=4/4`, `false_ref=14/16`, `p50=515.94ms`, `p95=1248.92ms`.
+
+```text
+Stage=qa_smoke | model=gemma3:1b | url=http://localhost:11434/v1 | fusion=dbsf | n=20
+Warming up LLM with 1 call...
+  [1/20] ERROR on A-001: RuntimeError: LLM HTTP 500 from http://localhost:11434/v1/chat/completions: {"error":{"message":"prediction aborted, tok
+  [11/20] ERROR on C-003: RuntimeError: LLM HTTP 500 from http://localhost:11434/v1/chat/completions: {"error":{"message":"prediction aborted, tok
+  progress: 20/20 (last=1089ms, abst=True, quotes=0)
+
+=== QA EVAL SUMMARY ===
+{
+  "n_queries": 20,
+  "schema_valid": 0.25,
+  "quote_exact_raw": 0.0,
+  "quote_counts": {
+    "total_emitted_before_filter": 1,
+    "valid": 0,
+    "exact_raw": 0,
+    "exact_norm": 0,
+    "failed": 1,
+    "fail_codes": {
+      "LLM_ERROR": 2,
+      "FILE_NOT_FOUND": 1
+    }
+  },
+  "cross_branch_leak_rate": 0.0,
+  "answer_all_quotes_valid": 0.0,
+  "slot_em": 0.25,
+  "slot_em_n": 12,
+  "abstention_recall": 1.0,
+  "abstention_counts": "4/4",
+  "false_refusal_rate": 0.875,
+  "false_refusal_counts": "14/16",
+  "retry_rate": 0.7,
+  "latency_total_p50_ms": 515.94,
+  "latency_total_p95_ms": 1248.92,
+  "latency_llm_p50_ms": 488.97,
+  "latency_llm_p95_ms": 1220.16,
+  "tokens_in": 50583,
+  "tokens_out": 1636,
+  "cost_usd": 0.0
+}
+Appended 1 row -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv
+```
