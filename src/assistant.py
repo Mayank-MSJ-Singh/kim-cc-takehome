@@ -95,12 +95,62 @@ class AssistantResult:
         }
 
 
-def _format_context(chunks: list[RetrievedChunk], max_chars_per_chunk: int = 1600) -> str:
+def _window_around_query(
+    text: str,
+    max_chars: int,
+    query: str = "",
+    identifiers: list[str] | None = None,
+) -> str:
+    """Slice `text` to `max_chars`, centering on the first matched identifier/flag when present.
+
+    For CLI flags (whose description follows the flag name), keep ~25% context before the
+    match and ~75% after it so the full definition stays intact with zero extra tokens.
+    """
+    if len(text) <= max_chars:
+        return text
+    txt_low = text.lower()
+    targets: list[str] = []
+    if identifiers:
+        targets.extend(identifiers)
+    if query:
+        targets.extend(FLAG_TOKEN_RE.findall(query))
+        for tok in sorted(_content_tokens(query), key=len, reverse=True):
+            if len(tok) >= 5 and tok not in targets:
+                targets.append(tok)
+
+    # Prioritize exact flags/identifiers first, then longest content tokens
+    match_pos = -1
+    for t in targets:
+        tl = t.lower()
+        if not tl:
+            continue
+        pos = txt_low.find(tl)
+        if pos >= 0:
+            match_pos = pos
+            break
+
+    if match_pos < 0:
+        return text[:max_chars]
+
+    # Put ~25% before match and ~75% after so flag/field descriptions stay complete
+    lead = max_chars // 4
+    start = max(0, match_pos - lead)
+    end = start + max_chars
+    if end > len(text):
+        end = len(text)
+        start = max(0, end - max_chars)
+    return text[start:end]
+
+
+def _format_context(
+    chunks: list[RetrievedChunk],
+    max_chars_per_chunk: int = 1600,
+    query: str = "",
+    identifiers: list[str] | None = None,
+) -> str:
     parts: list[str] = []
     for idx, c in enumerate(chunks, start=1):
-        txt = c.raw_text
-        if len(txt) > max_chars_per_chunk:
-            txt = txt[:max_chars_per_chunk]
+        txt = _window_around_query(c.raw_text, max_chars_per_chunk, query=query, identifiers=identifiers)
         parts.append(
             f"[EXCERPT {idx}] version={c.version} file={c.file}\n"
             f"<<<RAW\n{txt}\nRAW>>>"
@@ -378,7 +428,11 @@ class K8sAssistant:
             ctx_chunks = ordered_chunks[: self.max_ctx_chunks]
         else:
             ctx_chunks = ret.chunks[: self.max_ctx_chunks]
-        context_block = _format_context(ctx_chunks)
+        context_block = _format_context(
+            ctx_chunks,
+            query=question,
+            identifiers=ret.route.identifiers,
+        )
         user_msg = (
             f"Question: {question}\n"
             f"Target version(s): {', '.join(ret.route.versions)}\n\n"

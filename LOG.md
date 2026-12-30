@@ -598,3 +598,61 @@ Warming up LLM with 1 call...
 }
 Appended 1 row -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv
 ```
+
+## Run 15
+**Summary:** Full 140q run attempt (`qwen3.8:27b`, centered-window fix) — failed before start because Ollama was stopped (`ConnectionRefusedError` on `localhost:11434`, auto-captured in `eval/runs.json`).
+
+```text
+Stage=qa_eval | mode=auto_json | model=qwen3.8:27b | reasoning=none | url=http://localhost:11434/v1 | fusion=dbsf | n=140
+Warming up LLM with 1 call...
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+```
+
+## Run 16
+**Summary:** Full 140q eval (`qwen3.8:27b` on Ollama, `auto_json`, `reasoning_effort=none`, centered-window fix, $0, 27m13s) — NEW BEST: `slot_em=0.9135` (95/104, +2 vs Run 14, 0 lost), `abst=12/12` (107/116 = 92.2% combined strict), `schema=1.0`, `quote_exact=1.0` (269/269 `EXACT_RAW`), `ans_qvalid=0.9766`, `false_ref=3/128`, `p50=11540.77ms`, `p95=18851.15ms`.
+
+```text
+Stage=qa_eval | mode=auto_json | model=qwen3.8:27b | reasoning=none | url=http://localhost:11434/v1 | fusion=dbsf | n=140
+Warming up LLM with 1 call...
+  progress: 20/140 (last=11118ms, abst=False, quotes=2)
+  progress: 40/140 (last=8593ms, abst=False, quotes=2)
+  progress: 60/140 (last=16804ms, abst=False, quotes=2)
+  progress: 80/140 (last=11644ms, abst=False, quotes=2)
+  progress: 100/140 (last=12900ms, abst=False, quotes=2)
+  progress: 120/140 (last=13704ms, abst=False, quotes=2)
+  progress: 140/140 (last=12141ms, abst=False, quotes=2)
+
+=== QA EVAL SUMMARY ===
+{
+  "n_queries": 140,
+  "schema_valid": 1.0,
+  "quote_exact_raw": 1.0,
+  "quote_counts": {
+    "total_emitted_before_filter": 269,
+    "valid": 269,
+    "exact_raw": 269,
+    "exact_norm": 0,
+    "failed": 0,
+    "fail_codes": {}
+  },
+  "cross_branch_leak_rate": 0.0,
+  "answer_all_quotes_valid": 0.9766,
+  "slot_em": 0.9135,
+  "slot_em_n": 104,
+  "quote_slot_em_diag": 0.6923,
+  "quote_slot_em_n": 104,
+  "abstention_recall": 1.0,
+  "abstention_counts": "12/12",
+  "false_refusal_rate": 0.0234,
+  "false_refusal_counts": "3/128",
+  "retry_rate": 0.0,
+  "latency_total_p50_ms": 11540.77,
+  "latency_total_p95_ms": 18851.15,
+  "latency_llm_p50_ms": 11499.7,
+  "latency_llm_p95_ms": 18809.0,
+  "tokens_in": 237900,
+  "tokens_out": 5599,
+  "cost_usd": 0.0
+}
+Appended 1 row -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv
+```
