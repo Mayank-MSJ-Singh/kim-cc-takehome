@@ -656,3 +656,52 @@ Warming up LLM with 1 call...
 }
 Appended 1 row -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv
 ```
+
+## Run 17
+**Summary:** Full 140q eval (`qwen3.5:9b` on Ollama, 100% GPU 5.6 GB, `auto_json`, `reasoning_effort=none`, centered-window fix, $0, 4m52s) — `slot_em=0.8846` (92/104, `A=32/32` strict!), `abst=12/12` (104/116 = 89.7% strict), `schema=1.0`, `quote_exact=1.0` (267/267 `EXACT_RAW`), `ans_qvalid=0.9688`, `false_ref=4/128`, `p50=1894.62ms`, `p95=3077.32ms` (6.1× faster than `qwen3.8:27b`).
+
+```text
+Stage=qa_eval | mode=auto_json | model=qwen3.5:9b | reasoning=none | url=http://localhost:11434/v1 | fusion=dbsf | n=140
+Warming up LLM with 1 call...
+  progress: 20/140 (last=1987ms, abst=False, quotes=2)
+  progress: 40/140 (last=1760ms, abst=False, quotes=2)
+  progress: 60/140 (last=2302ms, abst=False, quotes=2)
+  progress: 80/140 (last=1681ms, abst=False, quotes=2)
+  progress: 100/140 (last=2424ms, abst=False, quotes=2)
+  progress: 120/140 (last=2420ms, abst=False, quotes=2)
+  progress: 140/140 (last=1802ms, abst=False, quotes=2)
+
+=== QA EVAL SUMMARY ===
+{
+  "n_queries": 140,
+  "schema_valid": 1.0,
+  "quote_exact_raw": 1.0,
+  "quote_counts": {
+    "total_emitted_before_filter": 267,
+    "valid": 267,
+    "exact_raw": 267,
+    "exact_norm": 0,
+    "failed": 0,
+    "fail_codes": {}
+  },
+  "cross_branch_leak_rate": 0.0,
+  "answer_all_quotes_valid": 0.9688,
+  "slot_em": 0.8846,
+  "slot_em_n": 104,
+  "quote_slot_em_diag": 0.7308,
+  "quote_slot_em_n": 104,
+  "abstention_recall": 1.0,
+  "abstention_counts": "12/12",
+  "false_refusal_rate": 0.0312,
+  "false_refusal_counts": "4/128",
+  "retry_rate": 0.0,
+  "latency_total_p50_ms": 1894.62,
+  "latency_total_p95_ms": 3077.32,
+  "latency_llm_p50_ms": 1859.82,
+  "latency_llm_p95_ms": 3019.77,
+  "tokens_in": 237901,
+  "tokens_out": 6921,
+  "cost_usd": 0.0
+}
+Appended 1 row -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv
+```
