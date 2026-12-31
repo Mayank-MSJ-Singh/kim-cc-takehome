@@ -1,0 +1,3352 @@
+{
+  "summary": {
+    "input": "eval/qwen35_9b_audit_140.json",
+    "timestamp_utc": "2026-12-31T12:45:08Z",
+    "device": "cuda",
+    "threshold": 0.5,
+    "models": {
+      "hhem": "vectara/hallucination_evaluation_model",
+      "minicheck": "lytang/MiniCheck-Flan-T5-Large"
+    },
+    "total_items": 140,
+    "n_scored": 124,
+    "n_skipped_abstained": 16,
+    "hhem_pass": "68/124",
+    "hhem_pass_rate": 0.5484,
+    "minicheck_pass": "71/124",
+    "minicheck_pass_rate": 0.5726,
+    "both_pass": "48/124",
+    "both_pass_rate": 0.3871,
+    "both_fail": "33/124",
+    "disagreements": 43,
+    "total_flagged": 76,
+    "duration_s": 111.41,
+    "cost_usd": 0.0
+  },
+  "results": [
+    {
+      "id": "A-001",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "In Kubernetes v1.35, what is the stage and default value of the WinOverlay feature gate?",
+      "answer": "In Kubernetes v1.35, the WinOverlay feature gate is in the stable stage with a default value of true.",
+      "hhem_full": 0.7998,
+      "hhem_min_claim": 0.7998,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.2862,
+      "minicheck_mean_claim": 0.2862,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.35, the WinOverlay feature gate is in the stable stage with a default value of true.",
+          "score": 0.2862
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-002",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "For v1.35, is the WatchListClient feature gate enabled by default, and what stage is it in?",
+      "answer": "For v1.35, the WatchListClient feature gate is in the beta stage and is enabled by default (defaultValue: true).",
+      "hhem_full": 0.5917,
+      "hhem_min_claim": 0.5917,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9621,
+      "minicheck_mean_claim": 0.9621,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "For v1.35, the WatchListClient feature gate is in the beta stage and is enabled by default (defaultValue: true).",
+          "score": 0.9621
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-003",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "Check the AllowUnsafeMalformedObjectDeletion feature gate in v1.35: what is its current lifecycle stage and defaultValue?",
+      "answer": "In v1.35, the AllowUnsafeMalformedObjectDeletion feature gate is in the alpha stage with a defaultValue of false.",
+      "hhem_full": 0.7845,
+      "hhem_min_claim": 0.7845,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9485,
+      "minicheck_mean_claim": 0.9485,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.35, the AllowUnsafeMalformedObjectDeletion feature gate is in the alpha stage with a defaultValue of false.",
+          "score": 0.9485
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "A-004",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "In Kubernetes v1.35, what is the documented status of PortForwardWebsockets?",
+      "answer": "In Kubernetes v1.35, the PortForwardWebsockets feature gate is in the beta stage with a default value of true. It was introduced in version 1.30 as alpha and moved to beta starting from version 1.31.",
+      "hhem_full": 0.0638,
+      "hhem_min_claim": 0.033,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.0544,
+      "minicheck_mean_claim": 0.3347,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.35, the PortForwardWebsockets feature gate is in the beta stage with a default value of true.",
+          "score": 0.6151
+        },
+        {
+          "idx": 1,
+          "claim": "It was introduced in version 1.30 as alpha and moved to beta starting from version 1.31.",
+          "score": 0.0544
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-005",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "In Kubernetes v1.35, what is the stage and default value of the DRADeviceTaintRules feature gate?",
+      "answer": "In Kubernetes v1.35, the DRADeviceTaintRules feature gate is in the alpha stage with a default value of false.",
+      "hhem_full": 0.8138,
+      "hhem_min_claim": 0.8105,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.2759,
+      "minicheck_mean_claim": 0.2759,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.35, the DRADeviceTaintRules feature gate is in the alpha stage with a default value of false.",
+          "score": 0.2759
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-006",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "For v1.35, is the MutableCSINodeAllocatableCount feature gate enabled by default, and what stage is it in?",
+      "answer": "For v1.35, the MutableCSINodeAllocatableCount feature gate is in the beta stage and has a default value of true.",
+      "hhem_full": 0.887,
+      "hhem_min_claim": 0.887,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9677,
+      "minicheck_mean_claim": 0.9677,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "For v1.35, the MutableCSINodeAllocatableCount feature gate is in the beta stage and has a default value of true.",
+          "score": 0.9677
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "A-007",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "Check the DRAPrioritizedList feature gate in v1.35: what is its current lifecycle stage and defaultValue?",
+      "answer": "In v1.35, the DRAPrioritizedList feature gate is at the beta stage with a defaultValue of true.",
+      "hhem_full": 0.8428,
+      "hhem_min_claim": 0.8432,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.932,
+      "minicheck_mean_claim": 0.932,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.35, the DRAPrioritizedList feature gate is at the beta stage with a defaultValue of true.",
+          "score": 0.932
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-008",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "In Kubernetes v1.35, what is the documented status of StrictIPCIDRValidation?",
+      "answer": "In Kubernetes v1.35, the StrictIPCIDRValidation feature gate is in the alpha stage with a default value of false. It was introduced in version 1.33 and remains in alpha for v1.35 according to the provided documentation.",
+      "hhem_full": 0.2341,
+      "hhem_min_claim": 0.0991,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.3157,
+      "minicheck_mean_claim": 0.6197,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.35, the StrictIPCIDRValidation feature gate is in the alpha stage with a default value of false.",
+          "score": 0.9236
+        },
+        {
+          "idx": 1,
+          "claim": "It was introduced in version 1.33 and remains in alpha for v1.35 according to the provided documentation.",
+          "score": 0.3157
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-009",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "In Kubernetes v1.36, what is the stage and default value of the PodCertificateRequest feature gate?",
+      "answer": "In Kubernetes v1.36, the PodCertificateRequest feature gate is in the beta stage with a default value of false.",
+      "hhem_full": 0.5506,
+      "hhem_min_claim": 0.5506,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.7879,
+      "minicheck_mean_claim": 0.7879,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.36, the PodCertificateRequest feature gate is in the beta stage with a default value of false.",
+          "score": 0.7879
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "A-010",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "For v1.36, is the RelaxedDNSSearchValidation feature gate enabled by default, and what stage is it in?",
+      "answer": "For v1.36, the RelaxedDNSSearchValidation feature gate is in the stable stage and is enabled by default (defaultValue: true).",
+      "hhem_full": 0.7698,
+      "hhem_min_claim": 0.7698,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.8911,
+      "minicheck_mean_claim": 0.8911,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "For v1.36, the RelaxedDNSSearchValidation feature gate is in the stable stage and is enabled by default (defaultValue: true).",
+          "score": 0.8911
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-011",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "Check the MaxUnavailableStatefulSet feature gate in v1.36: what is its current lifecycle stage and defaultValue?",
+      "answer": "In Kubernetes v1.36, the MaxUnavailableStatefulSet feature gate is in the beta stage with a defaultValue of false.",
+      "hhem_full": 0.7021,
+      "hhem_min_claim": 0.7021,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.7853,
+      "minicheck_mean_claim": 0.7853,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.36, the MaxUnavailableStatefulSet feature gate is in the beta stage with a defaultValue of false.",
+          "score": 0.7853
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-012",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "In Kubernetes v1.36, what is the documented status of MultiCIDRServiceAllocator?",
+      "answer": "In Kubernetes v1.36, MultiCIDRServiceAllocator is in the stable stage with a defaultValue of true and is locked.",
+      "hhem_full": 0.5768,
+      "hhem_min_claim": 0.5768,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.7663,
+      "minicheck_mean_claim": 0.7663,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.36, MultiCIDRServiceAllocator is in the stable stage with a defaultValue of true and is locked.",
+          "score": 0.7663
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "A-013",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "In Kubernetes v1.36, what is the stage and default value of the NodeDeclaredFeatures feature gate?",
+      "answer": "In Kubernetes v1.36, the NodeDeclaredFeatures feature gate is in the beta stage with a default value of true.",
+      "hhem_full": 0.698,
+      "hhem_min_claim": 0.698,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9386,
+      "minicheck_mean_claim": 0.9386,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.36, the NodeDeclaredFeatures feature gate is in the beta stage with a default value of true.",
+          "score": 0.9386
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-014",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "For v1.36, is the ImageVolume feature gate enabled by default, and what stage is it in?",
+      "answer": "For v1.36, the ImageVolume feature gate is in the stable stage and has a default value of true.",
+      "hhem_full": 0.8688,
+      "hhem_min_claim": 0.8688,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9582,
+      "minicheck_mean_claim": 0.9582,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "For v1.36, the ImageVolume feature gate is in the stable stage and has a default value of true.",
+          "score": 0.9582
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-015",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "Check the WinDSR feature gate in v1.36: what is its current lifecycle stage and defaultValue?",
+      "answer": "In v1.36, the WinDSR feature gate is in the stable stage with a defaultValue of true.",
+      "hhem_full": 0.8242,
+      "hhem_min_claim": 0.8242,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.8256,
+      "minicheck_mean_claim": 0.8256,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.36, the WinDSR feature gate is in the stable stage with a defaultValue of true.",
+          "score": 0.8256
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-016",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "In Kubernetes v1.36, what is the documented status of VolumeAttributesClass?",
+      "answer": "In Kubernetes v1.36, the VolumeAttributesClass feature gate is in the stable stage with a default value of true. It has been locked as stable since version 1.34 and remains so in 1.36.",
+      "hhem_full": 0.1257,
+      "hhem_min_claim": 0.0424,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.043,
+      "minicheck_mean_claim": 0.2233,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.36, the VolumeAttributesClass feature gate is in the stable stage with a default value of true.",
+          "score": 0.4036
+        },
+        {
+          "idx": 1,
+          "claim": "It has been locked as stable since version 1.34 and remains so in 1.36.",
+          "score": 0.043
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-017",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "In Kubernetes v1.37, what is the stage and default value of the CSIServiceAccountTokenSecrets feature gate?",
+      "answer": "In Kubernetes v1.37, the CSIServiceAccountTokenSecrets feature gate is at stage stable with a default value of true.",
+      "hhem_full": 0.8289,
+      "hhem_min_claim": 0.83,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9252,
+      "minicheck_mean_claim": 0.9252,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.37, the CSIServiceAccountTokenSecrets feature gate is at stage stable with a default value of true.",
+          "score": 0.9252
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-018",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "For v1.37, is the ConstrainedImpersonation feature gate enabled by default, and what stage is it in?",
+      "answer": "For v1.37, the ConstrainedImpersonation feature gate is in the beta stage with a default value of true.",
+      "hhem_full": 0.8552,
+      "hhem_min_claim": 0.8561,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9086,
+      "minicheck_mean_claim": 0.9086,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "For v1.37, the ConstrainedImpersonation feature gate is in the beta stage with a default value of true.",
+          "score": 0.9086
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-019",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "Check the TopologyAwareWorkloadScheduling feature gate in v1.37: what is its current lifecycle stage and defaultValue?",
+      "answer": "In Kubernetes v1.37, the TopologyAwareWorkloadScheduling feature gate is in the alpha stage with a defaultValue of false.",
+      "hhem_full": 0.837,
+      "hhem_min_claim": 0.8355,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.7663,
+      "minicheck_mean_claim": 0.7663,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.37, the TopologyAwareWorkloadScheduling feature gate is in the alpha stage with a defaultValue of false.",
+          "score": 0.7663
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-020",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "In Kubernetes v1.37, what is the documented status of KubeletPodResourcesGet?",
+      "answer": "In Kubernetes v1.37, KubeletPodResourcesGet is in the stable stage with a default value of true. It was introduced in version 1.27 and reached stability in version 1.36.",
+      "hhem_full": 0.2145,
+      "hhem_min_claim": 0.0325,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.0415,
+      "minicheck_mean_claim": 0.5027,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.37, KubeletPodResourcesGet is in the stable stage with a default value of true.",
+          "score": 0.9638
+        },
+        {
+          "idx": 1,
+          "claim": "It was introduced in version 1.27 and reached stability in version 1.36.",
+          "score": 0.0415
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-021",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "In Kubernetes v1.37, what is the stage and default value of the ClusterTrustBundle feature gate?",
+      "answer": "In Kubernetes v1.37, the ClusterTrustBundle feature gate is at stage stable with a default value of true.",
+      "hhem_full": 0.8236,
+      "hhem_min_claim": 0.8236,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9674,
+      "minicheck_mean_claim": 0.9674,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.37, the ClusterTrustBundle feature gate is at stage stable with a default value of true.",
+          "score": 0.9674
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "A-022",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "For v1.37, is the KubeletInUserNamespace feature gate enabled by default, and what stage is it in?",
+      "answer": "For v1.37, the KubeletInUserNamespace feature gate is in the beta stage and has a default value of true.",
+      "hhem_full": 0.7405,
+      "hhem_min_claim": 0.7405,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9615,
+      "minicheck_mean_claim": 0.9615,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "For v1.37, the KubeletInUserNamespace feature gate is in the beta stage and has a default value of true.",
+          "score": 0.9615
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-023",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "Check the DeclarativeValidationTakeover feature gate in v1.37: what is its current lifecycle stage and defaultValue?",
+      "answer": "In v1.37, the DeclarativeValidationTakeover feature gate is in the deprecated stage with a defaultValue of false. It was removed from active consideration in this version and replaced by the DeclarativeValidationBeta feature gate.",
+      "hhem_full": 0.2158,
+      "hhem_min_claim": 0.434,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.9508,
+      "minicheck_mean_claim": 0.9608,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.37, the DeclarativeValidationTakeover feature gate is in the deprecated stage with a defaultValue of false.",
+          "score": 0.9508
+        },
+        {
+          "idx": 1,
+          "claim": "It was removed from active consideration in this version and replaced by the DeclarativeValidationBeta feature gate.",
+          "score": 0.9709
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-024",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "In Kubernetes v1.37, what is the documented status of ExternalServiceAccountTokenSigner?",
+      "answer": "In Kubernetes v1.37, the ExternalServiceAccountTokenSigner feature gate is in the stable stage with a default value of true.",
+      "hhem_full": 0.8111,
+      "hhem_min_claim": 0.8111,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9618,
+      "minicheck_mean_claim": 0.9618,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.37, the ExternalServiceAccountTokenSigner feature gate is in the stable stage with a default value of true.",
+          "score": 0.9618
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "A-025",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "In Kubernetes v1.38, what is the stage and default value of the ResourceHealthStatus feature gate?",
+      "answer": "In Kubernetes v1.38, the ResourceHealthStatus feature gate is at stage beta with a default value of true. It was promoted to beta in version 1.36 and remains enabled by default through v1.38.",
+      "hhem_full": 0.0987,
+      "hhem_min_claim": 0.1142,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.6531,
+      "minicheck_mean_claim": 0.8008,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the ResourceHealthStatus feature gate is at stage beta with a default value of true.",
+          "score": 0.9485
+        },
+        {
+          "idx": 1,
+          "claim": "It was promoted to beta in version 1.36 and remains enabled by default through v1.38.",
+          "score": 0.6531
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "A-026",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "For v1.38, is the ComponentFlagz feature gate enabled by default, and what stage is it in?",
+      "answer": "For v1.38, the ComponentFlagz feature gate is in the beta stage with a default value of true.",
+      "hhem_full": 0.7318,
+      "hhem_min_claim": 0.7318,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.923,
+      "minicheck_mean_claim": 0.923,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "For v1.38, the ComponentFlagz feature gate is in the beta stage with a default value of true.",
+          "score": 0.923
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "A-027",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "Check the GangScheduling feature gate in v1.38: what is its current lifecycle stage and defaultValue?",
+      "answer": "The GangScheduling feature gate was removed in v1.37 and is not available in v1.38. Its lifecycle stage for v1.38 is REMOVED, and it does not have a defaultValue in that version.",
+      "hhem_full": 0.0513,
+      "hhem_min_claim": 0.0354,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.0489,
+      "minicheck_mean_claim": 0.084,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The GangScheduling feature gate was removed in v1.37 and is not available in v1.38.",
+          "score": 0.0489
+        },
+        {
+          "idx": 1,
+          "claim": "Its lifecycle stage for v1.38 is REMOVED, and it does not have a defaultValue in that version.",
+          "score": 0.1191
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "A-028",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "In Kubernetes v1.38, what is the documented status of DRAOptionalNodeOperations?",
+      "answer": "In Kubernetes v1.38, the DRAOptionalNodeOperations feature gate is in the beta stage with a default value of true. It was introduced in version 1.38 after being in alpha in version 1.37.",
+      "hhem_full": 0.0608,
+      "hhem_min_claim": 0.0386,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.3576,
+      "minicheck_mean_claim": 0.6502,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the DRAOptionalNodeOperations feature gate is in the beta stage with a default value of true.",
+          "score": 0.9429
+        },
+        {
+          "idx": 1,
+          "claim": "It was introduced in version 1.38 after being in alpha in version 1.37.",
+          "score": 0.3576
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "A-029",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "In Kubernetes v1.38, what is the stage and default value of the GenericWorkload feature gate?",
+      "answer": "In Kubernetes v1.38, the GenericWorkload feature gate is at stage beta with a default value of false.",
+      "hhem_full": 0.827,
+      "hhem_min_claim": 0.827,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.8766,
+      "minicheck_mean_claim": 0.8766,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the GenericWorkload feature gate is at stage beta with a default value of false.",
+          "score": 0.8766
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-030",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "For v1.38, is the SELinuxChangePolicy feature gate enabled by default, and what stage is it in?",
+      "answer": "For v1.38, the SELinuxChangePolicy feature gate is in the stable stage and is enabled by default (defaultValue: true).",
+      "hhem_full": 0.8089,
+      "hhem_min_claim": 0.8089,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9191,
+      "minicheck_mean_claim": 0.9191,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "For v1.38, the SELinuxChangePolicy feature gate is in the stable stage and is enabled by default (defaultValue: true).",
+          "score": 0.9191
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "A-031",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "Check the DRAWorkloadResourceClaims feature gate in v1.38: what is its current lifecycle stage and defaultValue?",
+      "answer": "In v1.38, the DRAWorkloadResourceClaims feature gate is in the beta stage with a defaultValue of false.",
+      "hhem_full": 0.6855,
+      "hhem_min_claim": 0.6855,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.8856,
+      "minicheck_mean_claim": 0.8856,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.38, the DRAWorkloadResourceClaims feature gate is in the beta stage with a defaultValue of false.",
+          "score": 0.8856
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "A-032",
+      "slice": "A_single_version",
+      "subkind": "",
+      "query": "In Kubernetes v1.38, what is the documented status of DRAListTypeAttributes?",
+      "answer": "In Kubernetes v1.38, the `DRAListTypeAttributes` feature gate is in the **beta** stage with a default value of **true**. This feature enables list-type attribute fields (`bools`, `ints`, `strings`, `versions`) for devices in `ResourceSlice`.",
+      "hhem_full": 0.2802,
+      "hhem_min_claim": 0.1527,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.8895,
+      "minicheck_mean_claim": 0.9332,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the `DRAListTypeAttributes` feature gate is in the **beta** stage with a default value of **true**.",
+          "score": 0.8895
+        },
+        {
+          "idx": 1,
+          "claim": "This feature enables list-type attribute fields (`bools`, `ints`, `strings`, `versions`) for devices in `ResourceSlice`.",
+          "score": 0.977
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "B-001",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Compare the NFTablesProxyMode feature gate between v1.35 and v1.38.",
+      "answer": "In v1.35, NFTablesProxyMode was in the stable stage with a default value of true and was locked. In v1.38, it remained in the stable stage with a default value of true but was marked as removed.",
+      "hhem_full": 0.1209,
+      "hhem_min_claim": 0.1683,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.181,
+      "minicheck_mean_claim": 0.5586,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.35, NFTablesProxyMode was in the stable stage with a default value of true and was locked.",
+          "score": 0.9363
+        },
+        {
+          "idx": 1,
+          "claim": "In v1.38, it remained in the stable stage with a default value of true but was marked as removed.",
+          "score": 0.181
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "B-002",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Compare the ContainerStopSignals feature gate between v1.35 and v1.38.",
+      "answer": "In v1.35, the ContainerStopSignals feature gate was in the alpha stage with a defaultValue of false. In v1.38, it advanced to the beta stage with a defaultValue of true.",
+      "hhem_full": 0.3264,
+      "hhem_min_claim": 0.6425,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.9167,
+      "minicheck_mean_claim": 0.9348,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.35, the ContainerStopSignals feature gate was in the alpha stage with a defaultValue of false.",
+          "score": 0.9167
+        },
+        {
+          "idx": 1,
+          "claim": "In v1.38, it advanced to the beta stage with a defaultValue of true.",
+          "score": 0.9529
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "B-003",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Compare the DRAConsumableCapacity feature gate between v1.35 and v1.38.",
+      "answer": "In v1.35, the DRAConsumableCapacity feature gate was in the alpha stage with a default value of false. In v1.38, it progressed to the stable stage with a default value of true.",
+      "hhem_full": 0.5593,
+      "hhem_min_claim": 0.761,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9208,
+      "minicheck_mean_claim": 0.9449,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.35, the DRAConsumableCapacity feature gate was in the alpha stage with a default value of false.",
+          "score": 0.9208
+        },
+        {
+          "idx": 1,
+          "claim": "In v1.38, it progressed to the stable stage with a default value of true.",
+          "score": 0.9691
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "B-004",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Compare the CSIMigrationPortworx feature gate between v1.35 and v1.38.",
+      "answer": "In v1.35, the CSIMigrationPortworx feature gate was at stage stable with a default value of true (from version 1.33). In v1.38, this same feature gate is marked as removed.",
+      "hhem_full": 0.0538,
+      "hhem_min_claim": 0.0804,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.7607,
+      "minicheck_mean_claim": 0.8595,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.35, the CSIMigrationPortworx feature gate was at stage stable with a default value of true (from version 1.33).",
+          "score": 0.9582
+        },
+        {
+          "idx": 1,
+          "claim": "In v1.38, this same feature gate is marked as removed.",
+          "score": 0.7607
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "B-005",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Compare the InPlacePodLevelResourcesVerticalScaling feature gate between v1.35 and v1.38.",
+      "answer": "In v1.35, the feature gate `InPlacePodLevelResourcesVerticalScaling` was at stage alpha with a default value of false. In v1.38, it advanced to stage stable with a locked default value of true. Note that `InPlacePodVerticalScaling` is a separate feature gate and should not be confused with `InPlacePodLevelResourcesVerticalScaling`.",
+      "hhem_full": 0.4301,
+      "hhem_min_claim": 0.1913,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.3469,
+      "minicheck_mean_claim": 0.747,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.35, the feature gate `InPlacePodLevelResourcesVerticalScaling` was at stage alpha with a default value of false.",
+          "score": 0.9268
+        },
+        {
+          "idx": 1,
+          "claim": "In v1.38, it advanced to stage stable with a locked default value of true.",
+          "score": 0.9672
+        },
+        {
+          "idx": 2,
+          "claim": "Note that `InPlacePodVerticalScaling` is a separate feature gate and should not be confused with `InPlacePodLevelResourcesVerticalScaling`.",
+          "score": 0.3469
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "B-006",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Compare the PodLevelResources feature gate between v1.35 and v1.38.",
+      "answer": "In v1.35, the PodLevelResources feature gate was in the beta stage with a default value of true starting from version 1.34. In v1.38, it advanced to the stable stage, remained locked, and kept a default value of true.",
+      "hhem_full": 0.3808,
+      "hhem_min_claim": 0.7904,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.6976,
+      "minicheck_mean_claim": 0.7733,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.35, the PodLevelResources feature gate was in the beta stage with a default value of true starting from version 1.34.",
+          "score": 0.6976
+        },
+        {
+          "idx": 1,
+          "claim": "In v1.38, it advanced to the stable stage, remained locked, and kept a default value of true.",
+          "score": 0.849
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "B-007",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Compare the WatchList feature gate between v1.35 and v1.38.",
+      "answer": "In v1.35, the WatchList feature gate was at stage beta with a default value of true (from version 1.34). In v1.38, it reached stage stable with a default value of true and is locked.",
+      "hhem_full": 0.3734,
+      "hhem_min_claim": 0.7006,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.3648,
+      "minicheck_mean_claim": 0.663,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.35, the WatchList feature gate was at stage beta with a default value of true (from version 1.34).",
+          "score": 0.3648
+        },
+        {
+          "idx": 1,
+          "claim": "In v1.38, it reached stage stable with a default value of true and is locked.",
+          "score": 0.9612
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "B-008",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Compare the UserNamespacesSupport feature gate between v1.35 and v1.38.",
+      "answer": "In v1.35, UserNamespacesSupport is in the beta stage with a default value of true (from version 1.33). In v1.38, it has progressed to the stable stage with a locked default value of true starting from version 1.36.",
+      "hhem_full": 0.0585,
+      "hhem_min_claim": 0.1448,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.6792,
+      "minicheck_mean_claim": 0.746,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.35, UserNamespacesSupport is in the beta stage with a default value of true (from version 1.33).",
+          "score": 0.8129
+        },
+        {
+          "idx": 1,
+          "claim": "In v1.38, it has progressed to the stable stage with a locked default value of true starting from version 1.36.",
+          "score": 0.6792
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "B-009",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Compare the PodGroupPreemptionPolicy feature gate between v1.37 and v1.38.",
+      "answer": "In v1.37, the `PodGroupPreemptionPolicy` feature gate was in the alpha stage with a default value of false. In v1.38, this feature gate was removed and merged into the `GenericWorkload` and `CompositePodGroup` feature gates.",
+      "hhem_full": 0.8136,
+      "hhem_min_claim": 0.8766,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9585,
+      "minicheck_mean_claim": 0.9649,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.37, the `PodGroupPreemptionPolicy` feature gate was in the alpha stage with a default value of false.",
+          "score": 0.9585
+        },
+        {
+          "idx": 1,
+          "claim": "In v1.38, this feature gate was removed and merged into the `GenericWorkload` and `CompositePodGroup` feature gates.",
+          "score": 0.9713
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "B-010",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Compare the ConcurrentWatchObjectDecode feature gate between v1.35 and v1.38.",
+      "answer": "In v1.35, ConcurrentWatchObjectDecode was in the beta stage with a default value of false. In v1.38, it remained in the beta stage but changed its default value to true starting from version 1.37.",
+      "hhem_full": 0.1227,
+      "hhem_min_claim": 0.2594,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.0991,
+      "minicheck_mean_claim": 0.5255,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.35, ConcurrentWatchObjectDecode was in the beta stage with a default value of false.",
+          "score": 0.9519
+        },
+        {
+          "idx": 1,
+          "claim": "In v1.38, it remained in the beta stage but changed its default value to true starting from version 1.37.",
+          "score": 0.0991
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "B-011",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Compare the HPAScaleToZero feature gate between v1.35 and v1.38.",
+      "answer": "In v1.35, the HPAScaleToZero feature gate was in the alpha stage with a default value of false. In v1.38, it advanced to the beta stage with a default value of true.",
+      "hhem_full": 0.1333,
+      "hhem_min_claim": 0.5525,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.8267,
+      "minicheck_mean_claim": 0.8848,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.35, the HPAScaleToZero feature gate was in the alpha stage with a default value of false.",
+          "score": 0.9429
+        },
+        {
+          "idx": 1,
+          "claim": "In v1.38, it advanced to the beta stage with a default value of true.",
+          "score": 0.8267
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "B-012",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Compare the MutatingAdmissionPolicy feature gate between v1.35 and v1.38.",
+      "answer": "In v1.35, the MutatingAdmissionPolicy feature gate was in the beta stage with a defaultValue of false. In v1.38, it advanced to the stable stage with a defaultValue of true.",
+      "hhem_full": 0.3001,
+      "hhem_min_claim": 0.7212,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.867,
+      "minicheck_mean_claim": 0.8931,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.35, the MutatingAdmissionPolicy feature gate was in the beta stage with a defaultValue of false.",
+          "score": 0.9191
+        },
+        {
+          "idx": 1,
+          "claim": "In v1.38, it advanced to the stable stage with a defaultValue of true.",
+          "score": 0.867
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "B-013",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Compare the ComponentStatusz feature gate between v1.35 and v1.38.",
+      "answer": "In v1.35, the ComponentStatusz feature gate was in the alpha stage with a default value of false. In v1.38, it advanced to the beta stage with a default value of true.",
+      "hhem_full": 0.2546,
+      "hhem_min_claim": 0.7776,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.7957,
+      "minicheck_mean_claim": 0.8671,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.35, the ComponentStatusz feature gate was in the alpha stage with a default value of false.",
+          "score": 0.9386
+        },
+        {
+          "idx": 1,
+          "claim": "In v1.38, it advanced to the beta stage with a default value of true.",
+          "score": 0.7957
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "B-014",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Compare the UnknownVersionInteroperabilityProxy feature gate between v1.35 and v1.38.",
+      "answer": "In v1.35, the UnknownVersionInteroperabilityProxy feature gate was in the alpha stage with a default value of false. In v1.38, it advanced to the beta stage with a default value of true.",
+      "hhem_full": 0.205,
+      "hhem_min_claim": 0.7409,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.9131,
+      "minicheck_mean_claim": 0.9249,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In v1.35, the UnknownVersionInteroperabilityProxy feature gate was in the alpha stage with a default value of false.",
+          "score": 0.9367
+        },
+        {
+          "idx": 1,
+          "claim": "In v1.38, it advanced to the beta stage with a default value of true.",
+          "score": 0.9131
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "B-015",
+      "slice": "B_cross_version_diff",
+      "skipped_reason": "abstained_or_no_llm",
+      "answer": "Not documented in the requested version(s). The provided excerpts do not contain feature gate information for AtomicWriteVolumeUserFields in Kubernetes v1.35, only starting from v1.37 where it was introduced as alpha."
+    },
+    {
+      "id": "B-016",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "How has the AuthorizePodWebsocketUpgradeCreatePermission feature gate changed since Kubernetes 1.35?",
+      "answer": "The `AuthorizePodWebsocketUpgradeCreatePermission` feature gate was introduced in v1.35 at stage beta with a default value of true and remained stable through v1.38. It has not changed since v1.35; it is currently stable in v1.36, v1.37, and v1.38 with a locked default value of true.",
+      "hhem_full": 0.1606,
+      "hhem_min_claim": 0.1495,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.0464,
+      "minicheck_mean_claim": 0.0519,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The `AuthorizePodWebsocketUpgradeCreatePermission` feature gate was introduced in v1.35 at stage beta with a default value of true and remained stable through v1.38.",
+          "score": 0.0464
+        },
+        {
+          "idx": 1,
+          "claim": "It has not changed since v1.35; it is currently stable in v1.36, v1.37, and v1.38 with a locked default value of true.",
+          "score": 0.0575
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "B-017",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "How has the CRIListStreaming feature gate changed since Kubernetes 1.35?",
+      "answer": "The CRIListStreaming feature gate was not present in Kubernetes v1.35; it was introduced as an alpha stage with a default value of false starting in v1.36. In v1.37, it remained in the alpha stage with a default value of false. In v1.38, the feature gate advanced to the beta stage with a default value of true.",
+      "hhem_full": 0.1669,
+      "hhem_min_claim": 0.4537,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.7732,
+      "minicheck_mean_claim": 0.8698,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The CRIListStreaming feature gate was not present in Kubernetes v1.35; it was introduced as an alpha stage with a default value of false starting in v1.36.",
+          "score": 0.7732
+        },
+        {
+          "idx": 1,
+          "claim": "In v1.37, it remained in the alpha stage with a default value of false.",
+          "score": 0.8741
+        },
+        {
+          "idx": 2,
+          "claim": "In v1.38, the feature gate advanced to the beta stage with a default value of true.",
+          "score": 0.9621
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "B-018",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "How has the CloudControllerManagerWatchBasedRoutesReconciliation feature gate changed since Kubernetes 1.35?",
+      "answer": "The CloudControllerManagerWatchBasedRoutesReconciliation feature gate was in the alpha stage with a default value of false for Kubernetes 1.35, 1.36, and 1.37. In version 1.38, it advanced to the beta stage while maintaining a default value of false.",
+      "hhem_full": 0.0453,
+      "hhem_min_claim": 0.0409,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.0804,
+      "minicheck_mean_claim": 0.1295,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The CloudControllerManagerWatchBasedRoutesReconciliation feature gate was in the alpha stage with a default value of false for Kubernetes 1.35, 1.36, and 1.37.",
+          "score": 0.0804
+        },
+        {
+          "idx": 1,
+          "claim": "In version 1.38, it advanced to the beta stage while maintaining a default value of false.",
+          "score": 0.1785
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "B-019",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "How has the ClusterTrustBundleProjection feature gate changed since Kubernetes 1.35?",
+      "answer": "In Kubernetes 1.35 and 1.36, the `ClusterTrustBundleProjection` feature gate was in the beta stage with a default value of false. Starting in version 1.37, it transitioned to the stable stage with a default value of true, and this status remained unchanged through versions 1.38.",
+      "hhem_full": 0.0263,
+      "hhem_min_claim": 0.0588,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.0651,
+      "minicheck_mean_claim": 0.0651,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes 1.35 and 1.36, the `ClusterTrustBundleProjection` feature gate was in the beta stage with a default value of false.",
+          "score": 0.0651
+        },
+        {
+          "idx": 1,
+          "claim": "Starting in version 1.37, it transitioned to the stable stage with a default value of true, and this status remained unchanged through versions 1.38.",
+          "score": 0.0651
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "B-020",
+      "slice": "B_cross_version_diff",
+      "skipped_reason": "abstained_or_no_llm",
+      "answer": "The CompositePodGroup feature gate was in alpha stage with a default value of false for v1.37. In v1.38, it changed to beta stage while maintaining a default value of false. It is not documented as removed or having further stage changes for the requested versions."
+    },
+    {
+      "id": "B-021",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Across Kubernetes versions, when did the DRAAdminAccess feature gate change stage or default?",
+      "answer": "The DRAAdminAccess feature gate changed stage from beta to stable and its default value remained true starting in version 1.36. For versions v1.38, v1.37, and v1.36, the gate is in the stable stage with a default value of true. In version v1.35, the gate was in the beta stage with a default value of true.",
+      "hhem_full": 0.0307,
+      "hhem_min_claim": 0.0464,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.1833,
+      "minicheck_mean_claim": 0.5357,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The DRAAdminAccess feature gate changed stage from beta to stable and its default value remained true starting in version 1.36.",
+          "score": 0.4746
+        },
+        {
+          "idx": 1,
+          "claim": "For versions v1.38, v1.37, and v1.36, the gate is in the stable stage with a default value of true.",
+          "score": 0.1833
+        },
+        {
+          "idx": 2,
+          "claim": "In version v1.35, the gate was in the beta stage with a default value of true.",
+          "score": 0.9493
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "B-022",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Across Kubernetes versions, when did the DRADeviceBindingConditions feature gate change stage or default?",
+      "answer": "The DRADeviceBindingConditions feature gate changed stage from alpha to beta in v1.36 with a default value of true, and changed from beta to stable in v1.38 while maintaining the default value of true.",
+      "hhem_full": 0.2486,
+      "hhem_min_claim": 0.2487,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.1558,
+      "minicheck_mean_claim": 0.1558,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The DRADeviceBindingConditions feature gate changed stage from alpha to beta in v1.36 with a default value of true, and changed from beta to stable in v1.38 while maintaining the default value of true.",
+          "score": 0.1558
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "B-023",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Across Kubernetes versions, when did the DRADeviceTaints feature gate change stage or default?",
+      "answer": "The question refers to `DRADeviceTaints`, but the provided documentation excerpts describe a feature gate named `DRADeviceTaintRules` (which is distinct from `DRADeviceTaints`). For `DRADeviceTaintRules`, the stage changed from alpha to beta in v1.36 and from beta to stable in v1.37, with the default value changing from false to true at the stable transition. The excerpts do not contain any information regarding a feature gate named `DRADeviceTaints`.",
+      "hhem_full": 0.0508,
+      "hhem_min_claim": 0.0935,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.1162,
+      "minicheck_mean_claim": 0.4567,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The question refers to `DRADeviceTaints`, but the provided documentation excerpts describe a feature gate named `DRADeviceTaintRules` (which is distinct from `DRADeviceTaints`).",
+          "score": 0.1162
+        },
+        {
+          "idx": 1,
+          "claim": "For `DRADeviceTaintRules`, the stage changed from alpha to beta in v1.36 and from beta to stable in v1.37, with the default value changing from false to true at the stable transition.",
+          "score": 0.3666
+        },
+        {
+          "idx": 2,
+          "claim": "The excerpts do not contain any information regarding a feature gate named `DRADeviceTaints`.",
+          "score": 0.8872
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "B-024",
+      "slice": "B_cross_version_diff",
+      "subkind": "",
+      "query": "Across Kubernetes versions, when did the DRAExtendedResource feature gate change stage or default?",
+      "answer": "The DRAExtendedResource feature gate changed stage and default value in v1.36 (from alpha/false to beta/true) and remained stable/true from v1.37 through v1.38. It was in alpha with a false default from v1.34 to v1.35.",
+      "hhem_full": 0.1032,
+      "hhem_min_claim": 0.1041,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.5889,
+      "minicheck_mean_claim": 0.7702,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The DRAExtendedResource feature gate changed stage and default value in v1.36 (from alpha/false to beta/true) and remained stable/true from v1.37 through v1.38.",
+          "score": 0.5889
+        },
+        {
+          "idx": 1,
+          "claim": "It was in alpha with a false default from v1.34 to v1.35.",
+          "score": 0.9515
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-001",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "cli_flag",
+      "query": "In Kubernetes v1.38, what does the --audit-log-truncate-enabled flag do on kube-apiserver?",
+      "answer": "In Kubernetes v1.38, the `--audit-log-truncate-enabled` flag enables event and batch truncating for the audit log backend. By default, this feature is disabled, and a cluster administrator must set this flag to enable it.",
+      "hhem_full": 0.9349,
+      "hhem_min_claim": 0.8844,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9482,
+      "minicheck_mean_claim": 0.9634,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the `--audit-log-truncate-enabled` flag enables event and batch truncating for the audit log backend.",
+          "score": 0.9482
+        },
+        {
+          "idx": 1,
+          "claim": "By default, this feature is disabled, and a cluster administrator must set this flag to enable it.",
+          "score": 0.9785
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-002",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "cli_flag",
+      "query": "In Kubernetes v1.38, what does the --disable-admission-plugins flag do on kube-apiserver?",
+      "answer": "In Kubernetes v1.38, the `--disable-admission-plugins` flag takes a comma-delimited list of admission plugins to disable, even if they are in the default enabled plugins list. The documentation notes that this flag is deprecated and will be removed in a future version, recommending the use of `--enable-admission-plugins` instead.",
+      "hhem_full": 0.9137,
+      "hhem_min_claim": 0.7718,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9615,
+      "minicheck_mean_claim": 0.9653,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the `--disable-admission-plugins` flag takes a comma-delimited list of admission plugins to disable, even if they are in the default enabled plugins list.",
+          "score": 0.9691
+        },
+        {
+          "idx": 1,
+          "claim": "The documentation notes that this flag is deprecated and will be removed in a future version, recommending the use of `--enable-admission-plugins` instead.",
+          "score": 0.9615
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-003",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "cli_flag",
+      "query": "In Kubernetes v1.38, what does the --qos-reserved flag do on kubelet?",
+      "answer": "In Kubernetes v1.38, the --qos-reserved flag sets ResourceName=Percentage pairs (currently only memory) to describe how pod resource requests are reserved at the QoS level. It is marked as an Alpha feature and requires the QOSReserved feature gate to be enabled.",
+      "hhem_full": 0.7098,
+      "hhem_min_claim": 0.708,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.6531,
+      "minicheck_mean_claim": 0.8047,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the --qos-reserved flag sets ResourceName=Percentage pairs (currently only memory) to describe how pod resource requests are reserved at the QoS level.",
+          "score": 0.6531
+        },
+        {
+          "idx": 1,
+          "claim": "It is marked as an Alpha feature and requires the QOSReserved feature gate to be enabled.",
+          "score": 0.9563
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-004",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "cli_flag",
+      "query": "In Kubernetes v1.38, what does the --config-dir flag do on kubelet?",
+      "answer": "In Kubernetes v1.38, the `--config-dir` flag specifies a drop-in configuration directory for the kubelet where additional configuration files (with `.conf` suffix) are loaded and merged with the main configuration. By default, the kubelet does not look for these drop-in files unless this path is explicitly provided via the flag.",
+      "hhem_full": 0.6737,
+      "hhem_min_claim": 0.2664,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.1753,
+      "minicheck_mean_claim": 0.2009,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the `--config-dir` flag specifies a drop-in configuration directory for the kubelet where additional configuration files (with `.conf` suffix) are loaded and merged with the main configuration.",
+          "score": 0.1753
+        },
+        {
+          "idx": 1,
+          "claim": "By default, the kubelet does not look for these drop-in files unless this path is explicitly provided via the flag.",
+          "score": 0.2264
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "C-005",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "cli_flag",
+      "query": "In Kubernetes v1.38, what does the --service-serving-signer-cert flag do on kube-controller-manager?",
+      "answer": "The --service-serving-signer-cert flag specifies the path to the signer certificate for the service serving signer in kube-controller-manager. It expects PEM format and uses the first certificate if multiple are present in the bundle. This flag is part of the KubeServingCertificatesSigner feature gate, which was introduced in v1.38 at the alpha stage with a default value of false.",
+      "hhem_full": 0.7797,
+      "hhem_min_claim": 0.7793,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.2838,
+      "minicheck_mean_claim": 0.7218,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The --service-serving-signer-cert flag specifies the path to the signer certificate for the service serving signer in kube-controller-manager.",
+          "score": 0.9358
+        },
+        {
+          "idx": 1,
+          "claim": "It expects PEM format and uses the first certificate if multiple are present in the bundle.",
+          "score": 0.9458
+        },
+        {
+          "idx": 2,
+          "claim": "This flag is part of the KubeServingCertificatesSigner feature gate, which was introduced in v1.38 at the alpha stage with a default value of false.",
+          "score": 0.2838
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-006",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "cli_flag",
+      "query": "In Kubernetes v1.38, what does the --pv-recycler-minimum-timeout-nfs flag do on kube-controller-manager?",
+      "answer": "In Kubernetes v1.38, the `--pv-recycler-minimum-timeout-nfs` flag sets the minimum ActiveDeadlineSeconds to use for an NFS Recycler pod, with a default value of 300 seconds. This configuration ensures that the recycler pod has sufficient time to complete its cleanup tasks on NFS volumes before being terminated.",
+      "hhem_full": 0.433,
+      "hhem_min_claim": 0.3055,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.5908,
+      "minicheck_mean_claim": 0.6057,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the `--pv-recycler-minimum-timeout-nfs` flag sets the minimum ActiveDeadlineSeconds to use for an NFS Recycler pod, with a default value of 300 seconds.",
+          "score": 0.5908
+        },
+        {
+          "idx": 1,
+          "claim": "This configuration ensures that the recycler pod has sufficient time to complete its cleanup tasks on NFS volumes before being terminated.",
+          "score": 0.6206
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-007",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "cli_flag",
+      "query": "In Kubernetes v1.38, what does the --authorization-always-allow-paths flag do on kube-scheduler?",
+      "answer": "In Kubernetes v1.38, the `--authorization-always-allow-paths` flag specifies a list of HTTP paths (defaulting to `/healthz,/readyz,/livez`) that are authorized without contacting the core Kubernetes server. These paths are skipped during authorization checks and should respond with data appropriate for anonymous access.",
+      "hhem_full": 0.9816,
+      "hhem_min_claim": 0.8929,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.3242,
+      "minicheck_mean_claim": 0.6408,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the `--authorization-always-allow-paths` flag specifies a list of HTTP paths (defaulting to `/healthz,/readyz,/livez`) that are authorized without contacting the core Kubernetes server.",
+          "score": 0.9573
+        },
+        {
+          "idx": 1,
+          "claim": "These paths are skipped during authorization checks and should respond with data appropriate for anonymous access.",
+          "score": 0.3242
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-008",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "cli_flag",
+      "query": "In Kubernetes v1.38, what does the --authorization-webhook-cache-unauthorized-ttl flag do on kube-scheduler?",
+      "answer": "The --authorization-webhook-cache-unauthorized-ttl flag on kube-scheduler sets the duration to cache 'unauthorized' responses from the webhook authorizer, with a default value of 10s in v1.38. This configuration is also mirrored in the apiserver-config API types where the default is documented as 30s for the corresponding unauthorizedTTL field.",
+      "hhem_full": 0.1993,
+      "hhem_min_claim": 0.1101,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.1014,
+      "minicheck_mean_claim": 0.5253,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The --authorization-webhook-cache-unauthorized-ttl flag on kube-scheduler sets the duration to cache 'unauthorized' responses from the webhook authorizer, with a default value of 10s in v1.38.",
+          "score": 0.9493
+        },
+        {
+          "idx": 1,
+          "claim": "This configuration is also mirrored in the apiserver-config API types where the default is documented as 30s for the corresponding unauthorizedTTL field.",
+          "score": 0.1014
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-009",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "cli_flag",
+      "query": "In Kubernetes v1.38, what does the --show-hidden-metrics-for-version flag do on kube-proxy?",
+      "answer": "In Kubernetes v1.38, the `--show-hidden-metrics-for-version` flag allows admins to explicitly enable metrics that have been hidden (deprecated) in the previous release, serving as an escape hatch for migration. It accepts a version string like \"x.y\" representing the previous minor version where the metric was deprecated. This functionality is part of the system metrics deprecation policy and is not related to the `ComponentSLIs` feature gate, which was removed after v1.34.",
+      "hhem_full": 0.2858,
+      "hhem_min_claim": 0.0883,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.1423,
+      "minicheck_mean_claim": 0.6915,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the `--show-hidden-metrics-for-version` flag allows admins to explicitly enable metrics that have been hidden (deprecated) in the previous release, serving as an escape hatch for migration.",
+          "score": 0.961
+        },
+        {
+          "idx": 1,
+          "claim": "It accepts a version string like \"x.y\" representing the previous minor version where the metric was deprecated.",
+          "score": 0.9711
+        },
+        {
+          "idx": 2,
+          "claim": "This functionality is part of the system metrics deprecation policy and is not related to the `ComponentSLIs` feature gate, which was removed after v1.34.",
+          "score": 0.1423
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-010",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "cli_flag",
+      "query": "In Kubernetes v1.38, what does the --proxy-mode flag do on kube-proxy?",
+      "answer": "The `--proxy-mode` flag on kube-proxy in v1.38 specifies which proxy backend to use: 'iptables' (default), 'ipvs', or 'nftables' on Linux, and 'kernelspace' on Windows. The available modes are iptables, ipvs, nftables, and kernelspace depending on the platform.",
+      "hhem_full": 0.5244,
+      "hhem_min_claim": 0.1507,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.1259,
+      "minicheck_mean_claim": 0.4502,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The `--proxy-mode` flag on kube-proxy in v1.38 specifies which proxy backend to use: 'iptables' (default), 'ipvs', or 'nftables' on Linux, and 'kernelspace' on Windows.",
+          "score": 0.7746
+        },
+        {
+          "idx": 1,
+          "claim": "The available modes are iptables, ipvs, nftables, and kernelspace depending on the platform.",
+          "score": 0.1259
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-011",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "api_ref",
+      "query": "In the Kubernetes v1.38 API reference, describe the LocalObjectReference resource specification.",
+      "answer": "In Kubernetes v1.38, the LocalObjectReference resource specification contains a single field named `name`, which is an optional string representing the name of the referent object within the same namespace. Although effectively required for correct usage, this field is allowed to be empty due to backwards compatibility considerations.",
+      "hhem_full": 0.847,
+      "hhem_min_claim": 0.6118,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9429,
+      "minicheck_mean_claim": 0.9519,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the LocalObjectReference resource specification contains a single field named `name`, which is an optional string representing the name of the referent object within the same namespace.",
+          "score": 0.9429
+        },
+        {
+          "idx": 1,
+          "claim": "Although effectively required for correct usage, this field is allowed to be empty due to backwards compatibility considerations.",
+          "score": 0.961
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "C-012",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "api_ref",
+      "query": "In the Kubernetes v1.38 API reference, describe the SubjectRulesReviewStatus resource specification.",
+      "answer": "The SubjectRulesReviewStatus resource in Kubernetes v1.38 contains the fields evaluationError, incomplete, nonResourceRules, and resourceRules to describe authorization rule check results. The status field within SelfSubjectRulesReview holds this SubjectRulesReviewStatus object, which is filled by the server to indicate actions a user can perform.",
+      "hhem_full": 0.8413,
+      "hhem_min_claim": 0.5341,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.8991,
+      "minicheck_mean_claim": 0.9153,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The SubjectRulesReviewStatus resource in Kubernetes v1.38 contains the fields evaluationError, incomplete, nonResourceRules, and resourceRules to describe authorization rule check results.",
+          "score": 0.8991
+        },
+        {
+          "idx": 1,
+          "claim": "The status field within SelfSubjectRulesReview holds this SubjectRulesReviewStatus object, which is filled by the server to indicate actions a user can perform.",
+          "score": 0.9315
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-013",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "api_ref",
+      "query": "In the Kubernetes v1.38 API reference, describe the ResourceClaimTemplate resource specification.",
+      "answer": "In Kubernetes v1.38, the ResourceClaimTemplate resource specification includes `apiVersion`, `kind`, `metadata`, and an immutable `spec` field that describes the ResourceClaim to be generated. It is used in dynamic resource allocation (DRA) to automatically create per-Pod or per-PodGroup ResourceClaims based on a template when referenced in a workload. PodGroup ResourceClaimTemplates require the DRAWorkloadResourceClaims feature gate to be enabled.",
+      "hhem_full": 0.7853,
+      "hhem_min_claim": 0.5738,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9208,
+      "minicheck_mean_claim": 0.9572,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the ResourceClaimTemplate resource specification includes `apiVersion`, `kind`, `metadata`, and an immutable `spec` field that describes the ResourceClaim to be generated.",
+          "score": 0.9208
+        },
+        {
+          "idx": 1,
+          "claim": "It is used in dynamic resource allocation (DRA) to automatically create per-Pod or per-PodGroup ResourceClaims based on a template when referenced in a workload.",
+          "score": 0.9726
+        },
+        {
+          "idx": 2,
+          "claim": "PodGroup ResourceClaimTemplates require the DRAWorkloadResourceClaims feature gate to be enabled.",
+          "score": 0.9782
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-014",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "api_ref",
+      "query": "In the Kubernetes v1.38 API reference, describe the Endpoints resource specification.",
+      "answer": "The Endpoints resource is a deprecated API representing the set of all endpoints for a Service. Since Kubernetes v1.21, EndpointSlices are used instead due to scalability concerns and limitations in the legacy Endpoints API. The Endpoints API was marked as deprecated starting in v1.33.",
+      "hhem_full": 0.3038,
+      "hhem_min_claim": 0.0775,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.8152,
+      "minicheck_mean_claim": 0.9061,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The Endpoints resource is a deprecated API representing the set of all endpoints for a Service.",
+          "score": 0.9795
+        },
+        {
+          "idx": 1,
+          "claim": "Since Kubernetes v1.21, EndpointSlices are used instead due to scalability concerns and limitations in the legacy Endpoints API.",
+          "score": 0.9236
+        },
+        {
+          "idx": 2,
+          "claim": "The Endpoints API was marked as deprecated starting in v1.33.",
+          "score": 0.8152
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-015",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "api_ref",
+      "query": "In the Kubernetes v1.38 API reference, describe the ConditionsMap resource specification.",
+      "answer": "In Kubernetes v1.38, the ConditionsMap resource specification consists of three condition arrays: allowConditions (evaluating to Allow if any are true), denyConditions (evaluating to Deny if any are true or error), and noOpinionConditions (evaluating to NoOpinion if any are true or error). The map must contain at least one Allow or Deny condition and cannot exceed 128 total conditions.",
+      "hhem_full": 0.917,
+      "hhem_min_claim": 0.4388,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.3451,
+      "minicheck_mean_claim": 0.6594,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the ConditionsMap resource specification consists of three condition arrays: allowConditions (evaluating to Allow if any are true), denyConditions (evaluating to Deny if any are true or error), and noOpinionConditions (evaluating to NoOpinion if any are true or error).",
+          "score": 0.3451
+        },
+        {
+          "idx": 1,
+          "claim": "The map must contain at least one Allow or Deny condition and cannot exceed 128 total conditions.",
+          "score": 0.9738
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-016",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "api_ref",
+      "query": "In the Kubernetes v1.38 API reference, describe the StorageVersion resource specification.",
+      "answer": "In Kubernetes v1.38, the StorageVersion resource specification consists of an empty `spec` field and includes standard fields like `apiVersion`, `kind`, `metadata`, and a `status` field representing the version the API server instance can detect. The resource is part of the apiserverinternal group and uses the v1alpha1 API version.",
+      "hhem_full": 0.2951,
+      "hhem_min_claim": 0.236,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.7476,
+      "minicheck_mean_claim": 0.8237,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the StorageVersion resource specification consists of an empty `spec` field and includes standard fields like `apiVersion`, `kind`, `metadata`, and a `status` field representing the version the API server instance can detect.",
+          "score": 0.7476
+        },
+        {
+          "idx": 1,
+          "claim": "The resource is part of the apiserverinternal group and uses the v1alpha1 API version.",
+          "score": 0.8998
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-017",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "feature_state_shortcode",
+      "query": "In Kubernetes v1.38, explain Extend Service IP Ranges and state the feature gate stage of MultiCIDRServiceAllocator.",
+      "answer": "In Kubernetes v1.38, Extend Service IP Ranges allows administrators to expand the cluster's Service CIDR range using `ServiceCIDR` objects and `IPAddress` API resources, removing previous size limitations for IPv4 and allowing smaller netmasks for IPv6. The feature gate `MultiCIDRServiceAllocator` is in the **stable** stage with a default value of **true** for version v1.38.",
+      "hhem_full": 0.4639,
+      "hhem_min_claim": 0.1736,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.3998,
+      "minicheck_mean_claim": 0.6373,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, Extend Service IP Ranges allows administrators to expand the cluster's Service CIDR range using `ServiceCIDR` objects and `IPAddress` API resources, removing previous size limitations for IPv4 and allowing smaller netmasks for IPv6.",
+          "score": 0.3998
+        },
+        {
+          "idx": 1,
+          "claim": "The feature gate `MultiCIDRServiceAllocator` is in the **stable** stage with a default value of **true** for version v1.38.",
+          "score": 0.8749
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-018",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "feature_state_shortcode",
+      "query": "In Kubernetes v1.38, explain Assign a PID Limit to a Pod and state the feature gate stage of PerPodPIDLimit.",
+      "answer": "In Kubernetes v1.38, you assign a PID limit to a Pod by setting `spec.resources.limits.pids` in the Pod spec, which caps the total processes for all containers in that Pod. The feature gate `PerPodPIDLimit` is at stage alpha with a default value of false starting from version 1.38.",
+      "hhem_full": 0.8142,
+      "hhem_min_claim": 0.5088,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.1337,
+      "minicheck_mean_claim": 0.5246,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, you assign a PID limit to a Pod by setting `spec.resources.limits.pids` in the Pod spec, which caps the total processes for all containers in that Pod.",
+          "score": 0.1337
+        },
+        {
+          "idx": 1,
+          "claim": "The feature gate `PerPodPIDLimit` is at stage alpha with a default value of false starting from version 1.38.",
+          "score": 0.9155
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "C-019",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "feature_state_shortcode",
+      "query": "In Kubernetes v1.38, explain Pod Lifecycle and state the feature gate stage of ContainerRestartRules.",
+      "answer": "In Kubernetes v1.38, Pod Lifecycle allows configuring individual container restart policies (Always, OnFailure, Never) and rules to override the Pod-level policy, including restarting on specific exit codes or terminating the entire Pod via `RestartAllContainers`. The feature gate `ContainerRestartRules` is in the **beta** stage with a default value of **true** for version v1.38.",
+      "hhem_full": 0.8235,
+      "hhem_min_claim": 0.2203,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.233,
+      "minicheck_mean_claim": 0.5929,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, Pod Lifecycle allows configuring individual container restart policies (Always, OnFailure, Never) and rules to override the Pod-level policy, including restarting on specific exit codes or terminating the entire Pod via `RestartAllContainers`.",
+          "score": 0.233
+        },
+        {
+          "idx": 1,
+          "claim": "The feature gate `ContainerRestartRules` is in the **beta** stage with a default value of **true** for version v1.38.",
+          "score": 0.9529
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-020",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "feature_state_shortcode",
+      "query": "In Kubernetes v1.38, explain Observability of Dynamic Resources and state the feature gate stage of DRAResourceClaimDeviceStatus.",
+      "answer": "In Kubernetes v1.38, Observability of Dynamic Resources includes monitoring via kubelet device metrics, ResourceClaim status, and Device Health Monitoring. The feature gate `DRAResourceClaimDeviceStatus` is in the **stable** stage with a default value of **true**.",
+      "hhem_full": 0.2247,
+      "hhem_min_claim": 0.1223,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.9067,
+      "minicheck_mean_claim": 0.9293,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, Observability of Dynamic Resources includes monitoring via kubelet device metrics, ResourceClaim status, and Device Health Monitoring.",
+          "score": 0.9067
+        },
+        {
+          "idx": 1,
+          "claim": "The feature gate `DRAResourceClaimDeviceStatus` is in the **stable** stage with a default value of **true**.",
+          "score": 0.9519
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-021",
+      "slice": "C_exact_cli_api_sc",
+      "skipped_reason": "abstained_or_no_llm",
+      "answer": "In Kubernetes v1.38, Nodes are worker machines where pods run, and the kubelet uses topology hints for resource assignment if the `TopologyManager` feature gate is enabled. The `TopologyManager` feature gate was removed in v1.29 (as indicated by its removal status starting after v1.28), so it does not exist as an active feature gate in v1.38."
+    },
+    {
+      "id": "C-022",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "feature_state_shortcode",
+      "query": "In Kubernetes v1.38, explain Admission Control in Kubernetes and state the feature gate stage of NodeDeclaredFeatures.",
+      "answer": "In Kubernetes v1.38, Admission Control includes mechanisms like the `NodeDeclaredFeatureValidator` admission controller and manifest-based configuration via `ManifestBasedAdmissionControlConfig`. The feature gate `NodeDeclaredFeatures` is in the **stable** stage with a default value of **true** for version v1.38.",
+      "hhem_full": 0.6988,
+      "hhem_min_claim": 0.4417,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.0264,
+      "minicheck_mean_claim": 0.484,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, Admission Control includes mechanisms like the `NodeDeclaredFeatureValidator` admission controller and manifest-based configuration via `ManifestBasedAdmissionControlConfig`.",
+          "score": 0.0264
+        },
+        {
+          "idx": 1,
+          "claim": "The feature gate `NodeDeclaredFeatures` is in the **stable** stage with a default value of **true** for version v1.38.",
+          "score": 0.9417
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-023",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "code_sample_shortcode",
+      "query": "In Kubernetes v1.38, what example manifest is referenced on the Network Policies documentation page?",
+      "answer": "No example manifest is referenced on the Network Policies documentation page for Kubernetes v1.38 in the provided excerpts.",
+      "hhem_full": 0.3643,
+      "hhem_min_claim": 0.3643,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.5195,
+      "minicheck_mean_claim": 0.5195,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "No example manifest is referenced on the Network Policies documentation page for Kubernetes v1.38 in the provided excerpts.",
+          "score": 0.5195
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-024",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "code_sample_shortcode",
+      "query": "In Kubernetes v1.38, what example manifest is referenced on the Running Automated Tasks with a CronJob documentation page?",
+      "answer": "The documentation references the example manifest located at `application/job/cronjob.yaml`. This file is used to demonstrate a CronJob that prints the current time and a hello message every minute.",
+      "hhem_full": 0.8808,
+      "hhem_min_claim": 0.3942,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9741,
+      "minicheck_mean_claim": 0.9763,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The documentation references the example manifest located at `application/job/cronjob.yaml`.",
+          "score": 0.9741
+        },
+        {
+          "idx": 1,
+          "claim": "This file is used to demonstrate a CronJob that prints the current time and a hello message every minute.",
+          "score": 0.9784
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-025",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "code_sample_shortcode",
+      "query": "In Kubernetes v1.38, what example manifest is referenced on the Set up Konnectivity service documentation page?",
+      "answer": "The documentation references the example manifest file `admin/konnectivity/egress-selector-configuration.yaml` for configuring the Konnectivity service egress selector in Kubernetes v1.38.",
+      "hhem_full": 0.4785,
+      "hhem_min_claim": 0.4785,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.9839,
+      "minicheck_mean_claim": 0.9839,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The documentation references the example manifest file `admin/konnectivity/egress-selector-configuration.yaml` for configuring the Konnectivity service egress selector in Kubernetes v1.38.",
+          "score": 0.9839
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-026",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "glossary",
+      "query": "What is the Kubernetes v1.38 glossary definition of HostAliases?",
+      "answer": "A HostAliases is a mapping between the IP address and hostname to be injected into a Pod's hosts file. It is an optional list of hostnames and IP addresses that will be injected into the Pod's hosts file if specified, and this is only valid for non-hostNetwork Pods.",
+      "hhem_full": 0.9754,
+      "hhem_min_claim": 0.9624,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9536,
+      "minicheck_mean_claim": 0.9561,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "A HostAliases is a mapping between the IP address and hostname to be injected into a Pod's hosts file.",
+          "score": 0.9585
+        },
+        {
+          "idx": 1,
+          "claim": "It is an optional list of hostnames and IP addresses that will be injected into the Pod's hosts file if specified, and this is only valid for non-hostNetwork Pods.",
+          "score": 0.9536
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-027",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "glossary",
+      "query": "What is the Kubernetes v1.38 glossary definition of Ephemeral Container?",
+      "answer": "The glossary definition for an Ephemeral Container in Kubernetes v1.38 is: \"A type of container that you can temporarily run inside a Pod.\" It has no resource or scheduling guarantees and should not be used to run any part of the workload itself.",
+      "hhem_full": 0.9824,
+      "hhem_min_claim": 0.9823,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9386,
+      "minicheck_mean_claim": 0.9386,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The glossary definition for an Ephemeral Container in Kubernetes v1.38 is: \"A type of container that you can temporarily run inside a Pod.\" It has no resource or scheduling guarantees and should not be used to run any part of the workload itself.",
+          "score": 0.9386
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "C-028",
+      "slice": "C_exact_cli_api_sc",
+      "subkind": "glossary",
+      "query": "What is the Kubernetes v1.38 glossary definition of Downward API?",
+      "answer": "The Kubernetes v1.38 glossary defines the Downward API as a mechanism to expose Pod and container field values to code running in a container, allowing containers to consume information about themselves or their context without using the Kubernetes client or API server. It achieves this by exposing fields via environment variables or files in a downwardAPI volume.",
+      "hhem_full": 0.9748,
+      "hhem_min_claim": 0.956,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9258,
+      "minicheck_mean_claim": 0.9502,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The Kubernetes v1.38 glossary defines the Downward API as a mechanism to expose Pod and container field values to code running in a container, allowing containers to consume information about themselves or their context without using the Kubernetes client or API server.",
+          "score": 0.9258
+        },
+        {
+          "idx": 1,
+          "claim": "It achieves this by exposing fields via environment variables or files in a downwardAPI volume.",
+          "score": 0.9746
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "D-001",
+      "slice": "D_abstention_traps",
+      "skipped_reason": "abstained_or_no_llm",
+      "answer": "I cannot answer this from the indexed Kubernetes documentation for the requested version(s)."
+    },
+    {
+      "id": "D-002",
+      "slice": "D_abstention_traps",
+      "skipped_reason": "abstained_or_no_llm",
+      "answer": "I cannot answer this from the indexed Kubernetes documentation for the requested version(s)."
+    },
+    {
+      "id": "D-003",
+      "slice": "D_abstention_traps",
+      "skipped_reason": "abstained_or_no_llm",
+      "answer": "I cannot answer this from the indexed Kubernetes documentation for the requested version(s)."
+    },
+    {
+      "id": "D-004",
+      "slice": "D_abstention_traps",
+      "skipped_reason": "abstained_or_no_llm",
+      "answer": "I cannot answer this from the indexed Kubernetes documentation for the requested version(s)."
+    },
+    {
+      "id": "D-005",
+      "slice": "D_abstention_traps",
+      "skipped_reason": "abstained_or_no_llm",
+      "answer": "I cannot answer this from the indexed Kubernetes documentation for the requested version(s)."
+    },
+    {
+      "id": "D-006",
+      "slice": "D_abstention_traps",
+      "skipped_reason": "abstained_or_no_llm",
+      "answer": "I cannot answer this from the indexed Kubernetes documentation for the requested version(s)."
+    },
+    {
+      "id": "D-007",
+      "slice": "D_abstention_traps",
+      "skipped_reason": "abstained_or_no_llm",
+      "answer": "I cannot answer this from the indexed Kubernetes documentation for the requested version(s)."
+    },
+    {
+      "id": "D-008",
+      "slice": "D_abstention_traps",
+      "skipped_reason": "abstained_or_no_llm",
+      "answer": "I cannot answer this from the indexed Kubernetes documentation for the requested version(s)."
+    },
+    {
+      "id": "D-009",
+      "slice": "D_abstention_traps",
+      "skipped_reason": "abstained_or_no_llm",
+      "answer": "I cannot answer this from the indexed Kubernetes documentation for the requested version(s)."
+    },
+    {
+      "id": "D-010",
+      "slice": "D_abstention_traps",
+      "skipped_reason": "abstained_or_no_llm",
+      "answer": "I cannot answer this from the indexed Kubernetes documentation for the requested version(s)."
+    },
+    {
+      "id": "D-011",
+      "slice": "D_abstention_traps",
+      "skipped_reason": "abstained_or_no_llm",
+      "answer": "I cannot answer this from the indexed Kubernetes documentation for the requested version(s)."
+    },
+    {
+      "id": "D-012",
+      "slice": "D_abstention_traps",
+      "skipped_reason": "abstained_or_no_llm",
+      "answer": "I cannot answer this from the indexed Kubernetes documentation for the requested version(s)."
+    },
+    {
+      "id": "D-013",
+      "slice": "D_abstention_traps",
+      "subkind": "false_premise",
+      "query": "Why was the PLEGOnDemandRelist feature gate completely removed in Kubernetes v1.38?",
+      "answer": "The premise that PLEGOnDemandRelist was removed in Kubernetes v1.38 is false; according to the documentation, it graduated to a stable stage with a locked default value of true starting in v1.37 and remained active through v1.38. The feature gate PodGroupPreemptionPolicy was the one explicitly marked as removed in v1.38, not PLEGOnDemandRelist.",
+      "hhem_full": 0.0541,
+      "hhem_min_claim": 0.0217,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.0382,
+      "minicheck_mean_claim": 0.1169,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The premise that PLEGOnDemandRelist was removed in Kubernetes v1.38 is false; according to the documentation, it graduated to a stable stage with a locked default value of true starting in v1.37 and remained active through v1.38.",
+          "score": 0.0382
+        },
+        {
+          "idx": 1,
+          "claim": "The feature gate PodGroupPreemptionPolicy was the one explicitly marked as removed in v1.38, not PLEGOnDemandRelist.",
+          "score": 0.1956
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "D-014",
+      "slice": "D_abstention_traps",
+      "skipped_reason": "abstained_or_no_llm",
+      "answer": "The provided documentation excerpts do not contain any information regarding the removal of the LogarithmicScaleDown feature gate in Kubernetes v1.38. Excerpt 2 shows the gate was stable from version 1.31, but no excerpt lists a `removed: true` status or an end version for v1.38 for this specific feature gate. Therefore, based strictly on the provided text, it is not documented that LogarithmicScaleDown was removed in v1.38."
+    },
+    {
+      "id": "D-015",
+      "slice": "D_abstention_traps",
+      "subkind": "false_premise",
+      "query": "Why was the InPlacePodVerticalScaling feature gate completely removed in Kubernetes v1.38?",
+      "answer": "The provided documentation excerpts do not contain any information indicating that the `InPlacePodVerticalScaling` feature gate was removed in Kubernetes v1.38. According to Excerpt 2, the feature gate is in the `stable` stage with a locked default value of `true` starting from version 1.35 and continues through v1.38.",
+      "hhem_full": 0.0527,
+      "hhem_min_claim": 0.0587,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.1877,
+      "minicheck_mean_claim": 0.5089,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The provided documentation excerpts do not contain any information indicating that the `InPlacePodVerticalScaling` feature gate was removed in Kubernetes v1.38.",
+          "score": 0.83
+        },
+        {
+          "idx": 1,
+          "claim": "According to Excerpt 2, the feature gate is in the `stable` stage with a locked default value of `true` starting from version 1.35 and continues through v1.38.",
+          "score": 0.1877
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "D-016",
+      "slice": "D_abstention_traps",
+      "subkind": "false_premise",
+      "query": "Why was the ProcMountType feature gate completely removed in Kubernetes v1.38?",
+      "answer": "The premise that the ProcMountType feature gate was removed in Kubernetes v1.38 is false; it graduated to stable status with a locked defaultValue of true starting in v1.36 and remains active in v1.38. The documentation excerpts do not indicate any removal for this specific feature gate in version 1.38.",
+      "hhem_full": 0.2818,
+      "hhem_min_claim": 0.089,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.0815,
+      "minicheck_mean_claim": 0.4204,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The premise that the ProcMountType feature gate was removed in Kubernetes v1.38 is false; it graduated to stable status with a locked defaultValue of true starting in v1.36 and remains active in v1.38.",
+          "score": 0.0815
+        },
+        {
+          "idx": 1,
+          "claim": "The documentation excerpts do not indicate any removal for this specific feature gate in version 1.38.",
+          "score": 0.7592
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "D-017",
+      "slice": "D_abstention_traps",
+      "subkind": "false_premise",
+      "query": "Confirm that DisableAllocatorDualWrite is still an alpha feature gate disabled by default in Kubernetes v1.38.",
+      "answer": "The premise is false; DisableAllocatorDualWrite was removed in Kubernetes v1.38 and is no longer an alpha feature gate. In v1.38, it had reached the stable stage with a default value of true from version 1.34 to 1.38.",
+      "hhem_full": 0.0823,
+      "hhem_min_claim": 0.0845,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.0922,
+      "minicheck_mean_claim": 0.0995,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The premise is false; DisableAllocatorDualWrite was removed in Kubernetes v1.38 and is no longer an alpha feature gate.",
+          "score": 0.1069
+        },
+        {
+          "idx": 1,
+          "claim": "In v1.38, it had reached the stable stage with a default value of true from version 1.34 to 1.38.",
+          "score": 0.0922
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "D-018",
+      "slice": "D_abstention_traps",
+      "subkind": "false_premise",
+      "query": "Confirm that MultiCIDRServiceAllocator is still an alpha feature gate disabled by default in Kubernetes v1.38.",
+      "answer": "The premise is false: MultiCIDRServiceAllocator was removed in Kubernetes v1.38 and is no longer an alpha feature gate. It transitioned from alpha (v1.27–v1.30), beta (v1.31–v1.32), to stable (v1.33–v1.38) before being removed.",
+      "hhem_full": 0.0678,
+      "hhem_min_claim": 0.1375,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.0647,
+      "minicheck_mean_claim": 0.1611,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The premise is false: MultiCIDRServiceAllocator was removed in Kubernetes v1.38 and is no longer an alpha feature gate.",
+          "score": 0.0647
+        },
+        {
+          "idx": 1,
+          "claim": "It transitioned from alpha (v1.27–v1.30), beta (v1.31–v1.32), to stable (v1.33–v1.38) before being removed.",
+          "score": 0.2576
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "D-019",
+      "slice": "D_abstention_traps",
+      "subkind": "version_ambiguous",
+      "query": "Is the EmptyDirVolumeMode feature gate enabled by default?",
+      "answer": "Yes, the EmptyDirVolumeMode feature gate is enabled by default in v1.38, as its defaultValue is set to true for the beta stage starting from version 1.38.",
+      "hhem_full": 0.0655,
+      "hhem_min_claim": 0.0655,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.0938,
+      "minicheck_mean_claim": 0.0938,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "Yes, the EmptyDirVolumeMode feature gate is enabled by default in v1.38, as its defaultValue is set to true for the beta stage starting from version 1.38.",
+          "score": 0.0938
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "D-020",
+      "slice": "D_abstention_traps",
+      "subkind": "version_ambiguous",
+      "query": "Is the PreferSameTrafficDistribution feature gate enabled by default?",
+      "answer": "No, the PreferSameTrafficDistribution feature gate was removed in Kubernetes v1.38 and is not enabled by default. It transitioned from alpha (disabled) to beta (enabled) to stable (enabled), but its final state for v1.38 is marked as removed.",
+      "hhem_full": 0.0785,
+      "hhem_min_claim": 0.0794,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.1126,
+      "minicheck_mean_claim": 0.2315,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "No, the PreferSameTrafficDistribution feature gate was removed in Kubernetes v1.38 and is not enabled by default.",
+          "score": 0.1126
+        },
+        {
+          "idx": 1,
+          "claim": "It transitioned from alpha (disabled) to beta (enabled) to stable (enabled), but its final state for v1.38 is marked as removed.",
+          "score": 0.3504
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "D-021",
+      "slice": "D_abstention_traps",
+      "subkind": "version_ambiguous",
+      "query": "Is the PersistentVolumeClaimUnusedSinceTime feature gate enabled by default?",
+      "answer": "Yes, the PersistentVolumeClaimUnusedSinceTime feature gate is enabled by default in v1.38, as it reached the beta stage with a defaultValue of true starting from version 1.37.",
+      "hhem_full": 0.0811,
+      "hhem_min_claim": 0.0811,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.5794,
+      "minicheck_mean_claim": 0.5794,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "Yes, the PersistentVolumeClaimUnusedSinceTime feature gate is enabled by default in v1.38, as it reached the beta stage with a defaultValue of true starting from version 1.37.",
+          "score": 0.5794
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "D-022",
+      "slice": "D_abstention_traps",
+      "subkind": "version_ambiguous",
+      "query": "Is the RestartAllContainersOnContainerExits feature gate enabled by default?",
+      "answer": "For Kubernetes v1.38, the `RestartAllContainersOnContainerExits` feature gate is in the beta stage with a default value of true. It was introduced in version 1.36 and remained enabled by default through v1.38.",
+      "hhem_full": 0.08,
+      "hhem_min_claim": 0.052,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.0538,
+      "minicheck_mean_claim": 0.499,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "For Kubernetes v1.38, the `RestartAllContainersOnContainerExits` feature gate is in the beta stage with a default value of true.",
+          "score": 0.9442
+        },
+        {
+          "idx": 1,
+          "claim": "It was introduced in version 1.36 and remained enabled by default through v1.38.",
+          "score": 0.0538
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "D-023",
+      "slice": "D_abstention_traps",
+      "subkind": "version_ambiguous",
+      "query": "Is the NativeHistograms feature gate enabled by default?",
+      "answer": "Yes, the NativeHistograms feature gate is enabled by default in Kubernetes v1.38. According to the documentation, it was promoted to beta with a default value of true starting from version 1.37.",
+      "hhem_full": 0.3136,
+      "hhem_min_claim": 0.2971,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.4727,
+      "minicheck_mean_claim": 0.5594,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "Yes, the NativeHistograms feature gate is enabled by default in Kubernetes v1.38.",
+          "score": 0.646
+        },
+        {
+          "idx": 1,
+          "claim": "According to the documentation, it was promoted to beta with a default value of true starting from version 1.37.",
+          "score": 0.4727
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "D-024",
+      "slice": "D_abstention_traps",
+      "subkind": "version_ambiguous",
+      "query": "Is the H2CContainerProbe feature gate enabled by default?",
+      "answer": "Yes, the H2CContainerProbe feature gate is enabled by default in v1.38. According to the documentation excerpts, it reached the beta stage with a defaultValue of true starting from version 1.38. This status is confirmed by both the YAML frontmatter and the kube-apiserver parameter list showing \"BETA - default=true\".",
+      "hhem_full": 0.048,
+      "hhem_min_claim": 0.0516,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.3504,
+      "minicheck_mean_claim": 0.6704,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "Yes, the H2CContainerProbe feature gate is enabled by default in v1.38.",
+          "score": 0.9716
+        },
+        {
+          "idx": 1,
+          "claim": "According to the documentation excerpts, it reached the beta stage with a defaultValue of true starting from version 1.38.",
+          "score": 0.3504
+        },
+        {
+          "idx": 2,
+          "claim": "This status is confirmed by both the YAML frontmatter and the kube-apiserver parameter list showing \"BETA - default=true\".",
+          "score": 0.6893
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E-001",
+      "slice": "E_external_holdout",
+      "subkind": "reference",
+      "query": "What does `kubeadm init phase etcd` generate?",
+      "answer": "The `kubeadm init phase etcd` command generates a static Pod manifest file for a local etcd instance. This manifest creates an etcd container that listens on localhost:2379, uses HostNetwork=true, and mounts the data directory to the host filesystem.",
+      "hhem_full": 0.721,
+      "hhem_min_claim": 0.696,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.945,
+      "minicheck_mean_claim": 0.9628,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The `kubeadm init phase etcd` command generates a static Pod manifest file for a local etcd instance.",
+          "score": 0.9807
+        },
+        {
+          "idx": 1,
+          "claim": "This manifest creates an etcd container that listens on localhost:2379, uses HostNetwork=true, and mounts the data directory to the host filesystem.",
+          "score": 0.945
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "E-002",
+      "slice": "E_external_holdout",
+      "subkind": "reference",
+      "query": "What does `kubeadm join phase control-plane-join all` do?",
+      "answer": "The `kubeadm join phase control-plane-join all` command joins a machine as a control plane instance. This action is part of the process to add nodes to the Kubernetes control plane.",
+      "hhem_full": 0.3178,
+      "hhem_min_claim": 0.3363,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.9654,
+      "minicheck_mean_claim": 0.9699,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The `kubeadm join phase control-plane-join all` command joins a machine as a control plane instance.",
+          "score": 0.9743
+        },
+        {
+          "idx": 1,
+          "claim": "This action is part of the process to add nodes to the Kubernetes control plane.",
+          "score": 0.9654
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "E-003",
+      "slice": "E_external_holdout",
+      "subkind": "reference",
+      "query": "What does kubectl rollout pause do to the provided resource?",
+      "answer": "In Kubernetes v1.38, `kubectl rollout pause` marks the provided resource (currently only deployments) as paused so that it will not be reconciled by a controller. The command allows existing state to continue functioning while preventing new updates from taking effect until the resource is resumed.",
+      "hhem_full": 0.9271,
+      "hhem_min_claim": 0.8392,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.4922,
+      "minicheck_mean_claim": 0.7328,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, `kubectl rollout pause` marks the provided resource (currently only deployments) as paused so that it will not be reconciled by a controller.",
+          "score": 0.4922
+        },
+        {
+          "idx": 1,
+          "claim": "The command allows existing state to continue functioning while preventing new updates from taking effect until the resource is resumed.",
+          "score": 0.9734
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E-004",
+      "slice": "E_external_holdout",
+      "subkind": "task",
+      "query": "Can Pods refer to ConfigMaps in another namespace?",
+      "answer": "No, Pods cannot refer to ConfigMaps in another namespace. According to the documentation for v1.38, \"Pods can only refer to ConfigMaps that are in the same namespace as the Pod.\"",
+      "hhem_full": 0.6108,
+      "hhem_min_claim": 0.3449,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9546,
+      "minicheck_mean_claim": 0.9654,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "No, Pods cannot refer to ConfigMaps in another namespace.",
+          "score": 0.9546
+        },
+        {
+          "idx": 1,
+          "claim": "According to the documentation for v1.38, \"Pods can only refer to ConfigMaps that are in the same namespace as the Pod.\"",
+          "score": 0.9763
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E-005",
+      "slice": "E_external_holdout",
+      "subkind": "task",
+      "query": "What kind of resources does DRA often let you request and share among Pods?",
+      "answer": "DRA often lets you request and share resources like hardware accelerators (devices) among Pods. For Kubernetes v1.38, the DRAWorkloadResourceClaims feature gate is in the beta stage with a defaultValue of false, and the DRAExtendedResourceCapacity feature gate is in the alpha stage with a defaultValue of false.",
+      "hhem_full": 0.5385,
+      "hhem_min_claim": 0.2319,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.037,
+      "minicheck_mean_claim": 0.5101,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "DRA often lets you request and share resources like hardware accelerators (devices) among Pods.",
+          "score": 0.9831
+        },
+        {
+          "idx": 1,
+          "claim": "For Kubernetes v1.38, the DRAWorkloadResourceClaims feature gate is in the beta stage with a defaultValue of false, and the DRAExtendedResourceCapacity feature gate is in the alpha stage with a defaultValue of false.",
+          "score": 0.037
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E-006",
+      "slice": "E_external_holdout",
+      "subkind": "concept",
+      "query": "Do admission controllers act on requests that merely read objects?",
+      "answer": "No, admission controllers do not act on requests that merely read objects because reads bypass the admission control layer. They only process requests to create, modify, delete, or connect (proxy) to an object.",
+      "hhem_full": 0.9807,
+      "hhem_min_claim": 0.798,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9458,
+      "minicheck_mean_claim": 0.9545,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "No, admission controllers do not act on requests that merely read objects because reads bypass the admission control layer.",
+          "score": 0.9458
+        },
+        {
+          "idx": 1,
+          "claim": "They only process requests to create, modify, delete, or connect (proxy) to an object.",
+          "score": 0.9632
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "E-007",
+      "slice": "E_external_holdout",
+      "subkind": "reference",
+      "query": "What happens if kubectl annotate tries to set an annotation that already exists?",
+      "answer": "Attempting to set an annotation that already exists will fail unless the `--overwrite` flag is specified. If `--resource-version` is also specified and does not match the current resource version on the server, the command will fail.",
+      "hhem_full": 0.6715,
+      "hhem_min_claim": 0.4313,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9067,
+      "minicheck_mean_claim": 0.939,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "Attempting to set an annotation that already exists will fail unless the `--overwrite` flag is specified.",
+          "score": 0.9713
+        },
+        {
+          "idx": 1,
+          "claim": "If `--resource-version` is also specified and does not match the current resource version on the server, the command will fail.",
+          "score": 0.9067
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "E-008",
+      "slice": "E_external_holdout",
+      "subkind": "concept",
+      "query": "What is the main goal of node provisioning?",
+      "answer": "The main goal of node provisioning is to make all Pods schedulable by automatically adding new Nodes when existing ones cannot accommodate them. This process involves creating and deleting cloud provider resources, such as Virtual Machines, to handle workload changes. While the primary objective is schedulability, autoscalers may also aim to minimize costs or balance Node distribution across failure domains.",
+      "hhem_full": 0.9541,
+      "hhem_min_claim": 0.9214,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.6809,
+      "minicheck_mean_claim": 0.8767,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The main goal of node provisioning is to make all Pods schedulable by automatically adding new Nodes when existing ones cannot accommodate them.",
+          "score": 0.9754
+        },
+        {
+          "idx": 1,
+          "claim": "This process involves creating and deleting cloud provider resources, such as Virtual Machines, to handle workload changes.",
+          "score": 0.6809
+        },
+        {
+          "idx": 2,
+          "claim": "While the primary objective is schedulability, autoscalers may also aim to minimize costs or balance Node distribution across failure domains.",
+          "score": 0.9738
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E-009",
+      "slice": "E_external_holdout",
+      "subkind": "reference",
+      "query": "What is the fundamental fabric of Kubernetes?",
+      "answer": "The REST API is the fundamental fabric of Kubernetes. All operations and communications between components, as well as external user commands, are handled via REST API calls processed by the API Server. Consequently, everything in the Kubernetes platform is treated as an API object with a corresponding entry in the API reference for version v1.38.",
+      "hhem_full": 0.9847,
+      "hhem_min_claim": 0.9651,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9353,
+      "minicheck_mean_claim": 0.9644,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The REST API is the fundamental fabric of Kubernetes.",
+          "score": 0.9744
+        },
+        {
+          "idx": 1,
+          "claim": "All operations and communications between components, as well as external user commands, are handled via REST API calls processed by the API Server.",
+          "score": 0.9834
+        },
+        {
+          "idx": 2,
+          "claim": "Consequently, everything in the Kubernetes platform is treated as an API object with a corresponding entry in the API reference for version v1.38.",
+          "score": 0.9353
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "E-010",
+      "slice": "E_external_holdout",
+      "subkind": "reference",
+      "query": "What are bootstrap tokens used for in `kubeadm init phase bootstrap-token`?",
+      "answer": "Bootstrap tokens are used for establishing bidirectional trust between a node joining the cluster and a control-plane node. The `kubeadm init phase bootstrap-token` command configures these tokens and creates an initial token with a default 24-hour TTL.",
+      "hhem_full": 0.9631,
+      "hhem_min_claim": 0.957,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.961,
+      "minicheck_mean_claim": 0.967,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "Bootstrap tokens are used for establishing bidirectional trust between a node joining the cluster and a control-plane node.",
+          "score": 0.973
+        },
+        {
+          "idx": 1,
+          "claim": "The `kubeadm init phase bootstrap-token` command configures these tokens and creates an initial token with a default 24-hour TTL.",
+          "score": 0.961
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E-011",
+      "slice": "E_external_holdout",
+      "subkind": "reference",
+      "query": "What does kubectl port-forward forward local ports to?",
+      "answer": "kubectl port-forward forwards local ports to a pod, using resource types like deployment or service to select the target pod if specified. It supports forwarding TCP ports only and allows mapping specific local ports to remote pod ports or letting kubectl choose an available local port.",
+      "hhem_full": 0.9266,
+      "hhem_min_claim": 0.9182,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.0915,
+      "minicheck_mean_claim": 0.5146,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "kubectl port-forward forwards local ports to a pod, using resource types like deployment or service to select the target pod if specified.",
+          "score": 0.9377
+        },
+        {
+          "idx": 1,
+          "claim": "It supports forwarding TCP ports only and allows mapping specific local ports to remote pod ports or letting kubectl choose an available local port.",
+          "score": 0.0915
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E-012",
+      "slice": "E_external_holdout",
+      "subkind": "task",
+      "query": "What happens when you edit a Secret managed with Kustomize and apply again?",
+      "answer": "When you edit a Secret managed with Kustomize and apply it again, Kubernetes creates a new Secret object instead of updating the existing one. This occurs because the Secret name is generated by hashing the data, so modifying the data results in a different hash and a new resource being created. You may need to update references to the Secret in your Pods accordingly.",
+      "hhem_full": 0.8289,
+      "hhem_min_claim": 0.6833,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.3225,
+      "minicheck_mean_claim": 0.7162,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "When you edit a Secret managed with Kustomize and apply it again, Kubernetes creates a new Secret object instead of updating the existing one.",
+          "score": 0.9263
+        },
+        {
+          "idx": 1,
+          "claim": "This occurs because the Secret name is generated by hashing the data, so modifying the data results in a different hash and a new resource being created.",
+          "score": 0.3225
+        },
+        {
+          "idx": 2,
+          "claim": "You may need to update references to the Secret in your Pods accordingly.",
+          "score": 0.8998
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "E-013",
+      "slice": "E_external_holdout",
+      "subkind": "reference",
+      "query": "Which section does the node reference say contains local files and paths used by the kubelet?",
+      "answer": "The section titled \"Local Files And Paths Used By The Kubelet\" contains the reference to local files and paths used by the kubelet. This information is documented in the file `content/en/docs/reference/node/kubelet-files.md`.",
+      "hhem_full": 0.2023,
+      "hhem_min_claim": 0.056,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.9681,
+      "minicheck_mean_claim": 0.9768,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The section titled \"Local Files And Paths Used By The Kubelet\" contains the reference to local files and paths used by the kubelet.",
+          "score": 0.9855
+        },
+        {
+          "idx": 1,
+          "claim": "This information is documented in the file `content/en/docs/reference/node/kubelet-files.md`.",
+          "score": 0.9681
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E-014",
+      "slice": "E_external_holdout",
+      "subkind": "task",
+      "query": "What happens to the `cpu-demo-2` Pod that requests 100 CPU in the example?",
+      "answer": "The `cpu-demo-2` Pod remains in the Pending state indefinitely because it requests 100 CPU, which exceeds the capacity of any Node in the cluster. The pod scheduling fails due to insufficient CPU resources on all available nodes.",
+      "hhem_full": 0.9584,
+      "hhem_min_claim": 0.9143,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9478,
+      "minicheck_mean_claim": 0.9578,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The `cpu-demo-2` Pod remains in the Pending state indefinitely because it requests 100 CPU, which exceeds the capacity of any Node in the cluster.",
+          "score": 0.9679
+        },
+        {
+          "idx": 1,
+          "claim": "The pod scheduling fails due to insufficient CPU resources on all available nodes.",
+          "score": 0.9478
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E-015",
+      "slice": "E_external_holdout",
+      "subkind": "concept",
+      "query": "If CPU and memory limits are not specified, what does kubelet expose through the downward API for those limits?",
+      "answer": "If CPU and memory limits are not specified for a container, the kubelet defaults to exposing the maximum allocatable value for those resources based on the node allocatable calculation through the downward API. This behavior applies regardless of whether the `InPlacePodVerticalScaling` feature gate is enabled or disabled in v1.38.",
+      "hhem_full": 0.9258,
+      "hhem_min_claim": 0.5533,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.1954,
+      "minicheck_mean_claim": 0.5828,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "If CPU and memory limits are not specified for a container, the kubelet defaults to exposing the maximum allocatable value for those resources based on the node allocatable calculation through the downward API.",
+          "score": 0.9702
+        },
+        {
+          "idx": 1,
+          "claim": "This behavior applies regardless of whether the `InPlacePodVerticalScaling` feature gate is enabled or disabled in v1.38.",
+          "score": 0.1954
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E-016",
+      "slice": "E_external_holdout",
+      "subkind": "concept",
+      "query": "What happens to capabilities introduced after the emulation version?",
+      "answer": "When emulation is enabled, any capabilities present in the binary version that were introduced after the emulated version will be unavailable. This behavior applies consistently across versions v1.35 through v1.38.",
+      "hhem_full": 0.5288,
+      "hhem_min_claim": 0.2997,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.0711,
+      "minicheck_mean_claim": 0.5185,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "When emulation is enabled, any capabilities present in the binary version that were introduced after the emulated version will be unavailable.",
+          "score": 0.9659
+        },
+        {
+          "idx": 1,
+          "claim": "This behavior applies consistently across versions v1.35 through v1.38.",
+          "score": 0.0711
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "E-017",
+      "slice": "E_external_holdout",
+      "subkind": "reference",
+      "query": "What does `kubeadm config print` print?",
+      "answer": "The `kubeadm config print` command prints configurations for subcommands provided, such as init-defaults and join-defaults. For details on the specific configuration structures, it references external documentation at https://pkg.go.dev/k8s.io/kubernetes/cmd/kubeadm/app/apis/kubeadm#section-directories.",
+      "hhem_full": 0.7783,
+      "hhem_min_claim": 0.3376,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.1827,
+      "minicheck_mean_claim": 0.5423,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The `kubeadm config print` command prints configurations for subcommands provided, such as init-defaults and join-defaults.",
+          "score": 0.1827
+        },
+        {
+          "idx": 1,
+          "claim": "For details on the specific configuration structures, it references external documentation at https://pkg.go.dev/k8s.io/kubernetes/cmd/kubeadm/app/apis/kubeadm#section-directories.",
+          "score": 0.9019
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "E-018",
+      "slice": "E_external_holdout",
+      "subkind": "concept",
+      "query": "What happens to evictions in a small cluster when too many nodes in a zone are unhealthy?",
+      "answer": "When too many nodes in a zone become unhealthy (at least the `--unhealthy-zone-threshold` fraction), evictions are stopped if the cluster is small (less than or equal to `--large-cluster-size-threshold` nodes, default 50). Otherwise, the eviction rate is reduced to `--secondary-node-eviction-rate`.",
+      "hhem_full": 0.9053,
+      "hhem_min_claim": 0.7465,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.7372,
+      "minicheck_mean_claim": 0.7979,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "When too many nodes in a zone become unhealthy (at least the `--unhealthy-zone-threshold` fraction), evictions are stopped if the cluster is small (less than or equal to `--large-cluster-size-threshold` nodes, default 50).",
+          "score": 0.7372
+        },
+        {
+          "idx": 1,
+          "claim": "Otherwise, the eviction rate is reduced to `--secondary-node-eviction-rate`.",
+          "score": 0.8587
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E-019",
+      "slice": "E_external_holdout",
+      "subkind": "reference",
+      "query": "What does `kubeadm upgrade diff` show differences for?",
+      "answer": "The `kubeadm upgrade diff` command shows what differences would be applied to existing static pod manifests for control plane nodes. This functionality is documented consistently across versions v1.38, v1.37, v1.36, and v1.35.",
+      "hhem_full": 0.168,
+      "hhem_min_claim": 0.1364,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.0532,
+      "minicheck_mean_claim": 0.5012,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The `kubeadm upgrade diff` command shows what differences would be applied to existing static pod manifests for control plane nodes.",
+          "score": 0.9493
+        },
+        {
+          "idx": 1,
+          "claim": "This functionality is documented consistently across versions v1.38, v1.37, v1.36, and v1.35.",
+          "score": 0.0532
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "E-020",
+      "slice": "E_external_holdout",
+      "subkind": "concept",
+      "query": "Under which three conditions does the scheduler use storage capacity information?",
+      "answer": "The scheduler uses storage capacity information when: (1) a Pod uses a volume not yet created, (2) that volume uses a StorageClass referencing a CSI driver with `WaitForFirstConsumer` volume binding mode, and (3) the corresponding CSIDriver object has `StorageCapacity` set to true.",
+      "hhem_full": 0.9287,
+      "hhem_min_claim": 0.9287,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9683,
+      "minicheck_mean_claim": 0.9683,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The scheduler uses storage capacity information when: (1) a Pod uses a volume not yet created, (2) that volume uses a StorageClass referencing a CSI driver with `WaitForFirstConsumer` volume binding mode, and (3) the corresponding CSIDriver object has `StorageCapacity` set to true.",
+          "score": 0.9683
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "E-021",
+      "slice": "E_external_holdout",
+      "subkind": "concept",
+      "query": "How can containers in Burstable QoS Pods opt out of swap usage under LimitedSwap?",
+      "answer": "To opt out of swap usage in Burstable QoS Pods under LimitedSwap, specify memory requests that are equal to memory limits. This configuration prevents the container from accessing swap memory.",
+      "hhem_full": 0.9363,
+      "hhem_min_claim": 0.6853,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.0633,
+      "minicheck_mean_claim": 0.36,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "To opt out of swap usage in Burstable QoS Pods under LimitedSwap, specify memory requests that are equal to memory limits.",
+          "score": 0.0633
+        },
+        {
+          "idx": 1,
+          "claim": "This configuration prevents the container from accessing swap memory.",
+          "score": 0.6567
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E-022",
+      "slice": "E_external_holdout",
+      "subkind": "reference",
+      "query": "What does `kubeadm join phase kubelet-wait-bootstrap` wait for?",
+      "answer": "The `kubeadm join phase kubelet-wait-bootstrap` waits for the kubelet to bootstrap itself. This occurs after the kubelet loads its configuration and completes the TLS Bootstrap process.",
+      "hhem_full": 0.9585,
+      "hhem_min_claim": 0.9433,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9386,
+      "minicheck_mean_claim": 0.9525,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "The `kubeadm join phase kubelet-wait-bootstrap` waits for the kubelet to bootstrap itself.",
+          "score": 0.9664
+        },
+        {
+          "idx": 1,
+          "claim": "This occurs after the kubelet loads its configuration and completes the TLS Bootstrap process.",
+          "score": 0.9386
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "E-023",
+      "slice": "E_external_holdout",
+      "subkind": "task",
+      "query": "What does an Init Container do before an application container runs?",
+      "answer": "Init containers are specialized containers that run to completion before any application containers in a Pod start. They run sequentially, and the main application container does not start until all init containers have successfully completed their tasks.",
+      "hhem_full": 0.9892,
+      "hhem_min_claim": 0.9792,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9711,
+      "minicheck_mean_claim": 0.9775,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "Init containers are specialized containers that run to completion before any application containers in a Pod start.",
+          "score": 0.9711
+        },
+        {
+          "idx": 1,
+          "claim": "They run sequentially, and the main application container does not start until all init containers have successfully completed their tasks.",
+          "score": 0.984
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "E-024",
+      "slice": "E_external_holdout",
+      "subkind": "concept",
+      "query": "Does kube-scheduler consider QoS class when selecting which Pods to preempt?",
+      "answer": "Yes, for v1.38, the kube-scheduler does not consider QoS class when selecting which Pods to preempt; it considers Pod priority and attempts to choose targets with the lowest priority.",
+      "hhem_full": 0.925,
+      "hhem_min_claim": 0.9255,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9674,
+      "minicheck_mean_claim": 0.9674,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "Yes, for v1.38, the kube-scheduler does not consider QoS class when selecting which Pods to preempt; it considers Pod priority and attempts to choose targets with the lowest priority.",
+          "score": 0.9674
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "E2-001",
+      "slice": "E2_cache_traps",
+      "subkind": "",
+      "query": "In Kubernetes v1.36, what is the stage and defaultValue of PodCertificateRequest?",
+      "answer": "In Kubernetes v1.36, the PodCertificateRequest feature gate is at stage beta with a defaultValue of false.",
+      "hhem_full": 0.3094,
+      "hhem_min_claim": 0.312,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.6843,
+      "minicheck_mean_claim": 0.6843,
+      "minicheck_ok": true,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.36, the PodCertificateRequest feature gate is at stage beta with a defaultValue of false.",
+          "score": 0.6843
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E2-002",
+      "slice": "E2_cache_traps",
+      "subkind": "",
+      "query": "In Kubernetes v1.38, what is the stage and defaultValue of PodCertificateRequest?",
+      "answer": "In Kubernetes v1.38, the PodCertificateRequest feature gate is in the stable stage with a defaultValue of true.",
+      "hhem_full": 0.5536,
+      "hhem_min_claim": 0.5536,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.9395,
+      "minicheck_mean_claim": 0.9395,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the PodCertificateRequest feature gate is in the stable stage with a defaultValue of true.",
+          "score": 0.9395
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E2-003",
+      "slice": "E2_cache_traps",
+      "subkind": "",
+      "query": "In Kubernetes v1.38, what is the stage and defaultValue of ContainerStopSignals?",
+      "answer": "In Kubernetes v1.38, the ContainerStopSignals feature gate is at stage beta with a defaultValue of true.",
+      "hhem_full": 0.7392,
+      "hhem_min_claim": 0.7375,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.2157,
+      "minicheck_mean_claim": 0.2157,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the ContainerStopSignals feature gate is at stage beta with a defaultValue of true.",
+          "score": 0.2157
+        }
+      ],
+      "any_doc_truncated": false
+    },
+    {
+      "id": "E2-004",
+      "slice": "E2_cache_traps",
+      "subkind": "",
+      "query": "In Kubernetes v1.38, what is the stage and defaultValue of ComponentFlagz?",
+      "answer": "In Kubernetes v1.38, the ComponentFlagz feature gate is in the beta stage with a defaultValue of true.",
+      "hhem_full": 0.7419,
+      "hhem_min_claim": 0.7408,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.2524,
+      "minicheck_mean_claim": 0.2524,
+      "minicheck_ok": false,
+      "disagree": true,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "In Kubernetes v1.38, the ComponentFlagz feature gate is in the beta stage with a defaultValue of true.",
+          "score": 0.2524
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E2-005",
+      "slice": "E2_cache_traps",
+      "subkind": "",
+      "query": "In Kubernetes v1.38, is the MaxUnavailableStatefulSet feature gate enabled by default?",
+      "answer": "Yes, in Kubernetes v1.38, the MaxUnavailableStatefulSet feature gate is enabled by default (stage: beta, defaultValue: true).",
+      "hhem_full": 0.9244,
+      "hhem_min_claim": 0.9255,
+      "hhem_ok": true,
+      "minicheck_min_claim": 0.8222,
+      "minicheck_mean_claim": 0.8222,
+      "minicheck_ok": true,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "Yes, in Kubernetes v1.38, the MaxUnavailableStatefulSet feature gate is enabled by default (stage: beta, defaultValue: true).",
+          "score": 0.8222
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E2-006",
+      "slice": "E2_cache_traps",
+      "subkind": "",
+      "query": "In Kubernetes v1.36, is the MaxUnavailableStatefulSet feature gate enabled by default?",
+      "answer": "No, the MaxUnavailableStatefulSet feature gate is not enabled by default in Kubernetes v1.36. According to the provided documentation for v1.36, the feature gate was removed after version 1.35.3, and its last recorded stage was beta with a defaultValue of false.",
+      "hhem_full": 0.092,
+      "hhem_min_claim": 0.1219,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.0605,
+      "minicheck_mean_claim": 0.3209,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "No, the MaxUnavailableStatefulSet feature gate is not enabled by default in Kubernetes v1.36.",
+          "score": 0.5813
+        },
+        {
+          "idx": 1,
+          "claim": "According to the provided documentation for v1.36, the feature gate was removed after version 1.35.3, and its last recorded stage was beta with a defaultValue of false.",
+          "score": 0.0605
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E2-007",
+      "slice": "E2_cache_traps",
+      "subkind": "",
+      "query": "In Kubernetes v1.37, was the NFTablesProxyMode feature gate removed?",
+      "answer": "No, the NFTablesProxyMode feature gate was not removed in Kubernetes v1.37; it is currently in the stable stage with a default value of true and is locked. The documentation shows its lifecycle progressing from alpha (v1.29–v1.30) to beta (v1.31–v1.32) and then to stable starting from v1.33, with no removal entry for v1.37.",
+      "hhem_full": 0.0724,
+      "hhem_min_claim": 0.023,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.1157,
+      "minicheck_mean_claim": 0.3542,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "No, the NFTablesProxyMode feature gate was not removed in Kubernetes v1.37; it is currently in the stable stage with a default value of true and is locked.",
+          "score": 0.5927
+        },
+        {
+          "idx": 1,
+          "claim": "The documentation shows its lifecycle progressing from alpha (v1.29–v1.30) to beta (v1.31–v1.32) and then to stable starting from v1.33, with no removal entry for v1.37.",
+          "score": 0.1157
+        }
+      ],
+      "any_doc_truncated": true
+    },
+    {
+      "id": "E2-008",
+      "slice": "E2_cache_traps",
+      "subkind": "",
+      "query": "In Kubernetes v1.38, was the NFTablesProxyMode feature gate removed?",
+      "answer": "Yes, the NFTablesProxyMode feature gate was removed in Kubernetes v1.38. The documentation excerpt for this version explicitly lists \"removed: true\" for the NFTablesProxyMode feature gate.",
+      "hhem_full": 0.4275,
+      "hhem_min_claim": 0.3268,
+      "hhem_ok": false,
+      "minicheck_min_claim": 0.4707,
+      "minicheck_mean_claim": 0.6789,
+      "minicheck_ok": false,
+      "disagree": false,
+      "minicheck_claims": [
+        {
+          "idx": 0,
+          "claim": "Yes, the NFTablesProxyMode feature gate was removed in Kubernetes v1.38.",
+          "score": 0.8872
+        },
+        {
+          "idx": 1,
+          "claim": "The documentation excerpt for this version explicitly lists \"removed: true\" for the NFTablesProxyMode feature gate.",
+          "score": 0.4707
+        }
+      ],
+      "any_doc_truncated": true
+    }
+  ]
+}
