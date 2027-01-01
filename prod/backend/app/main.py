@@ -22,6 +22,7 @@ from app.assistant import DEFAULT_FUSION, DEFAULT_MODE, K8sAssistant
 from app.cache import ExactResponseCache, make_cache_key
 from app.llm import DEFAULT_BASE_URL, DEFAULT_MODEL, OpenAICompatClient
 from app.router import route_query
+from app.router_agent import build_router_llm, route_or_chat
 
 ALLOWED_ORIGINS = [
     o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "*").split(",") if o.strip()
@@ -29,7 +30,7 @@ ALLOWED_ORIGINS = [
 RATE_LIMIT_PER_MIN = int(os.environ.get("RATE_LIMIT_PER_MIN", "30"))
 CACHE_ENABLED = os.environ.get("CACHE_ENABLED", "true").strip().lower() not in ("0", "false", "no")
 CACHE_MAX_SIZE = int(os.environ.get("CACHE_MAX_SIZE", "2048"))
-PROMPT_VERSION = os.environ.get("PROMPT_VERSION", "auto_json_v2")
+PROMPT_VERSION = os.environ.get("PROMPT_VERSION", "auto_json_v3")
 
 
 class SimpleRateLimiter:
@@ -56,6 +57,7 @@ class SimpleRateLimiter:
 
 
 state: dict[str, Any] = {
+    "router_llm": None,
     "assistant": None,
     "cache": ExactResponseCache(max_size=CACHE_MAX_SIZE, enabled=CACHE_ENABLED),
     "limiter": SimpleRateLimiter(RATE_LIMIT_PER_MIN),
@@ -64,6 +66,7 @@ state: dict[str, Any] = {
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    state["router_llm"] = build_router_llm()
     llm = OpenAICompatClient(base_url=DEFAULT_BASE_URL, model=DEFAULT_MODEL)
     state["assistant"] = K8sAssistant(
         llm=llm,
@@ -109,11 +112,13 @@ class AskResponse(BaseModel):
     cached: bool
     latency_ms: float
     model: str
+    router_model: str = ""
 
 
 @app.get("/health")
 def health() -> dict[str, Any]:
     assistant: K8sAssistant | None = state.get("assistant")
+    router_llm: OpenAICompatClient | None = state.get("router_llm")
     cache: ExactResponseCache = state["cache"]
     qdrant_ok = False
     collections: list[str] = []
@@ -128,6 +133,7 @@ def health() -> dict[str, Any]:
                 "qdrant_ok": False,
                 "error": str(exc),
                 "model": DEFAULT_MODEL,
+                "router_model": router_llm.model if router_llm else DEFAULT_MODEL,
                 "cache": cache.stats(),
             }
     return {
@@ -136,6 +142,7 @@ def health() -> dict[str, Any]:
         "collections": collections,
         "versions": list(assistant.retriever.branches.keys()) if assistant else [],
         "model": DEFAULT_MODEL,
+        "router_model": router_llm.model if router_llm else DEFAULT_MODEL,
         "fusion": DEFAULT_FUSION,
         "mode": DEFAULT_MODE,
         "cache": cache.stats(),
@@ -145,7 +152,8 @@ def health() -> dict[str, Any]:
 @app.post("/ask", response_model=AskResponse)
 def ask_endpoint(req: AskRequest, request: Request) -> AskResponse:
     assistant: K8sAssistant | None = state.get("assistant")
-    if assistant is None:
+    router_llm: OpenAICompatClient | None = state.get("router_llm")
+    if assistant is None or router_llm is None:
         raise HTTPException(status_code=503, detail="Assistant is still initializing")
 
     client_ip = (
@@ -160,9 +168,12 @@ def ask_endpoint(req: AskRequest, request: Request) -> AskResponse:
         raise HTTPException(status_code=400, detail="Question cannot be empty.")
 
     t0 = time.perf_counter()
+    cache: ExactResponseCache = state["cache"]
+
+    # Check exact-key cache first (both chat and RAG responses share version+SHA safe keying)
     route = route_query(question, assistant.retriever.branches)
     shas = [assistant.retriever.branches[v].commit_sha for v in route.versions if v in assistant.retriever.branches]
-    cache_key = make_cache_key(
+    rag_cache_key = make_cache_key(
         query=question,
         versions=route.versions,
         commit_shas=shas,
@@ -170,14 +181,43 @@ def ask_endpoint(req: AskRequest, request: Request) -> AskResponse:
         model=assistant.llm.model,
         prompt_version=PROMPT_VERSION,
     )
-
-    cache: ExactResponseCache = state["cache"]
-    hit = cache.get(cache_key)
+    chat_cache_key = make_cache_key(
+        query=question,
+        versions=["chat"],
+        commit_shas=["chat"],
+        fusion="none",
+        model=router_llm.model,
+        prompt_version=PROMPT_VERSION,
+    )
+    hit = cache.get(chat_cache_key) or cache.get(rag_cache_key)
     if hit is not None:
         hit["cached"] = True
         hit["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
         return AskResponse(**hit)
 
+    # Model 1: front-door Router / Small Chat AI (no regex gate!)
+    try:
+        needs_rag, chat_reply, used_router_model = route_or_chat(router_llm, question)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Router inference error: {exc}") from exc
+
+    if not needs_rag:
+        payload = {
+            "answer": chat_reply,
+            "quotes": [],
+            "versions": [],
+            "route_mode": "router_chat",
+            "weak_match": False,
+            "abstained": False,
+            "cached": False,
+            "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+            "model": used_router_model,
+            "router_model": used_router_model,
+        }
+        cache.set(chat_cache_key, payload)
+        return AskResponse(**payload)
+
+    # Model 2: full grounded RAG AI (Qdrant + auto_json + verified exact quotes)
     try:
         res = assistant.ask(question)
     except Exception as exc:
@@ -193,6 +233,7 @@ def ask_endpoint(req: AskRequest, request: Request) -> AskResponse:
         "cached": False,
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
         "model": res.model,
+        "router_model": used_router_model,
     }
-    cache.set(cache_key, payload)
+    cache.set(rag_cache_key, payload)
     return AskResponse(**payload)
