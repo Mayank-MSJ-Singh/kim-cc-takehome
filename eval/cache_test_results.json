@@ -1,0 +1,230 @@
+{
+  "timestamp_utc": "2027-01-01T15:57:11Z",
+  "valkey_db": "15",
+  "embed_device": "cpu",
+  "embed_model": "BAAI/bge-base-en-v1.5",
+  "semantic_threshold": 0.94,
+  "gap_threshold": 0.02,
+  "passed": 22,
+  "total": 22,
+  "l1_exact_passed": 5,
+  "l1_exact_total": 5,
+  "l2_paraphrase_passed": 4,
+  "l2_paraphrase_total": 4,
+  "e2_traps_passed": 4,
+  "e2_traps_total": 4,
+  "adversarial_passed": 6,
+  "adversarial_total": 6,
+  "gap_check_passed": true,
+  "stats_exact_passed": true,
+  "l1_latency_ms": {
+    "p50": 0.265,
+    "p95": 0.373,
+    "mean": 0.261
+  },
+  "l2_latency_total_ms": {
+    "p50": 11.541,
+    "p95": 11.848,
+    "mean": 11.114
+  },
+  "l2_latency_valkey_only_ms": {
+    "p50": 0.594,
+    "p95": 0.613,
+    "mean": 0.591
+  },
+  "valkey_stats_before_flush": {
+    "backend": "valkey",
+    "connected": true,
+    "enabled": true,
+    "semantic_enabled": true,
+    "semantic_threshold": 0.94,
+    "ttl_seconds": 600,
+    "keys": 28,
+    "l1_hits": 5,
+    "l1_misses": 10,
+    "l2_hits": 4,
+    "l2_misses": 10,
+    "l2_gap_rejected": 1
+  },
+  "checks": [
+    {
+      "group": "l1_exact",
+      "name": "chat:'hi'",
+      "passed": true,
+      "latency_ms": 0.302
+    },
+    {
+      "group": "l1_exact",
+      "name": "chat:'hi?'",
+      "passed": true,
+      "latency_ms": 0.373
+    },
+    {
+      "group": "l1_exact",
+      "name": "chat:'  HI   !  '",
+      "passed": true,
+      "latency_ms": 0.265
+    },
+    {
+      "group": "l1_exact",
+      "name": "chat:'hi.'",
+      "passed": true,
+      "latency_ms": 0.181
+    },
+    {
+      "group": "l1_exact",
+      "name": "rag_exact_normalized",
+      "passed": true,
+      "latency_ms": 0.183
+    },
+    {
+      "group": "stats_exact",
+      "name": "rag_l1_hit_no_false_miss",
+      "passed": true,
+      "d_l1_hits": 1,
+      "d_l1_misses": 0
+    },
+    {
+      "group": "l2_paraphrase",
+      "name": "pcr_v136_tell_me",
+      "passed": true,
+      "sim": 0.9761,
+      "reason": "l2_semantic_hit",
+      "embed_plus_valkey_ms": 11.107,
+      "valkey_only_ms": 0.579
+    },
+    {
+      "group": "stats_exact",
+      "name": "rag_l2_hit_no_false_miss",
+      "passed": true,
+      "d_l2_hits": 1,
+      "d_l2_misses": 0
+    },
+    {
+      "group": "l2_paraphrase",
+      "name": "pcr_v136_stage",
+      "passed": true,
+      "sim": 0.9889,
+      "reason": "l2_semantic_hit",
+      "embed_plus_valkey_ms": 11.541,
+      "valkey_only_ms": 0.594
+    },
+    {
+      "group": "l2_paraphrase",
+      "name": "pcr_v136_default",
+      "passed": true,
+      "sim": 0.9895,
+      "reason": "l2_semantic_hit",
+      "embed_plus_valkey_ms": 11.848,
+      "valkey_only_ms": 0.613
+    },
+    {
+      "group": "l2_paraphrase",
+      "name": "chat_how_are_you",
+      "passed": true,
+      "sim": 0.9442,
+      "reason": "l2_semantic_hit",
+      "embed_plus_valkey_ms": 9.962,
+      "valkey_only_ms": 0.579
+    },
+    {
+      "group": "e2_traps",
+      "name": "pair_entity_swap",
+      "passed": true,
+      "l1_hit": false,
+      "l2_hit": false,
+      "sim": null,
+      "reason": "scope_empty"
+    },
+    {
+      "group": "e2_traps",
+      "name": "pair_polarity_swap",
+      "passed": true,
+      "l1_hit": false,
+      "l2_hit": false,
+      "sim": null,
+      "reason": "scope_empty"
+    },
+    {
+      "group": "e2_traps",
+      "name": "pair_removal_swap",
+      "passed": true,
+      "l1_hit": false,
+      "l2_hit": false,
+      "sim": null,
+      "reason": "scope_empty"
+    },
+    {
+      "group": "e2_traps",
+      "name": "pair_version_swap",
+      "passed": true,
+      "l1_hit": false,
+      "l2_hit": false,
+      "sim": null,
+      "reason": "scope_empty"
+    },
+    {
+      "group": "adversarial",
+      "name": "number_swap_port",
+      "passed": true,
+      "l1_hit": false,
+      "l2_hit": false,
+      "sim": null,
+      "reason": "scope_empty"
+    },
+    {
+      "group": "adversarial",
+      "name": "polarity_swap_not",
+      "passed": true,
+      "l1_hit": false,
+      "l2_hit": false,
+      "sim": null,
+      "reason": "scope_empty"
+    },
+    {
+      "group": "adversarial",
+      "name": "polarity_swap_enabled_disabled",
+      "passed": true,
+      "l1_hit": false,
+      "l2_hit": false,
+      "sim": null,
+      "reason": "scope_empty"
+    },
+    {
+      "group": "adversarial",
+      "name": "commit_sha_rotation",
+      "passed": true,
+      "l1_hit": false,
+      "l2_hit": false,
+      "sim": null,
+      "reason": "scope_empty"
+    },
+    {
+      "group": "adversarial",
+      "name": "prompt_version_bump",
+      "passed": true,
+      "l1_hit": false,
+      "l2_hit": false,
+      "sim": null,
+      "reason": "scope_empty"
+    },
+    {
+      "group": "adversarial",
+      "name": "model_change",
+      "passed": true,
+      "l1_hit": false,
+      "l2_hit": false,
+      "sim": null,
+      "reason": "scope_empty"
+    },
+    {
+      "group": "gap_check",
+      "name": "conflicting_near_tie_rejected",
+      "passed": true,
+      "hit": false,
+      "sim": 0.9823,
+      "reason": "ambiguous_gap",
+      "d_gap_rejected": 1
+    }
+  ]
+}

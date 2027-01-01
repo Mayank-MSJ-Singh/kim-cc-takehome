@@ -705,3 +705,39 @@ Warming up LLM with 1 call...
 }
 Appended 1 row -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv
 ```
+
+
+## Run 18
+**Summary:** Standalone Valkey L1+L2 guarded cache test (`eval/test_valkey_cache.py`, isolated Valkey DB 15, read-only on `prod/`, 0 LLM calls, $0) — **22/22 PASSED**, L1 exact `p50=0.265ms / p95=0.373ms`, L2 semantic `p50=11.541ms / p95=11.848ms` (Valkey-only `0.594ms / 0.613ms`), `4/4` frozen `E2_cache_traps` blocked, `6/6` adversarial guard traps blocked, `ambiguous_gap` rejected (`sim=0.9823`), exact `l1`/`l2` stats verified.
+
+```text
+[PASS] l1_exact :: chat:'hi' -> {'latency_ms': 0.302}
+[PASS] l1_exact :: chat:'hi?' -> {'latency_ms': 0.373}
+[PASS] l1_exact :: chat:'  HI   !  ' -> {'latency_ms': 0.265}
+[PASS] l1_exact :: chat:'hi.' -> {'latency_ms': 0.181}
+[PASS] l1_exact :: rag_exact_normalized -> {'latency_ms': 0.183}
+[PASS] stats_exact :: rag_l1_hit_no_false_miss -> {'d_l1_hits': 1, 'd_l1_misses': 0}
+[PASS] l2_paraphrase :: pcr_v136_tell_me -> {'sim': 0.9761, 'reason': 'l2_semantic_hit', 'embed_plus_valkey_ms': 11.107, 'valkey_only_ms': 0.579}
+[PASS] stats_exact :: rag_l2_hit_no_false_miss -> {'d_l2_hits': 1, 'd_l2_misses': 0}
+[PASS] l2_paraphrase :: pcr_v136_stage -> {'sim': 0.9889, 'reason': 'l2_semantic_hit', 'embed_plus_valkey_ms': 11.541, 'valkey_only_ms': 0.594}
+[PASS] l2_paraphrase :: pcr_v136_default -> {'sim': 0.9895, 'reason': 'l2_semantic_hit', 'embed_plus_valkey_ms': 11.848, 'valkey_only_ms': 0.613}
+[PASS] l2_paraphrase :: chat_how_are_you -> {'sim': 0.9442, 'reason': 'l2_semantic_hit', 'embed_plus_valkey_ms': 9.962, 'valkey_only_ms': 0.579}
+[PASS] e2_traps :: pair_entity_swap -> {'l1_hit': False, 'l2_hit': False, 'sim': None, 'reason': 'scope_empty'}
+[PASS] e2_traps :: pair_polarity_swap -> {'l1_hit': False, 'l2_hit': False, 'sim': None, 'reason': 'scope_empty'}
+[PASS] e2_traps :: pair_removal_swap -> {'l1_hit': False, 'l2_hit': False, 'sim': None, 'reason': 'scope_empty'}
+[PASS] e2_traps :: pair_version_swap -> {'l1_hit': False, 'l2_hit': False, 'sim': None, 'reason': 'scope_empty'}
+[PASS] adversarial :: number_swap_port -> {'l1_hit': False, 'l2_hit': False, 'sim': None, 'reason': 'scope_empty'}
+[PASS] adversarial :: polarity_swap_not -> {'l1_hit': False, 'l2_hit': False, 'sim': None, 'reason': 'scope_empty'}
+[PASS] adversarial :: polarity_swap_enabled_disabled -> {'l1_hit': False, 'l2_hit': False, 'sim': None, 'reason': 'scope_empty'}
+[PASS] adversarial :: commit_sha_rotation -> {'l1_hit': False, 'l2_hit': False, 'sim': None, 'reason': 'scope_empty'}
+[PASS] adversarial :: prompt_version_bump -> {'l1_hit': False, 'l2_hit': False, 'sim': None, 'reason': 'scope_empty'}
+[PASS] adversarial :: model_change -> {'l1_hit': False, 'l2_hit': False, 'sim': None, 'reason': 'scope_empty'}
+[PASS] gap_check :: conflicting_near_tie_rejected -> {'hit': False, 'sim': 0.9823, 'reason': 'ambiguous_gap', 'd_gap_rejected': 1}
+
+=== CACHE TEST SUMMARY: 22/22 PASSED ===
+L1 exact latency : p50=0.265ms  p95=0.373ms
+L2 total latency : p50=11.541ms  p95=11.848ms (embed + Valkey)
+L2 valkey only   : p50=0.594ms  p95=0.613ms
+Saved -> /media/nikki/Data/Projects/kim-cc-takehome/eval/cache_test_results.json
+Appended 1 row -> /media/nikki/Data/Projects/kim-cc-takehome/eval/experiments.csv
+```
