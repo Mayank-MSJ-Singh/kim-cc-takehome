@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kubernetes Multi-Version Docs Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">K8s</div>
+        <div>
+          <h1>Kubernetes Docs Assistant</h1>
+          <p class="subtitle">Grounded across v1.35 – v1.38 with exact verbatim quotes</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="status-pill" class="status-pill checking" title="Backend health status">
+          <span class="dot"></span>
+          <span id="status-text">Checking API…</span>
+        </span>
+        <button id="clear-btn" class="btn-ghost" type="button" title="Clear conversation">New chat</button>
+      </div>
+    </header>
+
+    <main id="chat" class="chat" aria-live="polite">
+      <section id="welcome" class="welcome">
+        <h2>Ask anything about Kubernetes v1.35 – v1.38</h2>
+        <p>Every answer is checked against isolated per-version Qdrant indexes and cites exact unmodified lines from official <code>kubernetes/website</code> docs.</p>
+        <div class="starters">
+          <button class="starter" type="button" data-q="In Kubernetes v1.36, what is the stage and defaultValue of PodCertificateRequest?">
+            <span class="tag">Single version</span>
+            PodCertificateRequest in v1.36
+          </button>
+          <button class="starter" type="button" data-q="Compare the NFTablesProxyMode feature gate between v1.35 and v1.38.">
+            <span class="tag">Version diff</span>
+            NFTablesProxyMode: v1.35 vs v1.38
+          </button>
+          <button class="starter" type="button" data-q="In Kubernetes v1.38, what does the --qos-reserved flag do on kubelet?">
+            <span class="tag">CLI flag</span>
+            kubelet --qos-reserved (v1.38)
+          </button>
+          <button class="starter" type="button" data-q="What is the default value of the FakeNonExistentGate999 feature gate?">
+            <span class="tag">Abstention</span>
+            FakeNonExistentGate999
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="composer-wrap">
+      <form id="ask-form" class="composer" autocomplete="off">
+        <input
+          id="question-input"
+          type="text"
+          maxlength="500"
+          placeholder="Ask about a feature gate, CLI flag, or version difference (e.g. v1.36 vs v1.38)..."
+          aria-label="Question"
+        />
+        <button id="send-btn" class="btn-primary" type="submit">Ask</button>
+      </form>
+      <p class="footnote">
+        Answers are grounded in pinned release branches (<code>main</code>, <code>release-1.37</code>, <code>release-1.36</code>, <code>release-1.35</code>). Exact quotes are verified before display.
+      </p>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
