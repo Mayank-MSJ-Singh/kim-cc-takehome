@@ -19,8 +19,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from app.assistant import DEFAULT_FUSION, DEFAULT_MODE, K8sAssistant
-from app.cache import ExactResponseCache, make_cache_key
+from app.cache import ValkeyCache, make_cache_key, make_semantic_scope, normalize_query
 from app.llm import DEFAULT_BASE_URL, DEFAULT_MODEL, OpenAICompatClient
+from app.retriever import DEFAULT_EMBED_MODEL
 from app.router import route_query
 from app.router_agent import build_router_llm, route_or_chat
 
@@ -29,7 +30,10 @@ ALLOWED_ORIGINS = [
 ]
 RATE_LIMIT_PER_MIN = int(os.environ.get("RATE_LIMIT_PER_MIN", "30"))
 CACHE_ENABLED = os.environ.get("CACHE_ENABLED", "true").strip().lower() not in ("0", "false", "no")
-CACHE_MAX_SIZE = int(os.environ.get("CACHE_MAX_SIZE", "2048"))
+CACHE_TTL_SECONDS = int(os.environ.get("CACHE_TTL_SECONDS", "86400"))
+SEMANTIC_CACHE_ENABLED = os.environ.get("SEMANTIC_CACHE_ENABLED", "true").strip().lower() not in ("0", "false", "no")
+SEMANTIC_THRESHOLD = float(os.environ.get("SEMANTIC_THRESHOLD", "0.94"))
+VALKEY_URL = os.environ.get("VALKEY_URL") or os.environ.get("REDIS_URL") or "redis://127.0.0.1:6379/0"
 PROMPT_VERSION = os.environ.get("PROMPT_VERSION", "auto_json_v3")
 
 
@@ -59,7 +63,13 @@ class SimpleRateLimiter:
 state: dict[str, Any] = {
     "router_llm": None,
     "assistant": None,
-    "cache": ExactResponseCache(max_size=CACHE_MAX_SIZE, enabled=CACHE_ENABLED),
+    "cache": ValkeyCache(
+        url=VALKEY_URL,
+        enabled=CACHE_ENABLED,
+        ttl_seconds=CACHE_TTL_SECONDS,
+        semantic_enabled=SEMANTIC_CACHE_ENABLED,
+        semantic_threshold=SEMANTIC_THRESHOLD,
+    ),
     "limiter": SimpleRateLimiter(RATE_LIMIT_PER_MIN),
 }
 
@@ -110,6 +120,8 @@ class AskResponse(BaseModel):
     weak_match: bool
     abstained: bool
     cached: bool
+    cache_layer: str = "miss"  # l1_exact | l2_semantic | miss
+    cache_similarity: float | None = None
     latency_ms: float
     model: str
     router_model: str = ""
@@ -119,7 +131,9 @@ class AskResponse(BaseModel):
 def health() -> dict[str, Any]:
     assistant: K8sAssistant | None = state.get("assistant")
     router_llm: OpenAICompatClient | None = state.get("router_llm")
-    cache: ExactResponseCache = state["cache"]
+    cache: ValkeyCache = state["cache"]
+    cache_stats = cache.stats()
+    valkey_ok = bool(cache_stats.get("connected"))
     qdrant_ok = False
     collections: list[str] = []
     if assistant is not None:
@@ -131,21 +145,23 @@ def health() -> dict[str, Any]:
             return {
                 "status": "degraded",
                 "qdrant_ok": False,
+                "valkey_ok": valkey_ok,
                 "error": str(exc),
                 "model": DEFAULT_MODEL,
                 "router_model": router_llm.model if router_llm else DEFAULT_MODEL,
-                "cache": cache.stats(),
+                "cache": cache_stats,
             }
     return {
-        "status": "ok" if qdrant_ok else "degraded",
+        "status": "ok" if (qdrant_ok and valkey_ok) else "degraded",
         "qdrant_ok": qdrant_ok,
+        "valkey_ok": valkey_ok,
         "collections": collections,
         "versions": list(assistant.retriever.branches.keys()) if assistant else [],
         "model": DEFAULT_MODEL,
         "router_model": router_llm.model if router_llm else DEFAULT_MODEL,
         "fusion": DEFAULT_FUSION,
         "mode": DEFAULT_MODE,
-        "cache": cache.stats(),
+        "cache": cache_stats,
     }
 
 
@@ -168,12 +184,13 @@ def ask_endpoint(req: AskRequest, request: Request) -> AskResponse:
         raise HTTPException(status_code=400, detail="Question cannot be empty.")
 
     t0 = time.perf_counter()
-    cache: ExactResponseCache = state["cache"]
+    cache: ValkeyCache = state["cache"]
+    norm_q = normalize_query(question)
 
-    # Check exact-key cache first (both chat and RAG responses share version+SHA safe keying)
+    # Compute L1 exact keys (version + commit_sha safe)
     route = route_query(question, assistant.retriever.branches)
     shas = [assistant.retriever.branches[v].commit_sha for v in route.versions if v in assistant.retriever.branches]
-    rag_cache_key = make_cache_key(
+    rag_exact_key = make_cache_key(
         query=question,
         versions=route.versions,
         commit_shas=shas,
@@ -181,7 +198,7 @@ def ask_endpoint(req: AskRequest, request: Request) -> AskResponse:
         model=assistant.llm.model,
         prompt_version=PROMPT_VERSION,
     )
-    chat_cache_key = make_cache_key(
+    chat_exact_key = make_cache_key(
         query=question,
         versions=["chat"],
         commit_shas=["chat"],
@@ -189,11 +206,58 @@ def ask_endpoint(req: AskRequest, request: Request) -> AskResponse:
         model=router_llm.model,
         prompt_version=PROMPT_VERSION,
     )
-    hit = cache.get(chat_cache_key) or cache.get(rag_cache_key)
+
+    try:
+        hit = cache.get_exact(chat_exact_key) or cache.get_exact(rag_exact_key)
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Valkey cache unavailable: {exc}") from exc
+
     if hit is not None:
         hit["cached"] = True
+        hit["cache_layer"] = "l1_exact"
+        hit["cache_similarity"] = 1.0
         hit["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
         return AskResponse(**hit)
+
+    # Compute local ONNX query embedding once (reused for L2 guarded semantic lookup!)
+    qvec: list[float] | None = None
+    rag_scope_key: str | None = None
+    chat_scope_key: str | None = None
+    if cache.semantic_enabled:
+        qvec = assistant.retriever.embed_query(question)
+        rag_scope_key = make_semantic_scope(
+            query=question,
+            versions=route.versions,
+            commit_shas=shas,
+            identifiers=route.identifiers,
+            fusion=assistant.fusion,
+            model=assistant.llm.model,
+            embed_model=DEFAULT_EMBED_MODEL,
+            prompt_version=PROMPT_VERSION,
+        )
+        chat_scope_key = make_semantic_scope(
+            query=question,
+            versions=["chat"],
+            commit_shas=["chat"],
+            identifiers=[],
+            fusion="none",
+            model=router_llm.model,
+            embed_model=DEFAULT_EMBED_MODEL,
+            prompt_version=PROMPT_VERSION,
+        )
+        try:
+            sem_hit, sem_sim, _reason = cache.get_semantic(chat_scope_key, qvec)
+            if sem_hit is None:
+                sem_hit, sem_sim, _reason = cache.get_semantic(rag_scope_key, qvec)
+        except Exception as exc:
+            raise HTTPException(status_code=503, detail=f"Valkey cache unavailable: {exc}") from exc
+
+        if sem_hit is not None:
+            sem_hit["cached"] = True
+            sem_hit["cache_layer"] = "l2_semantic"
+            sem_hit["cache_similarity"] = sem_sim
+            sem_hit["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
+            return AskResponse(**sem_hit)
 
     # Model 1: front-door Router / Small Chat AI (no regex gate!)
     try:
@@ -210,11 +274,16 @@ def ask_endpoint(req: AskRequest, request: Request) -> AskResponse:
             "weak_match": False,
             "abstained": False,
             "cached": False,
+            "cache_layer": "miss",
+            "cache_similarity": None,
             "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
             "model": used_router_model,
             "router_model": used_router_model,
         }
-        cache.set(chat_cache_key, payload)
+        try:
+            cache.set(chat_exact_key, payload, scope_key=chat_scope_key, query_vec=qvec, normalized_query=norm_q)
+        except Exception as exc:
+            raise HTTPException(status_code=503, detail=f"Valkey cache write failed: {exc}") from exc
         return AskResponse(**payload)
 
     # Model 2: full grounded RAG AI (Qdrant + auto_json + verified exact quotes)
@@ -231,9 +300,14 @@ def ask_endpoint(req: AskRequest, request: Request) -> AskResponse:
         "weak_match": res.weak_match,
         "abstained": res.abstained,
         "cached": False,
+        "cache_layer": "miss",
+        "cache_similarity": None,
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
         "model": res.model,
         "router_model": used_router_model,
     }
-    cache.set(rag_cache_key, payload)
+    try:
+        cache.set(rag_exact_key, payload, scope_key=rag_scope_key, query_vec=qvec, normalized_query=norm_q)
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Valkey cache write failed: {exc}") from exc
     return AskResponse(**payload)

@@ -110,7 +110,11 @@
     if (data.cached) {
       const b = document.createElement("span");
       b.className = "badge cached";
-      b.textContent = "cache hit";
+      if (data.cache_layer === "l2_semantic" && typeof data.cache_similarity === "number") {
+        b.textContent = `L2 semantic (${data.cache_similarity.toFixed(2)})`;
+      } else {
+        b.textContent = "L1 exact cache";
+      }
       meta.appendChild(b);
     }
 
