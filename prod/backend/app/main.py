@@ -208,7 +208,7 @@ def ask_endpoint(req: AskRequest, request: Request) -> AskResponse:
     )
 
     try:
-        hit = cache.get_exact(chat_exact_key) or cache.get_exact(rag_exact_key)
+        hit = cache.get_exact_any([chat_exact_key, rag_exact_key])
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"Valkey cache unavailable: {exc}") from exc
 
@@ -246,9 +246,7 @@ def ask_endpoint(req: AskRequest, request: Request) -> AskResponse:
             prompt_version=PROMPT_VERSION,
         )
         try:
-            sem_hit, sem_sim, _reason = cache.get_semantic(chat_scope_key, qvec)
-            if sem_hit is None:
-                sem_hit, sem_sim, _reason = cache.get_semantic(rag_scope_key, qvec)
+            sem_hit, sem_sim, _reason = cache.get_semantic_any([chat_scope_key, rag_scope_key], qvec)
         except Exception as exc:
             raise HTTPException(status_code=503, detail=f"Valkey cache unavailable: {exc}") from exc
 

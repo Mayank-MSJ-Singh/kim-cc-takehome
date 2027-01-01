@@ -153,36 +153,30 @@ class ValkeyCache:
             pass
 
     def get_exact(self, exact_key: str) -> dict[str, Any] | None:
-        if not self.enabled:
+        return self.get_exact_any([exact_key])
+
+    def get_exact_any(self, exact_keys: list[str]) -> dict[str, Any] | None:
+        """Fetch the first hitting L1 exact key in a single Valkey MGET round-trip."""
+        if not self.enabled or not exact_keys:
             return None
-        raw = self.client.get(f"k8s:l1:{exact_key}")
-        if raw is None:
-            self._incr("l1_misses")
-            return None
-        self._incr("l1_hits")
-        return json.loads(raw)
+        redis_keys = [f"k8s:l1:{k}" for k in exact_keys]
+        values = self.client.mget(redis_keys)
+        for raw in values:
+            if raw is not None:
+                self._incr("l1_hits")
+                return json.loads(raw)
+        self._incr("l1_misses")
+        return None
 
     def get_semantic(self, scope_key: str, query_vec: list[float]) -> tuple[dict[str, Any] | None, float | None, str]:
-        """Search hard-scoped Valkey hash for a safe semantic hit.
+        """Search a single hard-scoped Valkey hash for a safe semantic hit."""
+        return self.get_semantic_any([scope_key], query_vec)
 
-        Returns: (payload_or_None, best_similarity_or_None, reason)
-        """
-        if not (self.enabled and self.semantic_enabled):
-            return None, None, "semantic_disabled"
-
-        hash_key = f"k8s:sem:{scope_key}"
-        entries = self.client.hgetall(hash_key)
-        if not entries:
-            self._incr("l2_misses")
-            return None, None, "scope_empty"
-
-        q = np.asarray(query_vec, dtype=np.float32)
-        q_norm = np.linalg.norm(q)
-        if q_norm == 0:
-            self._incr("l2_misses")
-            return None, None, "zero_norm"
-        q = q / q_norm
-
+    def _score_scope_entries(
+        self,
+        entries: dict[str, str],
+        q: np.ndarray,
+    ) -> tuple[dict[str, Any] | None, float | None, str]:
         scored: list[tuple[float, dict[str, Any]]] = []
         for _eid, raw in entries.items():
             try:
@@ -196,13 +190,11 @@ class ValkeyCache:
                 continue
 
         if not scored:
-            self._incr("l2_misses")
             return None, None, "no_valid_candidates"
 
         scored.sort(key=lambda pair: pair[0], reverse=True)
         best_sim, best_payload = scored[0]
         if best_sim < self.semantic_threshold:
-            self._incr("l2_misses")
             return None, round(best_sim, 4), "below_threshold"
 
         # Runner-up gap check: reject ambiguous near-ties with conflicting answers
@@ -213,11 +205,57 @@ class ValkeyCache:
                 and (best_sim - second_sim) < self.gap_threshold
                 and second_payload.get("answer") != best_payload.get("answer")
             ):
-                self._incr("l2_gap_rejected")
                 return None, round(best_sim, 4), "ambiguous_gap"
 
-        self._incr("l2_hits")
         return dict(best_payload), round(best_sim, 4), "l2_semantic_hit"
+
+    def get_semantic_any(
+        self,
+        scope_keys: list[str],
+        query_vec: list[float],
+    ) -> tuple[dict[str, Any] | None, float | None, str]:
+        """Search one or more hard-scoped Valkey hashes in a single pipelined round-trip.
+
+        Increments `l2_hits` / `l2_misses` / `l2_gap_rejected` exactly once per lookup.
+        Returns: (payload_or_None, best_similarity_or_None, reason)
+        """
+        if not (self.enabled and self.semantic_enabled) or not scope_keys:
+            return None, None, "semantic_disabled"
+
+        q = np.asarray(query_vec, dtype=np.float32)
+        q_norm = np.linalg.norm(q)
+        if q_norm == 0:
+            self._incr("l2_misses")
+            return None, None, "zero_norm"
+        q = q / q_norm
+
+        pipe = self.client.pipeline(transaction=False)
+        for sk in scope_keys:
+            pipe.hgetall(f"k8s:sem:{sk}")
+        all_entries = pipe.execute()
+
+        best_miss_sim: float | None = None
+        last_reason = "scope_empty"
+        gap_rejected = False
+        for entries in all_entries:
+            if not entries:
+                continue
+            payload, sim, reason = self._score_scope_entries(entries, q)
+            if payload is not None:
+                self._incr("l2_hits")
+                return payload, sim, reason
+            if reason == "ambiguous_gap":
+                gap_rejected = True
+            last_reason = reason
+            if sim is not None and (best_miss_sim is None or sim > best_miss_sim):
+                best_miss_sim = sim
+
+        if gap_rejected:
+            self._incr("l2_gap_rejected")
+            return None, best_miss_sim, "ambiguous_gap"
+
+        self._incr("l2_misses")
+        return None, best_miss_sim, last_reason
 
     def set(
         self,
