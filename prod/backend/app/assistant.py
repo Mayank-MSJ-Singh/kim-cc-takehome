@@ -12,7 +12,7 @@ import os
 import re
 import time
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Iterator
 
 from app.llm import DEFAULT_BASE_URL, DEFAULT_MODEL, OpenAICompatClient
 from app.retriever import K8sRetriever, RetrievedChunk
@@ -380,6 +380,144 @@ class K8sAssistant:
         self.max_tokens = max_tokens
         self.abstain_on_weak = abstain_on_weak
         self.enable_retry = enable_retry
+
+    def ask_stream(self, question: str) -> Iterator[tuple[str, Any]]:
+        """Stream answer tokens live, then yield final verified AssistantResult.
+
+        Yields:
+          ("token", str_delta)
+          ("done", AssistantResult)
+        """
+        t_total = time.perf_counter()
+
+        # 1) Retrieve
+        t_ret = time.perf_counter()
+        ret = self.retriever.search(
+            question,
+            top_k=self.top_k,
+            per_branch_k=self.per_branch_k,
+            fusion=self.fusion,
+            fetch_linked_gates=True,
+            enable_fallback=True,
+        )
+        ret_ms = (time.perf_counter() - t_ret) * 1000.0
+
+        # 2) Clean abstention on weak match (0 LLM calls)
+        if self.abstain_on_weak and ret.weak_match and not ret.fallback_used:
+            total_ms = (time.perf_counter() - t_total) * 1000.0
+            yield ("token", ABSTAIN_MSG)
+            yield (
+                "done",
+                AssistantResult(
+                    query=question,
+                    answer=ABSTAIN_MSG,
+                    quotes=[],
+                    schema_valid=True,
+                    abstained=True,
+                    weak_match=True,
+                    route_mode=ret.route.mode,
+                    target_versions=list(ret.route.versions),
+                    fusion=self.fusion,
+                    model=self.llm.model,
+                    retrieval_ms=round(ret_ms, 2),
+                    llm_ms=0.0,
+                    total_ms=round(total_ms, 2),
+                ),
+            )
+            return
+
+        # Put exact_ident/feature_gate chunks first on lifecycle queries
+        q_low = question.lower()
+        if any(kw in q_low for kw in ("feature gate", "stage", "default", "defaultvalue", "removed")):
+            ordered_chunks = sorted(
+                ret.chunks,
+                key=lambda c: (
+                    0 if c.doc_kind == "feature_gate" else 1,
+                    0 if c.source in ("exact_ident", "linked_gate") else 1,
+                ),
+            )
+            ctx_chunks = ordered_chunks[: self.max_ctx_chunks]
+        else:
+            ctx_chunks = ret.chunks[: self.max_ctx_chunks]
+
+        context_block = _format_context(
+            ctx_chunks,
+            query=question,
+            identifiers=ret.route.identifiers,
+        )
+        user_msg = (
+            f"Question: {question}\n"
+            f"Target version(s): {', '.join(ret.route.versions)}\n\n"
+            f"Documentation excerpts:\n{context_block}"
+        )
+        messages = [
+            {"role": "system", "content": PLAIN_SYSTEM_PROMPT},
+            {"role": "user", "content": user_msg},
+        ]
+
+        t_llm = time.perf_counter()
+        parts: list[str] = []
+        used_model = self.llm.model
+        for delta, active_model in self.llm.chat_stream(
+            messages,
+            temperature=0.0,
+            max_tokens=self.max_tokens,
+        ):
+            used_model = active_model
+            parts.append(delta)
+            yield ("token", delta)
+        llm_ms = (time.perf_counter() - t_llm) * 1000.0
+
+        answer = "".join(parts).strip() or ABSTAIN_MSG
+        if not parts:
+            yield ("token", answer)
+
+        is_abst = _is_abstention_text(answer)
+        raw_quotes = (
+            []
+            if is_abst
+            else _auto_select_quotes(
+                ctx_chunks, question, answer, ret.route.versions, ret.route.is_diff
+            )
+        )
+        fallback_texts: dict[tuple[str, str], list[str]] = {}
+        for ch in ctx_chunks:
+            fallback_texts.setdefault((ch.version, ch.file), []).append(ch.raw_text)
+        verifications = self.verifier.verify_all(raw_quotes, fallback_texts=fallback_texts)
+        failed_quotes = [
+            {
+                "quote": rq,
+                "failure_code": v.failure_code,
+                "leaked_from": v.leaked_from_version,
+            }
+            for rq, v in zip(raw_quotes, verifications)
+            if not v.ok
+        ]
+        verified_quotes = [rq for rq, v in zip(raw_quotes, verifications) if v.ok]
+        total_ms = (time.perf_counter() - t_total) * 1000.0
+        yield (
+            "done",
+            AssistantResult(
+                query=question,
+                answer=answer,
+                quotes=verified_quotes,
+                verifications=verifications,
+                raw_quotes_before_filter=raw_quotes,
+                failed_quotes=failed_quotes,
+                schema_valid=True,
+                abstained=is_abst,
+                retried=False,
+                weak_match=ret.weak_match,
+                route_mode=ret.route.mode,
+                target_versions=list(ret.route.versions),
+                fusion=self.fusion,
+                model=used_model,
+                retrieval_ms=round(ret_ms, 2),
+                llm_ms=round(llm_ms, 2),
+                total_ms=round(total_ms, 2),
+                raw_model_text=answer,
+            ),
+        )
 
     def ask(self, question: str) -> AssistantResult:
         t_total = time.perf_counter()

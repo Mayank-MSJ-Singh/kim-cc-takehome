@@ -7,15 +7,17 @@ Endpoints:
 
 from __future__ import annotations
 
+import json
 import os
 import threading
 import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
-from typing import Any
+from typing import Any, Iterator
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from app.assistant import DEFAULT_FUSION, DEFAULT_MODE, K8sAssistant
@@ -309,3 +311,196 @@ def ask_endpoint(req: AskRequest, request: Request) -> AskResponse:
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"Valkey cache write failed: {exc}") from exc
     return AskResponse(**payload)
+
+
+def _sse_event(event: str, data: dict[str, Any]) -> str:
+    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+@app.post("/ask/stream")
+def ask_stream_endpoint(req: AskRequest, request: Request) -> StreamingResponse:
+    """SSE streaming endpoint with identical Valkey-first + 2-AI router architecture.
+
+    Events:
+      - `token`: `{"text": "..."}`
+      - `done`:  full `AskResponse` JSON payload (including verified quotes & metadata)
+      - `error`: `{"detail": "..."}`
+    """
+    assistant: K8sAssistant | None = state.get("assistant")
+    router_llm: OpenAICompatClient | None = state.get("router_llm")
+    if assistant is None or router_llm is None:
+        raise HTTPException(status_code=503, detail="Assistant is still initializing")
+
+    client_ip = (
+        request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+        or (request.client.host if request.client else "unknown")
+    )
+    if not state["limiter"].allow(client_ip):
+        raise HTTPException(status_code=429, detail="Rate limit exceeded; please slow down.")
+
+    question = req.question.strip()
+    if not question:
+        raise HTTPException(status_code=400, detail="Question cannot be empty.")
+
+    cache: ValkeyCache = state["cache"]
+
+    def event_gen() -> Iterator[str]:
+        t0 = time.perf_counter()
+        norm_q = normalize_query(question)
+
+        # 1) Valkey L1 exact cache (single MGET round-trip, before Model 1 & Model 2)
+        route = route_query(question, assistant.retriever.branches)
+        shas = [
+            assistant.retriever.branches[v].commit_sha
+            for v in route.versions
+            if v in assistant.retriever.branches
+        ]
+        rag_exact_key = make_cache_key(
+            query=question,
+            versions=route.versions,
+            commit_shas=shas,
+            fusion=assistant.fusion,
+            model=assistant.llm.model,
+            prompt_version=PROMPT_VERSION,
+        )
+        chat_exact_key = make_cache_key(
+            query=question,
+            versions=["chat"],
+            commit_shas=["chat"],
+            fusion="none",
+            model=router_llm.model,
+            prompt_version=PROMPT_VERSION,
+        )
+        try:
+            hit = cache.get_exact_any([chat_exact_key, rag_exact_key])
+        except Exception as exc:
+            yield _sse_event("error", {"detail": f"Valkey cache unavailable: {exc}"})
+            return
+
+        if hit is not None:
+            hit["cached"] = True
+            hit["cache_layer"] = "l1_exact"
+            hit["cache_similarity"] = 1.0
+            hit["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
+            yield _sse_event("token", {"text": hit.get("answer", "")})
+            yield _sse_event("done", hit)
+            return
+
+        # 2) Valkey L2 guarded semantic cache (single pipelined lookup, before Model 1 & Model 2)
+        qvec: list[float] | None = None
+        rag_scope_key: str | None = None
+        chat_scope_key: str | None = None
+        if cache.semantic_enabled:
+            qvec = assistant.retriever.embed_query(question)
+            rag_scope_key = make_semantic_scope(
+                query=question,
+                versions=route.versions,
+                commit_shas=shas,
+                identifiers=route.identifiers,
+                fusion=assistant.fusion,
+                model=assistant.llm.model,
+                embed_model=DEFAULT_EMBED_MODEL,
+                prompt_version=PROMPT_VERSION,
+            )
+            chat_scope_key = make_semantic_scope(
+                query=question,
+                versions=["chat"],
+                commit_shas=["chat"],
+                identifiers=[],
+                fusion="none",
+                model=router_llm.model,
+                embed_model=DEFAULT_EMBED_MODEL,
+                prompt_version=PROMPT_VERSION,
+            )
+            try:
+                sem_hit, sem_sim, _reason = cache.get_semantic_any([chat_scope_key, rag_scope_key], qvec)
+            except Exception as exc:
+                yield _sse_event("error", {"detail": f"Valkey cache unavailable: {exc}"})
+                return
+
+            if sem_hit is not None:
+                sem_hit["cached"] = True
+                sem_hit["cache_layer"] = "l2_semantic"
+                sem_hit["cache_similarity"] = sem_sim
+                sem_hit["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
+                yield _sse_event("token", {"text": sem_hit.get("answer", "")})
+                yield _sse_event("done", sem_hit)
+                return
+
+        # 3) Model 1: front-door Router / Small Chat AI
+        try:
+            needs_rag, chat_reply, used_router_model = route_or_chat(router_llm, question)
+        except Exception as exc:
+            yield _sse_event("error", {"detail": f"Router inference error: {exc}"})
+            return
+
+        if not needs_rag:
+            payload = {
+                "answer": chat_reply,
+                "quotes": [],
+                "versions": [],
+                "route_mode": "router_chat",
+                "weak_match": False,
+                "abstained": False,
+                "cached": False,
+                "cache_layer": "miss",
+                "cache_similarity": None,
+                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+                "model": used_router_model,
+                "router_model": used_router_model,
+            }
+            try:
+                cache.set(chat_exact_key, payload, scope_key=chat_scope_key, query_vec=qvec, normalized_query=norm_q)
+            except Exception as exc:
+                yield _sse_event("error", {"detail": f"Valkey cache write failed: {exc}"})
+                return
+            yield _sse_event("token", {"text": chat_reply})
+            yield _sse_event("done", payload)
+            return
+
+        # 4) Model 2: stream grounded RAG tokens live, then send verified quotes in `done`
+        final_res = None
+        try:
+            for kind, value in assistant.ask_stream(question):
+                if kind == "token":
+                    yield _sse_event("token", {"text": value})
+                elif kind == "done":
+                    final_res = value
+        except Exception as exc:
+            yield _sse_event("error", {"detail": f"Upstream inference error: {exc}"})
+            return
+
+        if final_res is None:
+            yield _sse_event("error", {"detail": "Streaming ended without final result."})
+            return
+
+        payload = {
+            "answer": final_res.answer,
+            "quotes": final_res.quotes,
+            "versions": final_res.target_versions,
+            "route_mode": final_res.route_mode,
+            "weak_match": final_res.weak_match,
+            "abstained": final_res.abstained,
+            "cached": False,
+            "cache_layer": "miss",
+            "cache_similarity": None,
+            "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+            "model": final_res.model,
+            "router_model": used_router_model,
+        }
+        try:
+            cache.set(rag_exact_key, payload, scope_key=rag_scope_key, query_vec=qvec, normalized_query=norm_q)
+        except Exception as exc:
+            yield _sse_event("error", {"detail": f"Valkey cache write failed: {exc}"})
+            return
+        yield _sse_event("done", payload)
+
+    return StreamingResponse(
+        event_gen(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )

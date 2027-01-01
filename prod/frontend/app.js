@@ -45,13 +45,25 @@
     return wrap;
   }
 
-  function addAssistantMessage(data) {
+  function createStreamingAssistantMessage() {
     const wrap = document.createElement("div");
     wrap.className = "msg assistant";
 
     const bubble = document.createElement("div");
     bubble.className = "bubble";
-    bubble.textContent = data.answer || "No answer returned.";
+
+    const answerEl = document.createElement("div");
+    answerEl.className = "answer-text";
+    bubble.appendChild(answerEl);
+
+    wrap.appendChild(bubble);
+    chatEl.appendChild(wrap);
+    scrollToBottom();
+    return { wrap, bubble, answerEl };
+  }
+
+  function appendQuotesAndMeta(wrap, bubble, answerEl, data) {
+    answerEl.textContent = data.answer || answerEl.textContent || "No answer returned.";
 
     const quotes = Array.isArray(data.quotes) ? data.quotes : [];
     if (quotes.length > 0) {
@@ -131,10 +143,13 @@
       meta.appendChild(span);
     }
 
-    wrap.appendChild(bubble);
     wrap.appendChild(meta);
-    chatEl.appendChild(wrap);
     scrollToBottom();
+  }
+
+  function addAssistantMessage(data) {
+    const { wrap, bubble, answerEl } = createStreamingAssistantMessage();
+    appendQuotesAndMeta(wrap, bubble, answerEl, data);
   }
 
   function addErrorMessage(msg) {
@@ -174,28 +189,95 @@
     inputEl.value = "";
 
     addUserMessage(q);
-    const typing = addTypingIndicator();
+    let typing = addTypingIndicator();
+    let streamMsg = null;
 
     try {
-      const res = await fetch(`${API_BASE}/ask`, {
+      const res = await fetch(`${API_BASE}/ask/stream`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
         body: JSON.stringify({ question: q }),
       });
-      typing.remove();
-      if (!res.ok) {
+
+      if (!res.ok || !res.body) {
+        if (typing) typing.remove();
         let detail = `HTTP ${res.status}`;
         try {
           const errBody = await res.json();
           if (errBody.detail) detail = errBody.detail;
         } catch (_ignore) {}
         addErrorMessage(`Request failed: ${detail}`);
-      } else {
-        const data = await res.json();
-        addAssistantMessage(data);
+        return;
       }
-    } catch (err) {
-      typing.remove();
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let gotDone = false;
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+
+        const blocks = buffer.split("\n\n");
+        buffer = blocks.pop() || "";
+
+        for (const block of blocks) {
+          let eventName = "message";
+          let dataLine = "";
+          for (const rawLine of block.split("\n")) {
+            if (rawLine.startsWith("event:")) {
+              eventName = rawLine.slice(6).trim();
+            } else if (rawLine.startsWith("data:")) {
+              dataLine += rawLine.slice(5).trim();
+            }
+          }
+          if (!dataLine) continue;
+          let payload;
+          try {
+            payload = JSON.parse(dataLine);
+          } catch (_ignore) {
+            continue;
+          }
+
+          if (eventName === "token") {
+            if (typing) {
+              typing.remove();
+              typing = null;
+            }
+            if (!streamMsg) {
+              streamMsg = createStreamingAssistantMessage();
+            }
+            streamMsg.answerEl.textContent += payload.text || "";
+            scrollToBottom();
+          } else if (eventName === "done") {
+            gotDone = true;
+            if (typing) {
+              typing.remove();
+              typing = null;
+            }
+            if (!streamMsg) {
+              streamMsg = createStreamingAssistantMessage();
+            }
+            appendQuotesAndMeta(streamMsg.wrap, streamMsg.bubble, streamMsg.answerEl, payload);
+          } else if (eventName === "error") {
+            if (typing) {
+              typing.remove();
+              typing = null;
+            }
+            addErrorMessage(`Request failed: ${payload.detail || "Streaming error"}`);
+            return;
+          }
+        }
+      }
+
+      if (!gotDone && typing) {
+        typing.remove();
+        addErrorMessage("Stream closed before completion.");
+      }
+    } catch (_err) {
+      if (typing) typing.remove();
       addErrorMessage(`Could not reach backend at ${API_BASE}. Check that the API is running and CORS is enabled.`);
     } finally {
       busy = false;
